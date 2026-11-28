@@ -1,0 +1,2 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const html=fs.readFileSync('public/index.html','utf8');assert.ok(html.includes('<html lang="ko">'));assert.ok(html.includes('https://aispacepluss.com/'));assert.ok(html.includes('name="description"'));assert.ok(html.includes('google-site-verification'));for(const file of ['favicon.svg','robots.txt','sitemap.xml'])assert.ok(fs.existsSync('public/'+file));assert.ok(!html.includes('oai-authenticated-user'));console.log('PASS: public content, search metadata, assets, independent static build.');
