@@ -1,7 +1,8 @@
 import http from 'node:http';
-import { createReadStream } from 'node:fs';
+import { createReadStream, readFileSync } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
+import { renderHome, renderTeamIndex } from './team.mjs';
 
 const root = path.resolve('public');
 const types = {
@@ -11,6 +12,7 @@ const types = {
   '.txt': 'text/plain',
   '.css': 'text/css',
   '.js': 'text/javascript',
+  '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.avif': 'image/avif',
@@ -26,6 +28,18 @@ http.createServer(async (req, res) => {
     pathname = decodeURIComponent(url.pathname);
   } catch {
     res.writeHead(400).end();
+    return;
+  }
+
+  // 메인 화면과 /team/ 목록은 배포 때와 똑같이 팀원 카드를 붙여서 보여 준다.
+  if (['/', '/index.html', '/team/', '/team/index.html'].includes(pathname)) {
+    try {
+      const body = pathname.startsWith('/team') ? renderTeamIndex() : renderHome(readFileSync(path.join(root, 'index.html'), 'utf8'));
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(req.method === 'HEAD' ? undefined : body);
+    } catch (error) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' }).end(String(error));
+    }
     return;
   }
 
