@@ -29,6 +29,9 @@
     }];
   });
   const openingMedia = scenes.find(item => item.scene === stage);
+  const linkedSection = document.getElementById(location.hash.slice(1));
+  let waitingForLinkedSection = Boolean(linkedSection && !hero.contains(linkedSection) &&
+    (hero.compareDocumentPosition(linkedSection) & Node.DOCUMENT_POSITION_FOLLOWING));
   let frame = 0;
 
   function reflectPlayback({ video, button, name }) {
@@ -62,13 +65,16 @@
       video.addEventListener(event, () => reflectPlayback(item));
     }
     video.addEventListener('playing', () => { scene.dataset.video = 'ready'; });
-    video.addEventListener('error', () => {
+    const showPoster = () => {
       delete scene.dataset.video;
       video.removeAttribute('src');
+      video.preload = 'none';
       item.preference = false;
       reflectPlayback(item);
-    });
-    reflectPlayback(item);
+    };
+    video.addEventListener('error', showPoster);
+    if (video.error) showPoster();
+    else reflectPlayback(item);
   }
 
   menu.addEventListener('click', () => {
@@ -119,8 +125,10 @@
     const visible = visibleHeight >= Math.min(opening.height, innerHeight) * .34;
     topbar.classList.toggle('is-over-opening', visible);
     topbar.classList.toggle('is-over-aerial', !visible && bounds.top <= navHeight && gardenBounds.top > navHeight);
-    if (visible !== openingMedia.visible) {
-      openingMedia.visible = visible;
+    if (!visible) waitingForLinkedSection = false;
+    const useOpening = visible && !waitingForLinkedSection;
+    if (useOpening !== openingMedia.visible) {
+      openingMedia.visible = useOpening;
       syncPlayback(openingMedia);
     }
     if (!motionEnabled()) return;

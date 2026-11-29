@@ -11,6 +11,27 @@
   <link rel="preload" href="/web/construction/munsuro-opening-portrait.webp" as="image" media="(max-width: 700px)" fetchpriority="high">
   <link rel="preload" href="/web/construction/munsuro-opening-landscape.webp" as="image" media="(min-width: 701px)" fetchpriority="high">
   <link rel="preload" href="assets/fonts/noto-serif-kr.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const motionReduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const navigation = performance.getEntriesByType('navigation')[0];
+      const embedded = window.parent !== window && params.get('preview') === 'gallery';
+      const allowOpening = () => !document.hidden && !navigator.connection?.saveData && (params.get('motion') === 'on' || !motionReduced.matches);
+      if (embedded || (location.hash && location.hash !== '#top') || (navigation && navigation.type !== 'navigate') ||
+          !allowOpening()) return;
+
+      const openingObserver = new MutationObserver(() => {
+        const video = document.querySelector('.hero-visual video');
+        if (!video) return;
+        openingObserver.disconnect();
+        if (!allowOpening()) return;
+        video.preload = 'auto';
+        video.src = matchMedia('(max-width: 700px)').matches ? video.dataset.compact : video.dataset.wide;
+      });
+      openingObserver.observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <script defer src="motion.js" fetchpriority="high"></script>
