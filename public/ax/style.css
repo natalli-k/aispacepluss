@@ -40,10 +40,10 @@ h1 { margin-block: .9rem 1.4rem; font-size: clamp(2.7rem, 4.9vw, 4.4rem); font-w
 .primary, .light { background: #f1f6ef; color: var(--forest); }
 .button:hover { background: #cfe6d0; }
 .text-link { padding-block: .7rem; font-size: .94rem; color: var(--on-dark); }
-.hero-figure { align-self: center; }
-.figure-surface { padding: clamp(.65rem, 2vw, 1.5rem); background: #25443c; border: 1px solid #49665e; }
-.figure-surface img { width: 100%; background: white; }
-figcaption { margin-top: .6rem; color: var(--on-dark); font-size: .875rem; }
+.work-examples { border-top: 1px solid #617d72; }
+.work-examples > div { padding-block: 1.25rem; border-bottom: 1px solid #617d72; }
+.work-examples dt { font-size: clamp(1.25rem, 2.4vw, 1.75rem); }
+.work-examples dd { margin-top: .4rem; color: var(--on-dark); }
 
 .section { padding-block: clamp(3rem, 7vw, 6.1rem); }
 .section-heading { max-width: 44rem; }
@@ -65,10 +65,12 @@ dd { color: var(--muted); word-break: keep-all; }
 .pilot-details > div { padding-top: 1rem; border-top: 1px solid var(--line); }
 .pilot-details h3 { color: var(--forest); font-size: 1.2rem; }
 .pilot-details p { margin-top: .5rem; color: var(--muted); }
-.note { margin-top: 1.5rem; padding: .75rem 1rem; background: #edf3ee; color: var(--muted); }
-.next { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); gap: .6rem 3rem; padding-block: 1.25rem 2.7rem; border-top: 1px solid var(--line); }
-.next h2 { font-size: 1.28rem; }
-.next p { color: var(--muted); }
+.note { margin-top: 1.5rem; padding: .75rem 1rem; background: var(--paper); color: var(--muted); }
+.demo-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.section-heading .demo-label { margin: 0 0 .65rem; color: var(--accent); font-size: .94rem; font-weight: 750; }
+.figure-surface { padding: clamp(.65rem, 2vw, 1.5rem); background: #e9f0eb; border: 1px solid var(--line); }
+.figure-surface img { width: 100%; background: white; }
+figcaption { margin-top: .6rem; color: var(--muted); font-size: .875rem; }
 
 .contact { background: var(--forest); color: #f8fbf8; padding-block: clamp(3rem, 7vw, 5rem); }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem 3rem; align-items: end; }
@@ -78,9 +80,7 @@ dd { color: var(--muted); word-break: keep-all; }
 
 @media (max-width: 800px) {
   .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
-  .desktop-break { display: none; }
-  .hero-figure { max-width: 35rem; }
-  .visit-grid, .next { grid-template-columns: 1fr; }
+  .visit-grid, .demo-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 520px) {
@@ -90,7 +90,7 @@ dd { color: var(--muted); word-break: keep-all; }
   .brand-en { display: none; }
   nav { gap: .72rem; }
   nav a { font-size: .875rem; }
-  h1 { font-size: clamp(2.35rem, 9vw, 3.35rem); }
+  h1 { font-size: clamp(2.15rem, 8.8vw, 3.15rem); }
   .service-list > div, .pilot-details, .contact-grid { grid-template-columns: 1fr; }
   .contact-action { justify-self: start; }
 }
