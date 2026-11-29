@@ -55,8 +55,27 @@ export function featuredList() {
 
 function feature(f) {
   const url = esc(safeUrl(f.url));
-  const img = safeUrl(f.image) ? `<a href="${url}" tabindex="-1" aria-hidden="true"><img src="${esc(safeUrl(f.image))}" alt="${esc(f.alt || '')}" loading="lazy" decoding="async"></a>` : '';
-  return `<div class="feature" id="${esc(f.id)}">${img}<div><p class="eyebrow">${esc(f.label || '')}</p><h3>${esc(f.title)}</h3><p>${esc(f.text || '')}</p><a class="cta" href="${url}">${esc(f.cta || '자세히 보기')}</a></div></div>`;
+  const image = safeUrl(f.image);
+  const video = image && safeUrl(f.video?.src);
+  const copy = `<div${video ? ' class="feature-film__copy"' : ''}><p class="eyebrow">${esc(f.label || '')}</p><h3>${esc(f.title)}</h3><p>${esc(f.text || '')}</p><a class="cta" href="${url}">${esc(f.cta || '자세히 보기')}</a></div>`;
+  const poster = image ? `<img src="${esc(image)}" alt="${esc(f.alt || '')}" loading="lazy" decoding="async">` : '';
+  if (!video) {
+    const linkedImage = poster ? `<a href="${url}" tabindex="-1" aria-hidden="true">${poster}</a>` : '';
+    return `<div class="feature" id="${esc(f.id)}">${linkedImage}${copy}</div>`;
+  }
+
+  const mobileImage = safeUrl(f.video.mobileImage);
+  const mobileVideo = safeUrl(f.video.mobile);
+  const mobileSource = mobileImage ? `<source media="(max-width: 640px)" srcset="${esc(mobileImage)}">` : '';
+  const mobileData = mobileVideo ? ` data-mobile="${esc(mobileVideo)}"` : '';
+  return `<div class="feature feature--film" id="${esc(f.id)}" data-feature-film>
+    <a class="feature-film__media" href="${url}" tabindex="-1" aria-hidden="true">
+      <picture>${mobileSource}${poster}</picture>
+      <video muted playsinline loop preload="none" data-src="${esc(video)}"${mobileData}></video>
+    </a>
+    ${copy}
+    <button class="feature-film__toggle" type="button" aria-label="미리보기 영상 재생" hidden></button>
+  </div>`;
 }
 
 // 메인 화면: 표시 사이의 카드들을 카테고리 자료로 바꿔 끼운다.
@@ -67,8 +86,11 @@ export function renderHome(html) {
   const cards = readCategories().filter((c) => !c.error).map(card).join('');
   const list = featuredList();
   const nav = (html.match(/<nav[\s\S]*?<\/nav>/) || [''])[0];
-  return (html.slice(0, start) + cards + html.slice(end + END_MARK.length))
+  const page = (html.slice(0, start) + cards + html.slice(end + END_MARK.length))
     .replace(FEATURED_MARK, list.map(feature).join(''))
     // 메뉴에 이미 같은 곳으로 가는 링크가 있으면 또 넣지 않는다.
     .replace(NAV_MARK, list.filter((f) => !nav.includes(`href="${safeUrl(f.url)}"`)).map((f) => `<a href="#${esc(f.id)}">${esc(f.label || f.title)}</a>`).join(''));
+  return list.some(f => safeUrl(f.image) && safeUrl(f.video?.src))
+    ? page.replace('</head>', '<link rel="stylesheet" href="/featured-film.css"><script defer src="/featured-film.js"></script></head>')
+    : page;
 }

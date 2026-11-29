@@ -52,6 +52,14 @@ for (const c of readCategories()) {
     assert.ok(!f.text || f.text.length <= 160, `${where}/category.json: featured.text 는 160자 안으로 줄여 주세요.`);
     assert.ok(/^\/[^/]/.test(f.url) || /^https:\/\//.test(f.url), `${where}/category.json: featured.url 은 /… 또는 https://… 여야 합니다.`);
     if (f.image) assert.ok(/^\/[^/]/.test(f.image) && fs.existsSync(path.join('public', f.image)), `${where}/category.json: featured.image 파일이 없습니다 (${f.image}).`);
+    if (f.video) {
+      assert.ok(f.image, `${where}/category.json: 영상용 featured.image 가 필요합니다.`);
+      for (const [key, asset] of [['src', f.video.src], ['mobile', f.video.mobile], ['mobileImage', f.video.mobileImage]]) {
+        if (asset === undefined && key !== 'src') continue;
+        const extension = key === 'mobileImage' ? /\.(webp|avif|jpe?g|png)$/i : /\.mp4$/i;
+        assert.ok(filled(asset) && /^\/[\w/-]+\.[a-z0-9]+$/i.test(asset) && extension.test(asset) && fs.existsSync(path.join('public', asset)), `${where}/category.json: featured.video.${key} 에 공개 파일의 경로가 필요합니다.`);
+      }
+    }
   }
   if (c.published === true) assert.ok((c.points ?? []).length >= 1, `${where}/category.json: published 가 true 이면 points 를 1개 이상 적어야 합니다.`);
 
