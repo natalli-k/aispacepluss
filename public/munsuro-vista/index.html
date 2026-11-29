@@ -8,8 +8,8 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="공간더하기의 분양 광고 제작 시안. 문수로 비스타 더파크 영상과 인터랙티브 분양 페이지를 확인하세요.">
   <title>문수로 비스타 더파크 | 공간더하기 분양 광고 제작 시안</title>
-  <link rel="preload" href="/web/construction/munsuro-opening-portrait.webp" as="image" media="(max-width: 700px)" fetchpriority="high">
-  <link rel="preload" href="/web/construction/munsuro-opening-landscape.webp" as="image" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="preload" href="/web/construction/munsuro-opening-portrait.webp" as="image" media="(max-width: 700px) and (orientation: portrait)" fetchpriority="high">
+  <link rel="preload" href="/web/construction/munsuro-opening-landscape.webp" as="image" media="(min-width: 701px), (orientation: landscape)" fetchpriority="high">
   <link rel="preload" href="assets/fonts/noto-serif-kr.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     (() => {
@@ -27,7 +27,7 @@
         openingObserver.disconnect();
         if (!allowOpening()) return;
         video.preload = 'auto';
-        video.src = matchMedia('(max-width: 700px)').matches ? video.dataset.compact : video.dataset.wide;
+        video.src = matchMedia('(max-width: 700px) and (orientation: portrait)').matches ? video.dataset.compact : video.dataset.wide;
       });
       openingObserver.observe(document.documentElement, { childList: true, subtree: true });
     })();
@@ -86,7 +86,7 @@
       <div class="hero-stage film-scene">
         <figure class="film-visual hero-visual">
           <picture>
-            <source media="(max-width: 700px)" srcset="/web/construction/munsuro-opening-portrait.webp" width="720" height="960">
+            <source media="(max-width: 700px) and (orientation: portrait)" srcset="/web/construction/munsuro-opening-portrait.webp" width="720" height="960">
             <img src="/web/construction/munsuro-opening-landscape.webp" width="1440" height="900"
                  alt="창을 통해 볕이 드는 문수로 비스타 더파크 84B 견본주택 거실" fetchpriority="high">
           </picture>
@@ -127,8 +127,8 @@
       <section class="film-scene garden-scene" id="garden" aria-labelledby="garden-title">
         <figure class="film-visual">
           <picture>
-            <source type="image/avif" media="(max-width: 700px)" srcset="/web/construction/munsuro-garden-mobile.avif" width="514" height="609">
-            <source media="(max-width: 700px)" srcset="/web/construction/munsuro-garden-mobile.webp" width="514" height="609">
+            <source type="image/avif" media="(max-width: 700px) and (orientation: portrait)" srcset="/web/construction/munsuro-garden-mobile.avif" width="514" height="609">
+            <source media="(max-width: 700px) and (orientation: portrait)" srcset="/web/construction/munsuro-garden-mobile.webp" width="514" height="609">
             <source type="image/avif" srcset="/web/construction/munsuro-garden-wide.avif" width="1222" height="609">
             <img src="/web/construction/munsuro-garden-wide.webp" width="1222" height="609" loading="lazy" decoding="async" fetchpriority="low" alt="놀이터와 그 주위를 두른 산책길을 내려다본 문수로 비스타 더파크 조경 이미지">
           </picture>
@@ -401,7 +401,7 @@
     <section class="production" id="production" aria-labelledby="production-title">
       <figure class="production-visual">
         <picture>
-          <source media="(max-width: 700px)" srcset="assets/production-evening-portrait.webp" width="720" height="886">
+          <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/production-evening-portrait.webp" width="720" height="886">
           <img src="assets/production-evening-wide.webp" width="1440" height="900" loading="lazy" decoding="async" alt="84A 견본주택 거실의 저녁 조명 연출">
         </picture>
         <figcaption>84A 견본주택 · 조명·조망 연출</figcaption>

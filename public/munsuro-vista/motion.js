@@ -11,7 +11,7 @@
   const photoChapters = [[complex, 'aerial'], [garden, 'garden'], [production, 'production']];
   const topbar = document.querySelector('.topbar');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const compact = matchMedia('(max-width: 700px)');
+  const compact = matchMedia('(max-width: 700px) and (orientation: portrait)');
   const params = new URLSearchParams(location.search);
   const embeddedPreview = window.parent !== window && params.get('preview') === 'gallery';
   const previewMotion = params.get('motion') === 'on';
@@ -118,6 +118,11 @@
     for (const event of ['play', 'pause']) {
       video.addEventListener(event, () => reflectPlayback(item));
     }
+    video.addEventListener('loadedmetadata', () => {
+      if (!item.resumeAt) return;
+      video.currentTime = Math.min(item.resumeAt, Math.max(0, video.duration - .05));
+      item.resumeAt = undefined;
+    });
     video.addEventListener('playing', () => {
       scene.dataset.video = 'ready';
       if (scene !== stage) return;
@@ -230,6 +235,7 @@
     for (const item of scenes) {
       const { scene, video } = item;
       if (!video.getAttribute('src')) continue;
+      if (video.currentTime > 0) item.resumeAt = video.currentTime;
       delete scene.dataset.video;
       video.removeAttribute('src');
       video.load();
