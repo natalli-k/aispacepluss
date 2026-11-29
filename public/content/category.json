@@ -1,0 +1,24 @@
+{
+  "slug": "content",
+  "published": false,
+  "order": 3,
+  "title": "디지털 콘텐츠",
+  "symbol": "◈",
+  "tagline": "전하고 싶은 이야기를 정리하고, 브랜드와 서비스가 이해하기 쉬운 콘텐츠로 표현되도록 함께 만듭니다.",
+  "points": [],
+  "cases": [],
+  "services": [
+    {
+      "name": "",
+      "detail": ""
+    }
+  ],
+  "history": [
+    {
+      "period": "",
+      "title": "",
+      "detail": ""
+    }
+  ],
+  "direction": ""
+}

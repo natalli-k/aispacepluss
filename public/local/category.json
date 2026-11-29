@@ -1,0 +1,24 @@
+{
+  "slug": "local",
+  "published": false,
+  "order": 4,
+  "title": "동네 가게 마케팅",
+  "symbol": "◎",
+  "tagline": "동네 가게의 당근·네이버 플레이스를 함께 점검하고, 꾸준히 관리할 수 있는 방법을 만듭니다.",
+  "points": [],
+  "cases": [],
+  "services": [
+    {
+      "name": "",
+      "detail": ""
+    }
+  ],
+  "history": [
+    {
+      "period": "",
+      "title": "",
+      "detail": ""
+    }
+  ],
+  "direction": ""
+}
