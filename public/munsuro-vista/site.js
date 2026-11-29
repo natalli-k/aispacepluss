@@ -35,8 +35,9 @@
   const buildChoice = planViews.querySelector('[data-view="build"]');
   const planBuild = document.querySelector('.plan-build');
   const buildArt = planBuild.querySelector('.plan-build-art');
+  const buildHint = buildArt.querySelector('.plan-build-hint');
   const buildRange = planBuild.querySelector('.plan-build-range');
-  const buildPlayer = window.createPlanFramePlayer?.(planBuild.querySelector('video'));
+  const buildPlayer = window.createPlanFramePlayer?.(planBuild.querySelector('video'), showStaticPlan);
   const planOptions = document.querySelector('.plan-options');
   const planSheet = document.querySelector('#plan-sheet');
   const planTour = document.querySelector('.plan-tour');
@@ -47,6 +48,37 @@
   let selectedPlan;
   let preferredView = 'iso';
   let optionIndex = 0;
+  const initialParams = new URLSearchParams(location.search);
+  const buildMotion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 550px)');
+  const buildScrollEvents = new AbortController();
+  let buildFollowsScroll = Boolean(buildPlayer && 'IntersectionObserver' in window && buildMotion.matches &&
+    !navigator.connection?.saveData && initialParams.get('preview') !== 'gallery' &&
+    !initialParams.has('plan') && !initialParams.has('view') &&
+    ['', '#top', '#residences'].includes(location.hash));
+  let buildObserver;
+  let buildScrollFrame = 0;
+
+  function stopBuildPreview() {
+    if (!buildFollowsScroll) return;
+    buildFollowsScroll = false;
+    buildObserver?.disconnect();
+    buildScrollEvents.abort();
+    cancelAnimationFrame(buildScrollFrame);
+    buildHint.textContent = '좌우로 조절 ↔';
+  }
+
+  function showStaticPlan() {
+    if (!buildFollowsScroll) return;
+    stopBuildPreview();
+    preferredView = 'iso';
+    renderPlanImage();
+  }
+
+  function takeOverBuild() {
+    if (!buildFollowsScroll) return;
+    stopBuildPreview();
+    buildPlayer.load();
+  }
 
   function updateBuildFrame() {
     const amount = Number(buildRange.value);
@@ -80,7 +112,7 @@
     planSheet.href = 'assets/plan-' + selectedPlan.optionStem + '-sheet.webp';
     if (isBuild) {
       updateBuildFrame();
-      buildPlayer.load();
+      if (!buildFollowsScroll) buildPlayer.load();
       return;
     }
     if (isFlat) {
@@ -97,13 +129,18 @@
   planViews.addEventListener('click', event => {
     const button = event.target.closest('button[data-view]');
     if (!button) return;
+    stopBuildPreview();
     preferredView = button.dataset.view;
     if (preferredView === 'build' || new URLSearchParams(location.search).get('view') === 'build') {
       history.replaceState(history.state, '', planUrl(selectedPlan.id));
     }
     renderPlanImage();
   });
-  buildRange.addEventListener('input', updateBuildFrame);
+  buildRange.addEventListener('focus', takeOverBuild);
+  buildRange.addEventListener('input', () => {
+    takeOverBuild();
+    updateBuildFrame();
+  });
 
   let buildGesture;
   function seekBuildAt(clientX) {
@@ -117,6 +154,7 @@
 
   buildArt.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
+    takeOverBuild();
     buildGesture = { id: event.pointerId, x: event.clientX, y: event.clientY, moving: event.pointerType === 'mouse' };
     buildArt.setPointerCapture(event.pointerId);
     if (buildGesture.moving) seekBuildAt(event.clientX);
@@ -185,6 +223,7 @@
   }
 
   function selectPlan(id, { updateUrl = false } = {}) {
+    if (updateUrl) stopBuildPreview();
     const plan = plans.find(item => item.id === id) ?? plans.find(item => item.id === '84a');
     id = plan.id;
     if (preferredView === 'build' && (id !== '84a' || !buildPlayer)) preferredView = 'iso';
@@ -227,12 +266,41 @@
   });
   function selectPlanFromLocation() {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('view') === 'build') preferredView = 'build';
+    if (params.get('view') === 'build' || (buildFollowsScroll && !params.has('plan'))) preferredView = 'build';
     else if (preferredView === 'build') preferredView = 'iso';
     selectPlan(params.get('plan'));
   }
   selectPlanFromLocation();
   window.addEventListener('popstate', selectPlanFromLocation);
+
+  if (buildFollowsScroll) {
+    buildHint.textContent = '스크롤로 평면 펼치기 ↓';
+    const { signal } = buildScrollEvents;
+    const queueBuildFrame = () => {
+      if (buildScrollFrame) return;
+      buildScrollFrame = requestAnimationFrame(() => {
+        buildScrollFrame = 0;
+        if (planBuild.hidden) return;
+        const top = buildArt.getBoundingClientRect().top;
+        const progress = Math.min(1, Math.max(0, (.79 * innerHeight - top) / (.55 * innerHeight)));
+        const value = String(Math.round(progress * 100));
+        if (buildRange.value === value) return;
+        buildRange.value = value;
+        updateBuildFrame();
+      });
+    };
+    buildObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || !buildFollowsScroll) return;
+      buildObserver.disconnect();
+      buildPlayer.load();
+      window.addEventListener('scroll', queueBuildFrame, { passive: true, signal });
+      window.addEventListener('resize', queueBuildFrame, { passive: true, signal });
+      queueBuildFrame();
+    }, { rootMargin: '140px 0px' });
+    buildObserver.observe(buildArt);
+    buildMotion.addEventListener('change', event => { if (!event.matches) showStaticPlan(); }, { signal });
+    navigator.connection?.addEventListener('change', () => { if (navigator.connection.saveData) showStaticPlan(); }, { signal });
+  }
 
   const galleryChoices = document.querySelector('.gallery-picks');
   const galleryImage = document.querySelector('#gallery-image');

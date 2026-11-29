@@ -326,11 +326,23 @@ body:has(dialog[open]) { overflow: hidden; }
 .plan-views, .plan-options {
   display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; margin-bottom: .45rem;
 }
-.plan-views button, .plan-options button {
+.plan-views { justify-content: start; gap: .35rem clamp(.65rem, 2vw, 1.6rem); border-bottom: 1px solid var(--line); }
+.plan-views button {
+  min-height: 2.75rem;
+  padding: .35rem .1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--sage);
+  font-size: .875rem;
+}
+.plan-views button:is(:hover, [aria-pressed="true"]) { color: var(--pine); border-bottom-color: currentColor; }
+.plan-views button[aria-pressed="true"] { font-weight: 650; }
+.plan-options button {
   min-height: 2.75rem; padding: .34rem .85rem; border: 1px solid var(--line);
   background: transparent; color: var(--pine); font-size: .875rem;
 }
-.plan-views button[aria-pressed="true"], .plan-options button[aria-pressed="true"] {
+.plan-options button[aria-pressed="true"] {
   background: var(--pine); color: var(--white); border-color: var(--pine);
 }
 .plan-options { margin-top: .7rem; }
@@ -712,7 +724,17 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .complex-detail .amenities dl > div { grid-template-columns: 1fr; gap: .38rem; }
 }
 .residence-scene img { object-position: 52% 50%; }
-#floor-plans .residence-heading { display: block; }
+#floor-plans { padding-top: clamp(2.5rem, 5.2vw, 4.5rem); }
+#floor-plans .residence-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .45rem 1rem;
+  margin-bottom: clamp(.75rem, 2.5vw, 1.8rem);
+}
+.residence-heading h3 { font: 450 clamp(1.7rem, 3.2vw, 3.1rem)/1.2 var(--serif); }
+.residence-heading p { font-size: .875rem; }
 .production { background: var(--pine); color: var(--white); }
 .production-inner {
   display: grid;
