@@ -34,6 +34,27 @@
       if (video.error) video.removeAttribute('src');
       syncPlayback();
     });
+    feature.addEventListener('click', event => {
+      const link = event.target.closest('a[href]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+          (link.target && link.target !== '_self') ||
+          link.origin !== location.origin || link.pathname !== '/web/construction/' || link.hash || reducedMotion.matches) return;
+
+      if (video.paused || video.readyState < 2 || video.currentTime <= 0) return;
+      const bounds = feature.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      try {
+        sessionStorage.setItem('construction-film-handoff', JSON.stringify({
+          source: video.currentSrc,
+          time: video.currentTime,
+          savedAt: Date.now(),
+          top: Math.max(0, bounds.top / viewport),
+          bottom: Math.max(0, 1 - bounds.bottom / viewport)
+        }));
+      } catch {
+        // The native link remains available when storage is restricted.
+      }
+    });
     video.addEventListener('play', reflectPlayback);
     video.addEventListener('pause', reflectPlayback);
     video.addEventListener('playing', () => feature.classList.add('has-video-frame'));
