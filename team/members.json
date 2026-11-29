@@ -1,5 +1,5 @@
 {
-  "_설명": "GitHub 아이디와 팀원 폴더(public/team/<slug>/)를 잇는 표입니다. 자동 공개는 이 표를 기준으로 합니다. owner 는 모든 폴더를 고칠 수 있습니다.",
+  "_설명": "GitHub 아이디와 팀원 폴더를 잇는 표입니다. 자동 공개는 이 표를 기준으로 합니다. 팀원은 public/team/<slug>/ 와 paths 에 적힌 자기 프로젝트 폴더를 고칠 수 있고, owner 는 모든 팀원 폴더를 고칠 수 있습니다.",
   "owner": "natalli-k",
   "members": [
     {
@@ -8,7 +8,10 @@
     },
     {
       "slug": "droid37",
-      "github": "droid37"
+      "github": "droid37",
+      "paths": [
+        "public/munsuro-vista/"
+      ]
     },
     {
       "slug": "fossil5945",

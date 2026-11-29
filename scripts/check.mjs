@@ -19,6 +19,7 @@ assert.ok(!html.includes('oai-authenticated-user'));
 const config = readMembersConfig();
 const slugs = new Set(config.members.map((m) => m.slug));
 for (const m of config.members) assert.match(m.slug, /^[a-z0-9-]+$/, `team/members.json: slug 형식 오류 (${m.slug})`);
+for (const m of config.members) for (const p of m.paths ?? []) assert.ok(/^public\/[A-Za-z0-9._-]+\/([A-Za-z0-9._-]+\/)*$/.test(p) && !p.startsWith('public/team/'), `team/members.json: paths 는 public/<폴더>/ 꼴이어야 합니다 (${p})`);
 
 const MAX_FILE = 25 * 1024 * 1024; // 파일 하나 25MB까지
 const SECRET = [/sk-[A-Za-z0-9_-]{20,}/, /gh[pousr]_[A-Za-z0-9]{30,}/, /AKIA[0-9A-Z]{16}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /xox[baprs]-[A-Za-z0-9-]{10,}/];
