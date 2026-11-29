@@ -11,10 +11,10 @@
   <link rel="preload" href="assets/fonts/noto-serif-kr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="assets/favicon.png" type="image/png">
+  <script defer src="motion.js" fetchpriority="high"></script>
   <script defer src="project.js"></script>
   <script defer src="/web/construction/plan-frame-player.js"></script>
   <script defer src="site.js"></script>
-  <script defer src="motion.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
@@ -147,7 +147,7 @@
               <button type="button" data-view="build" aria-pressed="false" hidden>입체로 올리기</button>
             </div>
             <figure class="plan-figure">
-              <img id="plan-image" src="assets/plan-84a.webp" alt="84A 확장형 입체도">
+              <img id="plan-image" src="assets/plan-84a.webp" loading="lazy" decoding="async" alt="84A 확장형 입체도">
               <figcaption id="plan-caption" aria-live="polite">84A · 확장형 참고 이미지</figcaption>
             </figure>
             <figure class="plan-build" hidden>
@@ -400,7 +400,7 @@
   <dialog id="layout-dialog" class="media-dialog" aria-labelledby="layout-title">
     <div class="dialog-inner">
       <div class="dialog-header"><h2 id="layout-title">단지 배치도</h2><button type="button" data-close>닫기</button></div>
-      <figure><img src="assets/layout.webp" alt="문수로 비스타 더파크 주동과 단지 시설의 배치도"><figcaption>단지 배치 참고 이미지. 현재 잔여 동·호표는 현장에서 확인해 주세요.</figcaption></figure>
+      <figure><img src="assets/layout.webp" width="1200" height="758" loading="lazy" decoding="async" alt="문수로 비스타 더파크 주동과 단지 시설의 배치도"><figcaption>단지 배치 참고 이미지. 현재 잔여 동·호표는 현장에서 확인해 주세요.</figcaption></figure>
     </div>
   </dialog>
   <dialog id="room-picker" class="media-dialog room-picker" aria-labelledby="room-picker-title">
@@ -438,7 +438,7 @@
   <dialog id="film-dialog" class="media-dialog film-dialog" aria-labelledby="film-title">
     <div class="dialog-inner">
       <div class="dialog-header"><h2 id="film-title">문수로 비스타 더파크 광고 영상 시안</h2><button type="button" data-close>닫기</button></div>
-      <video controls playsinline preload="none" poster="assets/hero.webp">
+      <video controls playsinline preload="none" data-poster="assets/hero.webp">
         <source src="munsuro-vista-vr-web.mp4" type="video/mp4">
         <track kind="captions" src="tour-film-ko.vtt" srclang="ko" label="한국어">
       </video>

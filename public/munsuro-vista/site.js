@@ -552,10 +552,13 @@
   for (const name of ['film', 'layout']) {
     const dialog = document.querySelector('#' + name + '-dialog');
     const video = dialog.querySelector('video');
+    const image = dialog.querySelector('img');
     const trigger = document.querySelector('[data-open-' + name + ']');
     trigger.addEventListener('click', () => {
+      if (image) image.loading = 'eager';
       dialog.showModal();
       if (video) {
+        if (video.dataset.poster && !video.poster) video.poster = video.dataset.poster;
         if (video.readyState === 0) {
           video.preload = 'auto';
           video.load();
