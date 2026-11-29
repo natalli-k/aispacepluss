@@ -186,13 +186,14 @@ html:has(.service-menu[open]) { overflow: hidden; }
 .hero-stage::before {
   content: "";
   z-index: -1;
-  background: linear-gradient(113deg, #101716c7 6%, #10171659 43%, transparent 76%),
-              linear-gradient(0deg, #101611aa 0%, #10161138 13%, transparent 35%),
-              linear-gradient(180deg, #10171666 0%, transparent 20%);
+  background: radial-gradient(ellipse 68% 29rem at 0 11rem, #171713a1, #1717135c 56%, transparent 100%),
+              radial-gradient(ellipse 35rem 10rem at 0 100%, #171713bd, transparent 100%),
+              linear-gradient(180deg, #171713ad 0%, #17171386 2.25rem, transparent 6rem);
 }
 .hero-inner { width: calc(100% - 2 * var(--gutter)); padding-block: clamp(5.5rem, 14.17svh, 10rem) 8rem; }
+.hero h1 span:last-child { display: block; }
 .section-name { margin-bottom: .9rem; font-size: .83rem; font-weight: 550; letter-spacing: .07em; }
-.hero .section-name { margin: .7rem 0 0; color: var(--white); font-size: clamp(1rem, 1.35vw, 1.22rem); font-weight: 500; letter-spacing: 0; }
+.hero .section-name { margin: 0 0 .6rem; color: var(--white); font-size: clamp(.83rem, 1.1vw, 1rem); font-weight: 500; letter-spacing: .015em; }
 h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.036em; line-height: 1.15; }
 h1 { font-size: clamp(3.4rem, 6.146vw, 7.4rem); font-weight: 300; line-height: 1.1; letter-spacing: -.035em; }
 h2 { font-size: clamp(2.25rem, 3.333vw, 4rem); }
@@ -719,6 +720,11 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 640px) {
   .hero-inner { padding-block: clamp(5.25rem, 11.6svh, 7rem) 8.4rem; }
+  .hero-stage::before {
+    background: radial-gradient(ellipse 120% 23rem at 0 9rem, #171713a1, #17171366 52%, transparent 100%),
+                radial-gradient(ellipse 25rem 9rem at 0 calc(100% - 4rem), #171713b5, transparent 100%),
+                linear-gradient(180deg, #171713ad 0%, #17171386 2.25rem, transparent 6rem);
+  }
   h1 { font-size: clamp(2.6rem, 12.82vw, 3.125rem); line-height: 1.06; letter-spacing: -.018em; }
   h1 span { display: block; }
   .hero-footer { bottom: max(3.45rem, env(safe-area-inset-bottom)); }
@@ -753,7 +759,6 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
   .contact-options label { justify-content: flex-start; padding-inline: .8rem; }
   .header { gap: .72rem; }
   .hero-scenes img, .hero-scenes video { object-position: 50% 56%; }
-  .hero-stage::before { background: linear-gradient(180deg, #101716a8 10%, #10171635 60%, #101716b5 100%); }
   .hero-case { font-size: .875rem; }
   .case-project { flex-direction: column; align-items: start; gap: .25rem; margin-bottom: .65rem; }
   .case-tabs button { font-size: .75rem; }
