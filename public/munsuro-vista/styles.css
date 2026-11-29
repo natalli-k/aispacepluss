@@ -399,35 +399,46 @@ html:has(.site-menu[open]) { overflow: hidden; }
   padding-block: 1.25rem 3rem;
 }
 .menu-bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: .75rem;
-  padding-bottom: 1rem;
+  padding-block: .6rem .88rem;
   border-bottom: 1px solid #9ba99b70;
+  background: var(--deep);
 }
 .menu-bar p { font: 500 clamp(1rem, 3vw, 1.4rem)/1.4 var(--serif); }
 .menu-close { border-color: #95a293; color: var(--paper); }
-.menu-main {
+.chapter-nav {
   display: grid;
-  grid-template-columns: 1fr 1.13fr;
-  align-items: center;
-  gap: clamp(1.35rem, 5vw, 5rem);
-  padding-block: clamp(2rem, 9vh, 7rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.15rem, 3.4vh, 2rem) clamp(.8rem, 2vw, 1.85rem);
+  padding-block: clamp(1.1rem, 4vh, 2.7rem);
 }
-.chapter-nav { display: grid; }
 .chapter-nav a {
-  padding-block: .28em;
+  display: block;
+  min-width: 0;
   border-bottom: 1px solid #b7c4b15e;
-  font: 500 clamp(1.7rem, 3.1vw, 3.3rem)/1.34 var(--serif);
-  letter-spacing: -.055em;
+  font: 520 clamp(1rem, 1.65vw, 1.45rem)/1.35 var(--serif);
+  letter-spacing: -.035em;
   text-decoration: none;
-  transition: color .25s ease, padding .35s var(--opening-ease);
 }
-.chapter-nav a:hover, .chapter-nav a:focus-visible { color: #e0eecf; padding-left: .22em; }
-.menu-image { position: relative; overflow: hidden; }
-.menu-image img { width: 100%; height: auto; }
-.vista-motion .site-menu[open] .menu-main { animation: vista-menu-in .5s var(--opening-ease) both; }
+.chapter-image { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #334438; }
+.chapter-image img { width: 100%; height: 100%; object-fit: cover; }
+.chapter-map { background: #e7eae2; }
+.chapter-map img { object-fit: contain; }
+.chapter-label { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-height: 2.6rem; padding-block: .35rem; }
+.chapter-label > span { color: #dfcba4; font: 500 .84rem var(--sans); }
+.chapter-nav a:is(:hover, :focus-visible, [aria-current]) { border-bottom-color: #dfcba4; color: #f7e6c7; }
+.chapter-nav a[aria-current] .chapter-label { font-weight: 650; }
+.vista-motion .site-menu[open] .chapter-nav { animation: vista-menu-in .5s var(--opening-ease) both; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .chapter-image img { transition: transform .4s var(--opening-ease); }
+  .chapter-nav a:is(:hover, :focus-visible) .chapter-image img { transform: scale(1.045); }
+}
 @keyframes vista-menu-in { from { opacity: .25; transform: translateY(16px); } }
 
 
@@ -633,8 +644,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .topbar { min-height: 4.2rem; gap: .42rem; }
   .topbar .menu-button { padding-inline: .57rem; gap: .35rem; font-size: .82rem; }
   .menu-shell { width: calc(100% - 2rem); }
-  .menu-main { grid-template-columns: 1fr; padding-block: 1.4rem; }
-  .menu-image img { max-height: 15rem; object-fit: cover; }
+  .chapter-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .film-scene { min-height: 66svh; }
   .hero-stage { min-height: max(100svh, 31rem); }
   .hero h1 { font-size: clamp(2.75rem, 11vw, 4.7rem); }
@@ -649,5 +659,5 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .menu-mark { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .film-visual video, .chapter-nav a { transition: none; }
+  .film-visual video { transition: none; }
 }

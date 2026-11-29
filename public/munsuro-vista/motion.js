@@ -1,6 +1,7 @@
 (() => {
   const menu = document.querySelector('.menu-button');
   const panel = document.querySelector('.site-menu');
+  const chapterLinks = [...panel.querySelectorAll('.chapter-nav a')];
   const hero = document.querySelector('.hero');
   const openingSequence = hero.closest('.opening-sequence');
   const stage = hero.querySelector('.hero-stage');
@@ -66,11 +67,28 @@
   }
 
   menu.addEventListener('click', () => {
+    const readingLine = topbar.offsetHeight + Math.min(innerHeight * .2, 110);
+    let currentLink;
+    let currentTop = -Infinity;
+    for (const link of chapterLinks) {
+      const top = document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top ?? Infinity;
+      if (top <= readingLine && top > currentTop) {
+        currentLink = link;
+        currentTop = top;
+      }
+    }
+    for (const link of chapterLinks) {
+      if (link === currentLink) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
     panel.showModal();
     menu.setAttribute('aria-expanded', 'true');
   });
   panel.querySelector('.menu-close').addEventListener('click', () => panel.close());
-  panel.querySelectorAll('a').forEach(link => link.addEventListener('click', () => panel.close()));
+  panel.querySelector('.chapter-nav').addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.target.closest('a')) panel.close();
+  });
   panel.addEventListener('close', () => menu.setAttribute('aria-expanded', 'false'));
   const dialogObserver = new MutationObserver(syncScenes);
   document.querySelectorAll('dialog').forEach(dialog => {
