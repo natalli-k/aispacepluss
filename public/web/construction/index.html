@@ -65,8 +65,18 @@
         </div>
         <figure class="project-reel">
           <div class="reel-frame" data-scene-media="reel">
+            <picture class="reel-placeholder" aria-hidden="true">
+              <source media="(max-width: 640px)"
+                      srcset="data:image/webp;base64,UklGRgYBAABXRUJQVlA4IPoAAACwCACdASokADAAPulkp00pJaOiLjgMySAdCWcAw3QME0X6qOobDAFmUvIdzVhCVfRHLndglasQVhmS/1iDlNNkKPnQ4yLP3dn89mKL1wAA/u1UWTudtNUSUXLxVOhYLGIRJhWAoIsKfO8/lEmZ8kO6moShFzpMx7v1P5N966i+1h1K9ljCYZfAD1E4x4GxhKmz43JWz/El/ZlAfbCykOqAj2O+8YNcbABcxMsccR4KmKPE0uyN5+cgWFyG7JW8MFKj1Zf+IbD7rCYW/STQw+wH1ZRIKuAV/V0x4cOwrp0bHMYnNwiPSumrgcpiuB3CiUbWPszRwyIeQAAA">
+              <img width="48" height="30" alt=""
+                   src="data:image/webp;base64,UklGRgQBAABXRUJQVlA4IPgAAAAwCACdASowAB4APt1ipE0opiOiNVv4ARAbiWIAs5rgMEA/QD3/7sAAwC6yvybxGfJ6G5xLAFGEQNTUfldKuSMS/3mM+bauZnigAAD+5zVnr6EnIJPRPb+IlRePo2ma+yzqF/vfpLiWX+3tXHnqEdsecwdDEkCaqAs3KuSMR8H00wH9XuStcCA6e6BbAGVtXGq4f31JDbT7Df8iDgc+sbiPHx68DATTOMsURrzgLKvBSEiG0ghnLjAU2MGrE0HN5na0nWToX7C9Jcs+rVyqsnLLyoXjJW/8mCibE5rM6p7JZYze/7LptgPO2XnSUclpDL4cv8QXmJT8AA==">
+            </picture>
+            <picture class="reel-poster" aria-hidden="true">
+              <source media="(max-width: 640px)" width="600" height="800" data-srcset="reel-first-portrait.webp">
+              <img width="1152" height="720" decoding="async" alt="" data-src="reel-first-landscape.webp">
+            </picture>
             <video muted playsinline loop preload="none" width="1440" height="900"
-                   data-poster="/munsuro-vista/assets/living.webp" aria-hidden="true"
+                   aria-hidden="true"
                    data-src="/munsuro-vista/assets/vista-evening-landscape.mp4"
                    data-compact="/munsuro-vista/assets/vista-evening-portrait.mp4"></video>
             <button class="scene-toggle reel-toggle" type="button" data-video-name="거실 영상" aria-label="거실 영상 재생" hidden><span aria-hidden="true"></span></button>
