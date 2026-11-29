@@ -4,6 +4,7 @@
   const menu = document.querySelector('.service-menu');
   const menuToggle = document.querySelector('.menu-toggle');
   const header = document.querySelector('.header');
+  const main = document.querySelector('main');
   const chapters = [...document.querySelectorAll('#planning, #production, #marketing, #contact')].reverse();
   const projectReveal = document.querySelector('.project-reveal');
   const marketing = document.querySelector('#marketing');
@@ -41,7 +42,7 @@
   window.addEventListener('scroll', scheduleHeader, { passive: true });
   window.addEventListener('resize', scheduleHeader, { passive: true });
   window.addEventListener('pageshow', scheduleHeader);
-  if ('ResizeObserver' in window) new ResizeObserver(scheduleHeader).observe(document.querySelector('main'));
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleHeader).observe(main);
   syncHeader();
 
   if (typeof menu.showModal === 'function') {
@@ -147,6 +148,7 @@
       .to('.hero-inner', { yPercent: -6, opacity: .26, duration: 1, ease: 'none' }, 0);
 
     if (conditions.tallViewport && CSS.supports('mask-image', 'linear-gradient(transparent, black)')) {
+      main.classList.add('has-plan-transition');
       projectReveal.classList.add('has-scene-transition');
       opening.fromTo(projectReveal, { '--scene-feather': '17%' }, {
         '--scene-feather': '0%', duration: .28, ease: 'none'
@@ -176,6 +178,7 @@
 
     return () => {
       disposePlan?.();
+      main.classList.remove('has-plan-transition');
       projectReveal.classList.remove('has-scene-transition');
       hero.classList.remove('is-presentation');
     };
