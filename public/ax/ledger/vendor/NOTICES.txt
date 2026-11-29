@@ -1,0 +1,9 @@
+PDF.js 6.5.438, Mozilla and contributors
+https://github.com/mozilla/pdf.js/releases/tag/v6.5.438
+Distributed under Apache License 2.0; see LICENSE-pdfjs.txt.
+The minified browser build and worker from the pdfjs-dist npm package use .js
+extensions here so the site's static preview serves them as JavaScript modules.
+
+fflate 0.8.3, Arjun Barrett
+https://github.com/101arrowz/fflate
+The browser ES module is distributed under MIT; see LICENSE-fflate.txt.

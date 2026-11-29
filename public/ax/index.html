@@ -9,7 +9,9 @@
   <title>제조 AX | 공간더하기</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/ax/style.css">
+  <link rel="stylesheet" href="/ax/ledger/style.css">
   <script src="/ax/film-playback.js" defer></script>
+  <script src="/ax/ledger/app.js" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#core">본문 바로가기</a>
@@ -21,7 +23,7 @@
       </a>
       <nav aria-label="제조 AX 페이지">
         <a href="#visit">첫 방문</a>
-        <a href="#history">데모</a>
+        <a href="#purchase-ledger">매입대장</a>
         <a class="nav-contact" href="#contact">문의</a>
       </nav>
     </div>
@@ -35,7 +37,7 @@
           <p class="intro">담당자가 실제로 쓰는 양식과 일하는 순서를 보고, 반복 입력이나 확인 과정에서 줄일 수 있는 부분을 찾습니다.</p>
           <div class="actions">
             <a class="button primary" href="#contact">현장 방문 문의</a>
-            <a class="text-link" href="#history">검사성적서 데모 보기</a>
+            <a class="text-link" href="#purchase-ledger">매입대장 데모 실행</a>
           </div>
         </div>
         <dl class="work-examples" aria-label="첫 방문에서 함께 살펴볼 것">
@@ -43,6 +45,43 @@
           <div><dt>일하는 순서</dt><dd>누가 언제 기록하고 어디에 다시 입력하는지</dd></div>
           <div><dt>결과 확인</dt><dd>누가 어떤 기준으로 결과를 확인하는지</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <section id="purchase-ledger" class="section wrap ledger-demo" aria-labelledby="ledger-title">
+      <div class="section-heading">
+        <h2 id="ledger-title">거래명세서 PDF → 엑셀 매입대장</h2>
+        <p>PDF 한 장에서 거래일자, 공급자, 문서번호와 금액을 읽어 예시 매입대장에 한 줄을 추가합니다.</p>
+      </div>
+      <div class="ledger-entry">
+        <div>
+          <h3>예시로 바로 실행</h3>
+          <p>가상 거래명세서 한 장으로 입력 결과를 확인해 보세요.</p>
+          <div class="ledger-actions">
+            <button type="button" class="button ledger-start" data-ledger-sample disabled>예시 PDF로 실행</button>
+            <a href="/ax/ledger/sample-statement.pdf">예시 PDF 보기</a>
+          </div>
+        </div>
+        <form>
+          <label for="ledger-pdf">내 거래명세서로 실행</label>
+          <p id="ledger-file-help">텍스트가 있는 PDF 한 페이지 · 최대 5 MB</p>
+          <div class="ledger-file">
+            <input id="ledger-pdf" type="file" accept=".pdf,application/pdf" aria-describedby="ledger-file-help" required disabled>
+            <button type="submit" class="button ledger-secondary" disabled>대장에 추가</button>
+          </div>
+        </form>
+      </div>
+      <p class="ledger-note">파일은 브라우저 안에서 처리합니다. 결과는 엑셀로 내려받으세요. 페이지를 새로 열면 예시 대장부터 시작합니다.</p>
+      <p class="ledger-status" role="status" aria-live="polite" hidden></p>
+      <div class="ledger-heading">
+        <div><h3>예시 매입대장</h3><p data-ledger-count>불러오는 중</p></div>
+        <a class="button ledger-secondary" data-ledger-download download="매입대장.xlsx" hidden>엑셀 다운로드</a>
+      </div>
+      <div class="ledger-table" role="region" aria-label="예시 매입대장 입력 결과" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">행</th><th scope="col">거래일자</th><th scope="col">공급자</th><th scope="col">문서번호</th><th scope="col">공급가액</th><th scope="col">부가세</th><th scope="col">합계</th></tr></thead>
+          <tbody></tbody>
+        </table>
       </div>
     </section>
 
