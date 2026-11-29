@@ -133,12 +133,20 @@
           <div class="case-stage swiper">
             <div class="swiper-wrapper">
               <figure class="case-panel case-film swiper-slide" id="case-film">
-                <video class="case-media" controls playsinline preload="none" width="1920" height="1080"
-                     data-poster="case-film-poster.webp" aria-label="문수로 비스타 더파크 광고 영상 시안">
-                  <source src="/munsuro-vista/munsuro-vista-vr-web.mp4" type="video/mp4">
-                  <track kind="captions" src="/munsuro-vista/tour-film-ko.vtt" srclang="ko" label="한국어">
-                </video>
-                <figcaption class="case-caption">단지 · 중앙정원 · 84A 견본주택</figcaption>
+                <div class="case-film-player">
+                  <video class="case-media" controls playsinline preload="none" width="1920" height="1080"
+                         data-poster="case-film-poster.webp" aria-label="문수로 비스타 더파크 광고 영상 시안">
+                    <source src="/munsuro-vista/munsuro-vista-vr-web.mp4" type="video/mp4">
+                    <track kind="captions" src="/munsuro-vista/tour-film-ko.vtt" srclang="ko" label="한국어">
+                  </video>
+                  <div class="case-preview" hidden>
+                    <img src="case-film-poster.webp" width="960" height="540" loading="lazy" decoding="async" alt="">
+                    <video muted playsinline loop preload="none" data-src="case-film-preview.mp4" aria-hidden="true"></video>
+                    <button class="case-film-play" type="button"><span aria-hidden="true"></span>전체 영상 재생</button>
+                    <button class="scene-toggle case-preview-toggle" type="button" aria-label="미리보기 재생" hidden><span aria-hidden="true"></span></button>
+                  </div>
+                </div>
+                <figcaption class="case-caption">단지·중앙정원 CG · 84A 견본주택</figcaption>
               </figure>
               <figure class="case-panel case-plan swiper-slide" id="case-plan">
                 <video class="case-media" controls playsinline preload="none" width="1600" height="900"
