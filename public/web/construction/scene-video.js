@@ -1,0 +1,93 @@
+(() => {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width: 640px)');
+  const menu = document.querySelector('.mobile-menu');
+  const showroom = document.querySelector('.showroom-dialog');
+  const scenes = [...document.querySelectorAll('[data-scene-media]')].map(element => ({
+    element,
+    video: element.querySelector('video'),
+    button: element.querySelector('.scene-toggle'),
+    visible: false,
+    preference: undefined,
+    failedSource: undefined
+  }));
+  const [opening, reel] = scenes;
+  let openingCutoff;
+
+  function reflectPlayback({ video, button }) {
+    const playing = !video.paused;
+    button.dataset.playing = String(playing);
+    button.setAttribute('aria-label', button.dataset.videoName + (playing ? ' 일시정지' : ' 재생'));
+  }
+
+  function syncPlayback() {
+    const active = opening.visible ? opening : reel.visible ? reel : null;
+    const canAutoplay = !reducedMotion.matches && !navigator.connection?.saveData;
+    for (const scene of scenes) {
+      const { element, video, preference } = scene;
+      if (scene !== active || !(preference ?? canAutoplay) || document.hidden || menu.open || showroom.open) {
+        video.pause();
+        continue;
+      }
+
+      const source = (compact.matches && video.dataset.compact) || video.dataset.src;
+      if (scene.failedSource === source) continue;
+      if (video.getAttribute('src') !== source) {
+        element.classList.remove('is-video-ready');
+        video.src = source;
+      }
+      if (video.paused) video.play().catch(() => reflectPlayback(scene));
+    }
+  }
+
+  function syncOpeningVisibility() {
+    const visible = window.scrollY < openingCutoff;
+    if (visible === opening.visible) return;
+    opening.visible = visible;
+    syncPlayback();
+  }
+
+  function measureOpening() {
+    openingCutoff = opening.element.offsetHeight * .57;
+    syncOpeningVisibility();
+  }
+
+  for (const scene of scenes) {
+    const { element, video, button } = scene;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      scene.preference = video.paused;
+      if (scene.failedSource) {
+        scene.failedSource = undefined;
+        video.removeAttribute('src');
+      }
+      syncPlayback();
+    });
+    video.addEventListener('play', () => reflectPlayback(scene));
+    video.addEventListener('pause', () => reflectPlayback(scene));
+    video.addEventListener('playing', () => element.classList.add('is-video-ready'));
+    video.addEventListener('error', () => {
+      element.classList.remove('is-video-ready');
+      scene.failedSource = video.getAttribute('src');
+      reflectPlayback(scene);
+    });
+    reflectPlayback(scene);
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    reel.visible = entry.isIntersecting && entry.intersectionRatio >= .28;
+    syncPlayback();
+  }, { threshold: .28 });
+  observer.observe(reel.element);
+  window.addEventListener('scroll', syncOpeningVisibility, { passive: true });
+  window.addEventListener('resize', measureOpening, { passive: true });
+  compact.addEventListener('change', syncPlayback);
+  reducedMotion.addEventListener('change', () => {
+    for (const scene of scenes) scene.preference = undefined;
+    syncPlayback();
+  });
+  document.addEventListener('visibilitychange', syncPlayback);
+  menu.addEventListener('toggle', syncPlayback);
+  new MutationObserver(syncPlayback).observe(showroom, { attributes: true, attributeFilter: ['open'] });
+  measureOpening();
+})();
