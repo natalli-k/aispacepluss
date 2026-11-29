@@ -49,6 +49,12 @@ h1 { margin-block: .9rem 1.4rem; font-size: clamp(2.7rem, 4.9vw, 4.4rem); font-w
 .section-heading { max-width: 44rem; }
 h2 { font-size: clamp(1.85rem, 3.6vw, 3.5rem); font-weight: 720; }
 .section-heading p { margin-top: .85rem; color: var(--muted); font-size: 1.05rem; word-break: keep-all; }
+.film-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem clamp(1.5rem, 4vw, 3rem); }
+.ax-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--forest); }
+.film-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem 1rem; }
+.film-caption button { min-height: 2.75rem; padding: .4rem .8rem; border: 1px solid var(--line); background: var(--paper); color: var(--forest); font: inherit; font-weight: 700; cursor: pointer; }
+.film-caption button:hover { background: #e9f0eb; }
+.film-caption button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 dt { font-size: 1.18rem; font-weight: 750; }
 dd { color: var(--muted); word-break: keep-all; }
 .visit-surface { background: #e9f0eb; }
@@ -73,7 +79,7 @@ figcaption { margin-top: .6rem; color: var(--muted); font-size: .875rem; }
 
 @media (max-width: 800px) {
   .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
-  .visit-grid, .demo-grid { grid-template-columns: 1fr; }
+  .visit-grid, .demo-grid, .film-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 520px) {
