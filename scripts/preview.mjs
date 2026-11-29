@@ -13,6 +13,7 @@ const types = {
   '.js': 'text/javascript',
   '.png': 'image/png',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
   '.mp4': 'video/mp4',
   '.vtt': 'text/vtt; charset=utf-8',
   '.woff2': 'font/woff2',

@@ -32,20 +32,20 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-content">
-        <p class="eyebrow">울산 남구 무거삼호지구</p>
-        <h1 id="hero-title">삼호산을<br>곁에 둔 집</h1>
-        <p class="hero-intro">정원을 사이에 둔 열 개 동. 문수로 비스타 더파크의 집과 단지를 둘러보세요.</p>
-        <div class="hero-actions">
-          <a class="button primary-action" href="#residences">평면 살펴보기</a>
-          <button type="button" class="button hero-film" data-open-film><span class="play-icon" aria-hidden="true"></span> 단지 영상</button>
-        </div>
-      </div>
       <figure class="hero-visual">
-        <img class="hero-image" src="assets/aerial.webp" width="1150" height="670"
-             alt="삼호산 녹지와 단지 정원을 함께 보여주는 문수로 비스타 더파크 조감도" fetchpriority="high">
-        <figcaption class="image-credit hero-caption">단지 조감 CG</figcaption>
+        <picture>
+          <source media="(max-width: 700px)" type="image/avif" srcset="assets/facade-portrait.avif">
+          <source type="image/avif" srcset="assets/facade-1280.avif 1280w, assets/facade-2000.avif 2000w" sizes="100vw">
+          <img class="hero-image" src="assets/hero.webp" width="2000" height="1000"
+               alt="삼호산 앞에 늘어선 문수로 비스타 더파크 주동의 단지 투시도" fetchpriority="high">
+        </picture>
+        <figcaption class="image-credit hero-caption">공식 단지 투시 CG</figcaption>
       </figure>
+      <div class="hero-masthead">
+        <p class="eyebrow">울산 남구 무거삼호지구</p>
+        <h1 id="hero-title">문수로<br>비스타 더파크</h1>
+      </div>
+      <button type="button" class="button hero-film" data-open-film><span class="play-icon" aria-hidden="true"></span> 단지 영상 보기</button>
     </section>
 
     <div class="facts" aria-label="단지 핵심 정보">
@@ -59,16 +59,15 @@
 
     <section class="block wrap complex" id="complex" aria-labelledby="complex-title">
       <div class="section-heading">
-        <p class="eyebrow">단지와 조경</p>
-        <h2 id="complex-title">집으로 이어지는 정원</h2>
+        <h2 id="complex-title">단지와 정원</h2>
       </div>
       <div class="complex-feature">
         <figure class="hero-figure">
-          <img src="assets/hero.webp" width="2000" height="1000" loading="lazy" alt="녹지 앞에 자리한 문수로 비스타 더파크 단지 투시도">
-          <figcaption class="image-credit">단지 투시 CG</figcaption>
+          <img src="assets/aerial.webp" width="1150" height="670" loading="lazy" alt="문수로 비스타 더파크 단지와 주변 녹지 조감도">
+          <figcaption class="image-credit">단지 조감 CG</figcaption>
         </figure>
         <div class="story">
-          <h3>열 개 동 사이로 걷는 길</h3>
+          <h3>열 개 동과 중앙 정원</h3>
           <p>단지 안에 마당과 어린이놀이터, 보행 공간을 두었습니다. 정원에서 집으로 이어지는 일상의 동선을 단지 배치에서 살펴보세요.</p>
           <button type="button" class="text-link" data-open-layout>단지 배치도 보기</button>
         </div>
@@ -94,8 +93,7 @@
       <div class="wrap block">
         <div class="section-heading residence-heading">
           <div>
-            <p class="eyebrow">집의 구조</p>
-            <h2 id="residences-title">하루에 맞는 평면</h2>
+            <h2 id="residences-title">주택형과 평면</h2>
           </div>
           <p>거실과 주방, 수납과 침실의 자리를<br>전용 68㎡·84㎡ 네 가지 타입에서 비교해 보세요.</p>
         </div>
@@ -154,8 +152,7 @@
         <figcaption class="image-credit">84B 견본주택 · 전시 연출 및 선택품목 포함</figcaption>
       </figure>
       <div class="options-copy">
-        <p class="eyebrow">마감과 선택품목</p>
-        <h2 id="options-title">손이 자주<br>닿는 곳</h2>
+        <h2 id="options-title">마감과 선택품목</h2>
         <p>주방, 드레스룸과 욕실의 마감부터 시스템에어컨과 중문 같은 생활 설비까지 확인해 보세요.</p>
         <div class="options-lists">
           <details>
@@ -176,8 +173,7 @@
       <div class="wrap block">
         <div class="section-heading place-heading">
           <div>
-            <p class="eyebrow">무거동의 생활권</p>
-            <h2 id="location-title">삼호산 가까이,<br>옥동 생활권으로</h2>
+            <h2 id="location-title">무거동과 옥동 생활권</h2>
           </div>
           <p>울산광역시 남구 무거동 1615-1번지 일원<br>무거삼호지구 11BL</p>
         </div>
@@ -211,13 +207,17 @@
 
     <section class="block wrap sale" id="sale" aria-labelledby="sale-title">
       <div class="section-heading">
-        <p class="eyebrow">공급 안내</p>
-        <h2 id="sale-title">계약 전에 확인할 것</h2>
+        <h2 id="sale-title">공급 안내</h2>
       </div>
       <div class="availability" aria-labelledby="availability-title">
         <div class="availability-intro">
           <h3 id="availability-title">타입별 공급 정보</h3>
           <p>최초 모집공고의 공급 기준입니다. 현재 선택 가능한 동·호와 가격은 현장에서 확인해 주세요.</p>
+          <div class="availability-filters" role="group" aria-label="전용면적 선택">
+            <button type="button" data-availability-size="all" aria-pressed="true">전체</button>
+            <button type="button" data-availability-size="68" aria-pressed="false">68㎡</button>
+            <button type="button" data-availability-size="84" aria-pressed="false">84㎡</button>
+          </div>
         </div>
         <div class="availability-list" id="availability-list"></div>
       </div>
@@ -246,7 +246,7 @@
       <div class="wrap visit-inner">
         <div>
           <p class="eyebrow">방문 안내</p>
-          <h2 id="visit-title">견본주택에서<br>집을 미리 만나보세요</h2>
+          <h2 id="visit-title">견본주택 안내</h2>
         </div>
         <div class="visit-details">
           <p><strong>견본주택</strong> 울산광역시 남구 달동 979</p>

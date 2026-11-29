@@ -100,12 +100,20 @@
     button.setAttribute('role', 'tab');
     button.setAttribute('aria-controls', panel.id);
     button.textContent = plan.name;
-    button.addEventListener('click', () => selectPlan(plan.id));
+    button.addEventListener('click', () => selectPlan(plan.id, { updateUrl: true }));
     tabs.append(button);
   });
 
-  function selectPlan(id) {
-    const plan = plans.find(item => item.id === id);
+  function planUrl(id) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('plan', id);
+    return url;
+  }
+
+  function selectPlan(id, { updateUrl = false } = {}) {
+    const plan = plans.find(item => item.id === id) ?? plans.find(item => item.id === '84a');
+    id = plan.id;
+    if (updateUrl) history.replaceState(history.state, '', planUrl(id));
     selectedPlan = plan;
     planTour.hidden = !tours[plan.name];
     planTour.dataset.tour = plan.name;
@@ -138,10 +146,14 @@
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    selectPlan(plans[next].id);
+    selectPlan(plans[next].id, { updateUrl: true });
     buttons[next].focus();
   });
-  selectPlan('84a');
+  function selectPlanFromLocation() {
+    selectPlan(new URLSearchParams(window.location.search).get('plan'));
+  }
+  selectPlanFromLocation();
+  window.addEventListener('popstate', selectPlanFromLocation);
 
   const galleryChoices = document.querySelector('.gallery-picks');
   const galleryImage = document.querySelector('#gallery-image');
@@ -153,38 +165,81 @@
     ['84B', '거실', 'living-84b.webp'],
     ['84B', '주방', 'kitchen.webp']
   ];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let galleryRequest = 0;
+  let galleryTransition;
+
   galleryRooms.forEach(([type, room, file], index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = type + ' ' + room;
     button.setAttribute('aria-pressed', String(index === 0));
-    button.addEventListener('click', () => {
-      galleryChoices.querySelectorAll('button').forEach(item => {
-        item.setAttribute('aria-pressed', String(item === button));
-      });
-      galleryImage.src = 'assets/' + file;
-      galleryImage.alt = type + ' 견본주택 ' + room;
-      galleryCaption.textContent = type + ' 견본주택 ' + room + ' · 전시 연출 및 선택품목 포함';
+    button.addEventListener('click', async () => {
+      const request = ++galleryRequest;
+      if (button.getAttribute('aria-pressed') === 'true') return;
+
+      const nextImage = new Image();
+      nextImage.src = 'assets/' + file;
+      await nextImage.decode().catch(() => {});
+      if (request !== galleryRequest) return;
+
+      const update = () => {
+        if (request !== galleryRequest) return;
+        galleryChoices.querySelectorAll('button').forEach(item => {
+          item.setAttribute('aria-pressed', String(item === button));
+        });
+        galleryImage.src = nextImage.src;
+        galleryImage.alt = type + ' 견본주택 ' + room;
+        galleryCaption.textContent = type + ' 견본주택 ' + room + ' · 전시 연출 및 선택품목 포함';
+      };
+
+      if (!document.startViewTransition || reduceMotion.matches) {
+        update();
+        return;
+      }
+      galleryTransition?.skipTransition();
+      galleryTransition = document.startViewTransition(update);
+      galleryTransition.finished.catch(() => {});
     });
     galleryChoices.append(button);
   });
 
   const availability = document.querySelector('#availability-list');
+  const availabilityFilters = document.querySelector('.availability-filters');
   plans.forEach(plan => {
     const row = document.createElement('a');
-    row.href = '#residences';
+    const url = planUrl(plan.id);
+    url.hash = 'residences';
+    row.href = url.href;
     row.className = 'availability-row';
+    row.dataset.size = plan.id.slice(0, 2);
     row.setAttribute('aria-label', plan.name + ' 평면 정보');
     for (const label of [plan.name, '전용 ' + plan.exclusive + '㎡', '최초 ' + plan.homes + '세대', '평면 보기']) {
       const span = document.createElement('span');
       span.textContent = label;
       row.append(span);
     }
-    row.addEventListener('click', () => {
+    row.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState(null, '', url);
       selectPlan(plan.id);
+      document.querySelector('#residences').scrollIntoView();
       document.getElementById('tab-' + plan.id).focus({ preventScroll: true });
     });
     availability.append(row);
+  });
+
+  availabilityFilters.addEventListener('click', event => {
+    const button = event.target.closest('[data-availability-size]');
+    if (!button) return;
+    const { availabilitySize: size } = button.dataset;
+    availabilityFilters.querySelectorAll('button').forEach(item => {
+      item.setAttribute('aria-pressed', String(item === button));
+    });
+    availability.querySelectorAll('.availability-row').forEach(row => {
+      row.hidden = size !== 'all' && row.dataset.size !== size;
+    });
   });
 
   const tourDialog = document.querySelector('#tour-dialog');
