@@ -74,6 +74,11 @@
 
   contactServices.hidden = false;
   contactServices.addEventListener('change', prepareInquiry);
+  marketing.querySelector('.campaign-contact').addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    contactServices.querySelector('#contact-marketing').checked = true;
+    prepareInquiry();
+  });
   window.addEventListener('pageshow', prepareInquiry);
   prepareInquiry();
 
@@ -164,17 +169,11 @@
       scrollTrigger: { trigger: marketing, start: 'top bottom', end: 'top 20%', scrub: true }
     });
 
-    gsap.timeline({
-      scrollTrigger: { id: 'marketing-flow', trigger: flow, start: 'top 90%', end: 'top 55%', scrub: true }
-    })
-      .fromTo(flow, { '--flow-progress': 0 }, { '--flow-progress': 1, duration: 1, ease: 'none' }, 0)
-      .from([...flow.querySelectorAll('.flow-steps li')].slice(1).map(step => step.querySelector('.flow-scene')), {
-        y: 8,
-        opacity: .65,
-        duration: .28,
-        stagger: .3,
-        ease: 'power1.out'
-      }, .4);
+    gsap.fromTo(flow, { '--flow-progress': 0 }, {
+      '--flow-progress': 1,
+      ease: 'none',
+      scrollTrigger: { id: 'marketing-flow', trigger: flow.querySelector('.flow-track'), start: 'top 85%', end: 'bottom 53%', scrub: true }
+    });
 
     return () => {
       disposePlan?.();

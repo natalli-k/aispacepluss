@@ -618,29 +618,34 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #26372e;
-  border: 1px solid #fffdf83a;
+  color: var(--white);
+  text-decoration: none;
 }
 .flow-scene img { width: 100%; height: 100%; object-fit: cover; }
-.flow-scene:is(a:hover, a:focus-visible) { border-color: #edc789; }
-.flow-ad img { filter: brightness(.82); }
-.flow-film-mark {
+.flow-scene::after {
+  content: "";
   position: absolute;
-  display: grid;
-  place-items: center;
-  width: clamp(1.9rem, 4vw, 3.25rem);
-  aspect-ratio: 1;
-  border: 1px solid #fffdf8a8;
-  border-radius: 50%;
-  background: #17241e9c;
+  inset: 0;
+  background: linear-gradient(0deg, #101a14f2, #101a14d9 31%, #101a1459 52%, transparent 73%);
+  pointer-events: none;
 }
-.flow-film-mark::after { content: ""; border-block: .29rem solid transparent; border-left: .44rem solid var(--white); }
+.flow-scene-arrow {
+  position: absolute;
+  z-index: 1;
+  right: 1.05rem;
+  bottom: .92rem;
+  color: #f8dbab;
+}
+.flow-scene:is(a:hover, a:focus-visible) strong { text-decoration: underline; }
 .flow-booking { background: radial-gradient(ellipse at top left, #48594a, #26352d 66%); }
 .booking-preview {
   display: grid;
   justify-items: center;
+  align-self: start;
   gap: .5rem;
-  width: clamp(5.1rem, 16vw, 10rem);
-  padding: clamp(.46rem, 1.65vw, 1.4rem);
+  width: clamp(6.75rem, 18vw, 10rem);
+  margin-top: clamp(.85rem, 2.2vw, 2rem);
+  padding: clamp(.6rem, 1.25vw, 1.1rem);
   border: 1px solid #b1a58d;
   background: #f1e9d7;
   color: #303b30;
@@ -658,9 +663,15 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
 }
 .booking-calendar i { aspect-ratio: 1; border: 1px solid #8e9485; }
 .booking-calendar i:nth-child(2) { background: #455648; border-color: #455648; }
-.flow-copy { margin-top: .72rem; }
+@media (min-width: 641px) and (max-width: 900px) {
+  .booking-preview { width: 4.25rem; margin-top: .48rem; padding: .3rem; }
+  .booking-preview > span:last-child { display: none; }
+  .booking-calendar { width: 1.75rem; }
+}
+.flow-copy { position: absolute; z-index: 1; inset: auto 2.6rem .9rem 1rem; }
 .flow-copy strong { display: block; font-size: clamp(.95rem, 2vw, 1.42rem); font-weight: 580; line-height: 1.35; }
-.flow-copy > span { display: block; margin-top: .35rem; color: #e0ddcf; font-size: clamp(.73rem, 1.2vw, .94rem); line-height: 1.5; }
+.flow-copy > span { display: block; margin-top: .22rem; color: #ece7da; font-size: clamp(.73rem, 1.2vw, .94rem); line-height: 1.5; }
+.campaign-contact { min-height: 2.75rem; margin-top: clamp(1.2rem, 3vw, 2.3rem); }
 .contact { padding-top: 0; background: var(--outro); color: var(--white); }
 .contact-inner { padding-top: clamp(2rem, 4.5vw, 4rem); border-top: 1px solid #fffdf84a; }
 .contact-inner h2 { font-size: clamp(2.55rem, 6vw, 5.6rem); }
@@ -781,18 +792,18 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
   .marketing { min-height: clamp(31rem, 78svh, 44rem); padding-top: clamp(14rem, 37svh, 19rem); }
   .marketing-visual { height: min(76svh, 34rem); }
   .marketing-visual img { object-position: 55% 39%; }
-  .flow-graphic { --flow-gap: .75rem; --flow-row: clamp(4.5rem, 23vw, 8rem); }
+  .flow-graphic { --flow-gap: .8rem; --flow-row: clamp(8.5rem, 46vw, 13.5rem); }
   .flow-steps { grid-template-columns: minmax(0, 1fr); }
   .flow-steps li {
     display: grid;
-    grid-template-columns: 1rem minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: 1rem minmax(0, 1fr);
     align-items: center;
     gap: clamp(.65rem, 3vw, 1.3rem);
     height: var(--flow-row);
   }
   .flow-track { top: calc(var(--flow-row) / 2); right: auto; bottom: calc(var(--flow-row) / 2); left: .5rem; width: 1px; height: auto; }
   .flow-track span { transform: scaleY(var(--flow-progress, 1)); transform-origin: center top; }
-  .flow-node, .flow-copy { margin: 0; }
+  .flow-node { margin: 0; }
   .flow-scene { height: 100%; aspect-ratio: auto; }
   .booking-preview { gap: .28rem; }
 }

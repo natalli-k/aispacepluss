@@ -196,31 +196,33 @@
           <ol class="flow-steps" aria-label="분양 캠페인 운영 흐름">
             <li>
               <span class="flow-node" aria-hidden="true"></span>
-              <a class="flow-scene flow-ad" href="#case-film" aria-label="문수로 광고 영상 시안 열기">
+              <a class="flow-scene flow-ad" href="#case-film" aria-label="광고 노출 · 문수로 광고 영상 시안 보기">
                 <img src="case-film-thumb.webp" width="480" height="270" loading="lazy" decoding="async" alt="">
-                <span class="flow-film-mark" aria-hidden="true"></span>
+                <span class="flow-copy"><strong>광고 노출</strong><span>영상 · 안내 페이지</span></span>
+                <span class="flow-scene-arrow" aria-hidden="true">↗</span>
               </a>
-              <div class="flow-copy"><strong>광고 노출</strong><span>영상 · 안내 페이지</span></div>
             </li>
             <li>
               <span class="flow-node" aria-hidden="true"></span>
-              <div class="flow-scene flow-booking" aria-hidden="true">
-                <div class="booking-preview">
+              <div class="flow-scene flow-booking">
+                <div class="booking-preview" aria-hidden="true">
                   <span class="booking-calendar"><i></i><i></i><i></i></span>
                   <span>방문 예약</span>
                 </div>
+                <span class="flow-copy"><strong>문의·예약</strong><span>현장 상담 연결</span></span>
               </div>
-              <div class="flow-copy"><strong>문의·예약</strong><span>현장 상담 연결</span></div>
             </li>
             <li>
               <span class="flow-node" aria-hidden="true"></span>
-              <a class="flow-scene flow-visit" href="#case-showroom" aria-label="문수로 360도 견본주택 시안 열기">
+              <a class="flow-scene flow-visit" href="#case-showroom" aria-label="현장 방문 · 문수로 360도 견본주택 시안 보기">
                 <img src="case-showroom-thumb.webp" width="480" height="270" loading="lazy" decoding="async" alt="">
+                <span class="flow-copy"><strong>현장 방문</strong><span>예약 · 방문 확인</span></span>
+                <span class="flow-scene-arrow" aria-hidden="true">↗</span>
               </a>
-              <div class="flow-copy"><strong>현장 방문</strong><span>예약 · 방문 확인</span></div>
             </li>
           </ol>
         </div>
+        <a class="section-link campaign-contact" href="#contact">미분양 캠페인 문의 <span aria-hidden="true">↘</span></a>
       </div>
     </section>
 
@@ -233,7 +235,7 @@
             <div class="contact-options">
               <label><input type="checkbox" value="사전 기획"> 사전 기획</label>
               <label><input type="checkbox" value="디지털 제작"> 디지털 제작</label>
-              <label><input type="checkbox" value="미분양 마케팅"> 미분양 마케팅</label>
+              <label><input id="contact-marketing" type="checkbox" value="미분양 마케팅"> 미분양 마케팅</label>
             </div>
           </fieldset>
           <div class="contact-compose">
