@@ -6,6 +6,7 @@
   const openingSequence = hero.closest('.opening-sequence');
   const stage = hero.querySelector('.hero-stage');
   const complex = document.querySelector('.complex-scene');
+  const garden = document.querySelector('.garden-scene');
   const topbar = document.querySelector('.topbar');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 700px)');
@@ -117,10 +118,13 @@
     if (!motionEnabled()) return;
     const progress = Math.max(0, Math.min(1, 1 - bounds.top / opening.height));
     openingSequence.style.setProperty('--opening-progress', progress.toFixed(4));
-    if (bounds.top < innerHeight && bounds.bottom > 0) {
-      const progress = (innerHeight - bounds.top) / (innerHeight + bounds.height);
-      complex.style.setProperty('--complex-progress', progress.toFixed(4));
-    }
+    setSceneProgress(complex, bounds);
+    setSceneProgress(garden, garden.getBoundingClientRect());
+  }
+  function setSceneProgress(scene, bounds) {
+    if (bounds.top >= innerHeight || bounds.bottom <= 0) return;
+    const progress = (innerHeight - bounds.top) / (innerHeight + bounds.height);
+    scene.style.setProperty('--scene-progress', progress.toFixed(4));
   }
   function queueFrame() {
     if (!frame) frame = requestAnimationFrame(updateFrame);
@@ -134,7 +138,8 @@
     if (!motionEnabled()) {
       for (const item of scenes) item.preference = undefined;
       openingSequence.style.removeProperty('--opening-progress');
-      complex.style.removeProperty('--complex-progress');
+      complex.style.removeProperty('--scene-progress');
+      garden.style.removeProperty('--scene-progress');
     }
     syncScenes();
     resizeStage();
@@ -167,7 +172,7 @@
     }, { threshold: .15 });
     scenes.filter(item => item !== openingMedia).forEach(({ scene }) => mediaObserver.observe(scene));
 
-    const reveals = document.querySelectorAll('.garden-photo, .residence-heading, .place-heading');
+    const reveals = document.querySelectorAll('.residence-heading, .place-heading');
     const revealObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
