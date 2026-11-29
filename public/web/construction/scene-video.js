@@ -21,7 +21,7 @@
       observer.unobserve(target);
     }
   }, { rootMargin: '200px 0px' });
-  for (const video of document.querySelectorAll('video[data-poster]')) posterObserver.observe(video);
+  for (const video of document.querySelectorAll('.case-media[data-poster]')) posterObserver.observe(video);
 
   function reflectPlayback({ video, button }) {
     const playing = !video.paused;
@@ -84,9 +84,10 @@
   }
 
   const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .04 && !reel.video.poster) reel.video.poster = reel.video.dataset.poster;
     reel.visible = entry.isIntersecting && entry.intersectionRatio >= .28;
     syncPlayback();
-  }, { threshold: .28 });
+  }, { threshold: [.04, .28] });
   observer.observe(reel.element);
   window.addEventListener('scroll', syncOpeningVisibility, { passive: true });
   window.addEventListener('resize', measureOpening, { passive: true });

@@ -4,6 +4,7 @@
   const menu = document.querySelector('.mobile-menu');
   const header = document.querySelector('.header');
   const chapters = [...document.querySelectorAll('#planning, #production, #marketing, #contact')].reverse();
+  const projectReveal = document.querySelector('.project-reveal');
   const marketing = document.querySelector('#marketing');
   const chapterLinks = [...header.querySelectorAll('a[href^="#"]')];
   let currentChapter;
@@ -14,7 +15,7 @@
     const y = window.scrollY;
     const headerHeight = header.offsetHeight;
     const scrollRange = document.scrollingElement.scrollHeight - window.innerHeight;
-    const isOverHero = y < hero.offsetHeight - headerHeight;
+    const isOverHero = projectReveal.getBoundingClientRect().bottom > headerHeight + 1;
     const isOverOutro = marketing.getBoundingClientRect().top <= headerHeight + 1;
     const readingLine = headerHeight + Math.min(window.innerHeight * .18, 100);
     const chapter = scrollRange - y <= 4

@@ -201,25 +201,57 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   padding-block: clamp(4.5rem, 10vw, 9rem);
   background: var(--paper);
 }
-.project-reveal { min-height: 100svh; padding-block: clamp(3.5rem, 7svh, 6rem); }
+.project-reveal { padding: 0; background: var(--film); color: var(--white); }
 .project-reveal-grid {
-  width: min(calc(100% - 2 * var(--gutter)), 89rem);
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .72fr);
-  align-items: start;
-  gap: clamp(1.5rem, 5.4vw, 5.5rem);
+  align-items: end;
+  min-height: max(100svh, 32rem);
+  isolation: isolate;
 }
-.project-reel { width: min(100%, 27.375rem); justify-self: end; }
-.reel-frame { position: relative; background: var(--film); }
-.reel-frame video { width: 100%; height: auto; aspect-ratio: 10 / 17; object-fit: cover; object-position: 48% 51%; }
-.project-reel figcaption { margin-top: .65rem; color: var(--muted); font-size: .77rem; line-height: 1.5; }
+.project-reel, .reel-frame { position: absolute; inset: 0; }
+.reel-frame video { width: 100%; height: 100%; object-fit: cover; object-position: 48% 51%; }
+.reel-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #101613b8, transparent 26%),
+              linear-gradient(0deg, #101613ec, #111a15bd 25%, #1016132b 55%, transparent 72%);
+  pointer-events: none;
+}
+.project-reel figcaption {
+  position: absolute;
+  right: calc(var(--gutter) + 3.5rem);
+  bottom: max(1.6rem, env(safe-area-inset-bottom));
+  left: var(--gutter);
+  color: #fffdf7;
+  font-size: .77rem;
+  line-height: 1.5;
+  pointer-events: none;
+}
 .reel-toggle {
   position: absolute;
-  right: .9rem;
-  bottom: .9rem;
+  z-index: 1;
+  right: var(--gutter);
+  bottom: max(1rem, env(safe-area-inset-bottom));
 }
-.reveal-copy { padding-top: clamp(3rem, 9.2svh, 7rem); }
-.reveal-copy .section-link { margin-top: 1.2rem; }
+.reveal-copy {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 2 * var(--gutter)), 89rem);
+  padding-block: 2rem clamp(5.5rem, 13svh, 9rem);
+  pointer-events: none;
+}
+.reveal-copy h2 {
+  max-width: 15ch;
+  font-size: clamp(2.7rem, 6vw, 5.75rem);
+  font-weight: 350;
+}
+.reveal-copy .section-link {
+  min-height: 2.75rem;
+  margin-top: 1.2rem;
+  pointer-events: auto;
+}
 .contact-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -507,7 +539,7 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
   .header-nav { display: none; }
   .mobile-menu { display: block; }
   html:has(.mobile-menu[open]) { overflow: hidden; }
-  .project-reveal-grid, .contact-inner { grid-template-columns: minmax(0, 1fr); }
+  .contact-inner { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .hero-inner { padding-block: clamp(5.25rem, 11.6svh, 7rem) 8.4rem; }
@@ -517,10 +549,8 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
   .hero-credit { max-width: 12rem; font-size: .7rem; line-height: 1.5; }
   .showroom-dialog { width: calc(100% - .75rem); }
   .showroom-dialog iframe { height: min(76dvh, 42rem); }
-  .project-reveal { padding-block: clamp(4rem, 14svh, 8.2rem) 3rem; }
-  .reveal-copy { padding-top: 1.6rem; }
-  .project-reel { width: min(67vw, 26rem); }
-  .reel-frame video { aspect-ratio: 2 / 3; }
+  .reel-frame video { object-position: 46% 52%; }
+  .reveal-copy { padding-bottom: clamp(6rem, 14svh, 8rem); }
   .planning-media { grid-template-columns: minmax(0, 1fr); }
   .planning.has-scroll-sequence .planning-media { height: clamp(17rem, 52svh, 29rem); }
   .marketing { min-height: clamp(31rem, 78svh, 44rem); padding-top: clamp(14rem, 37svh, 19rem); }
