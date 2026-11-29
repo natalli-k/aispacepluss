@@ -54,6 +54,73 @@
 
   if (!gsap || !ScrollTrigger) return;
 
+  function enablePlanSequence(planning) {
+    const video = planning.querySelector('.plan-scroll-video');
+    const events = new AbortController();
+    const { signal } = events;
+    const frameInterval = 1 / 24;
+    let progress = 0;
+
+    function renderFrame() {
+      if (video.readyState < 2 || video.seeking) return;
+      const time = Math.max(0, video.duration - frameInterval) * progress;
+      if (Math.abs(video.currentTime - time) >= frameInterval) video.currentTime = time;
+      else video.classList.add('is-frame-ready');
+    }
+
+    function loadFrames() {
+      if (video.hasAttribute('src')) return;
+      video.preload = 'auto';
+      video.src = video.dataset.src;
+    }
+
+    planning.classList.add('has-scroll-sequence');
+    const sequence = ScrollTrigger.create({
+      id: 'planning-sequence',
+      trigger: planning,
+      start: () => `top+=${parseFloat(getComputedStyle(planning).paddingTop) - header.offsetHeight} top`,
+      end: () => '+=' + parseFloat(getComputedStyle(planning, '::after').height),
+      onUpdate(self) {
+        progress = self.progress;
+        planning.style.setProperty('--plan-progress', progress);
+        renderFrame();
+      }
+    });
+
+    const nearPlan = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      loadFrames();
+      nearPlan.disconnect();
+    }, { rootMargin: '380px 0px' });
+    nearPlan.observe(planning);
+    function loadLinkedPlan() {
+      if (location.hash === '#planning') loadFrames();
+    }
+
+    function dispose() {
+      events.abort();
+      nearPlan.disconnect();
+      sequence.kill();
+      planning.classList.remove('has-scroll-sequence');
+      planning.style.removeProperty('--plan-progress');
+      video.classList.remove('is-frame-ready');
+      if (!video.hasAttribute('src')) return;
+      video.removeAttribute('src');
+      video.preload = 'none';
+      video.load();
+    }
+
+    video.addEventListener('loadeddata', renderFrame, { signal });
+    video.addEventListener('seeked', renderFrame, { signal });
+    video.addEventListener('error', () => {
+      dispose();
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    }, { signal });
+    window.addEventListener('hashchange', loadLinkedPlan, { signal });
+    loadLinkedPlan();
+    return dispose;
+  }
+
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add({
     motion: '(prefers-reduced-motion: no-preference)',
@@ -84,26 +151,8 @@
       }, .6);
     }
 
-    if (conditions.tallViewport) {
-      planning.classList.add('has-scroll-sequence');
-      const render = planning.querySelector('.plan-render');
-      const planningInset = () => parseFloat(getComputedStyle(planning).paddingTop) - header.offsetHeight;
-      const planningTravel = () => parseFloat(getComputedStyle(planning, '::after').height);
-      gsap.timeline({
-        scrollTrigger: {
-          id: 'planning-sequence',
-          trigger: planning,
-          start: () => `top+=${planningInset()} top`,
-          end: () => '+=' + planningTravel(),
-          scrub: true,
-          invalidateOnRefresh: true
-        }
-      }).fromTo(render, { clipPath: 'inset(0% 100% 0% 0%)' }, {
-        clipPath: 'inset(0% 0% 0% 0%)',
-        duration: 1,
-        ease: 'none'
-      });
-    }
+    const disposePlan = conditions.tallViewport && !navigator.connection?.saveData
+      ? enablePlanSequence(planning) : undefined;
 
     gsap.from(marketing.querySelector('.marketing-visual img'), {
       scale: 1.11,
@@ -124,7 +173,7 @@
       }, .4);
 
     return () => {
-      planning.classList.remove('has-scroll-sequence');
+      disposePlan?.();
       projectReveal.classList.remove('has-scene-transition');
       hero.classList.remove('is-presentation');
     };
