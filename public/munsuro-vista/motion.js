@@ -8,6 +8,7 @@
   const complex = document.querySelector('.complex-scene');
   const garden = document.querySelector('.garden-scene');
   const production = document.querySelector('#production');
+  const photoChapters = [[complex, 'aerial'], [garden, 'garden'], [production, 'production']];
   const topbar = document.querySelector('.topbar');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 700px)');
@@ -33,6 +34,59 @@
   let waitingForLinkedSection = Boolean(linkedSection && !hero.contains(linkedSection) &&
     (hero.compareDocumentPosition(linkedSection) & Node.DOCUMENT_POSITION_FOLLOWING));
   let frame = 0;
+  let scrollEngineRequested = false;
+  let scrollContext;
+  let scrollResize;
+
+  async function requestScrollEngine() {
+    if (scrollEngineRequested || !motionEnabled() || navigator.connection?.saveData) return;
+    scrollEngineRequested = true;
+    try {
+      await Promise.all(['gsap.min.js', 'ScrollTrigger.min.js'].map(file => new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '/web/construction/vendor/' + file;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.append(script);
+      })));
+    } catch {
+      return;
+    }
+    syncScrollEngine();
+  }
+
+  function syncScrollEngine() {
+    if (!motionEnabled()) {
+      scrollContext?.revert();
+      scrollContext = undefined;
+      scrollResize?.disconnect();
+      return;
+    }
+    const { gsap, ScrollTrigger } = window;
+    if (scrollContext || !gsap || !ScrollTrigger || navigator.connection?.saveData) return;
+    gsap.registerPlugin(ScrollTrigger);
+    scrollContext = gsap.context(() => {
+      gsap.fromTo(openingSequence, { '--opening-progress': 0 }, {
+        '--opening-progress': 1,
+        ease: 'none',
+        scrollTrigger: {
+          id: 'vista-opening', trigger: openingSequence, start: 'top top', end: () => '+=' + stage.offsetHeight, scrub: true
+        }
+      });
+      for (const [chapter, id] of photoChapters) {
+        gsap.fromTo(chapter, { '--scene-progress': 0 }, {
+          '--scene-progress': 1,
+          ease: 'none',
+          scrollTrigger: { id: 'vista-' + id, trigger: chapter, start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+      }
+    });
+    ScrollTrigger.refresh();
+    if ('ResizeObserver' in window) {
+      scrollResize = new ResizeObserver(() => ScrollTrigger.refresh(true));
+      scrollResize.observe(document.querySelector('main'));
+    }
+  }
 
   function reflectPlayback({ video, button, name }) {
     const playing = !video.paused;
@@ -64,7 +118,12 @@
     for (const event of ['play', 'pause']) {
       video.addEventListener(event, () => reflectPlayback(item));
     }
-    video.addEventListener('playing', () => { scene.dataset.video = 'ready'; });
+    video.addEventListener('playing', () => {
+      scene.dataset.video = 'ready';
+      if (scene !== stage) return;
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(requestScrollEngine);
+      else requestScrollEngine();
+    });
     const showPoster = () => {
       delete scene.dataset.video;
       video.removeAttribute('src');
@@ -131,7 +190,8 @@
       openingMedia.visible = useOpening;
       syncPlayback(openingMedia);
     }
-    if (!motionEnabled()) return;
+    if (!motionEnabled() || scrollContext) return;
+    if (!useOpening) requestScrollEngine();
     const progress = Math.max(0, Math.min(1, 1 - bounds.top / opening.height));
     openingSequence.style.setProperty('--opening-progress', progress.toFixed(4));
     setSceneProgress(complex, bounds);
@@ -152,12 +212,11 @@
   }
   function setMotion() {
     document.documentElement.classList.toggle('vista-motion', motionEnabled());
+    syncScrollEngine();
     if (!motionEnabled()) {
       for (const item of scenes) item.preference = undefined;
       openingSequence.style.removeProperty('--opening-progress');
-      complex.style.removeProperty('--scene-progress');
-      garden.style.removeProperty('--scene-progress');
-      production.style.removeProperty('--scene-progress');
+      for (const [chapter] of photoChapters) chapter.style.removeProperty('--scene-progress');
     }
     syncScenes();
     resizeStage();
