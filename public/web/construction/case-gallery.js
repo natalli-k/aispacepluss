@@ -9,6 +9,7 @@
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   const videos = panels.map(panel => panel.querySelector('video'));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const stackedExhibits = matchMedia('(max-width: 860px)');
   const speed = () => reducedMotion.matches ? 0 : 300;
   const linkedPanelIndex = () => panels.findIndex(panel => location.hash === '#' + panel.id);
   const initialPanelIndex = Math.max(0, linkedPanelIndex());
@@ -52,13 +53,21 @@
     panel.setAttribute('aria-labelledby', tab.id);
     tab.addEventListener('click', () => showPanel(index));
   }
+  function setTabOrientation() {
+    tabList.setAttribute('aria-orientation', stackedExhibits.matches ? 'horizontal' : 'vertical');
+  }
+
+  setTabOrientation();
+  stackedExhibits.addEventListener('change', setTabOrientation);
   tabList.addEventListener('keydown', event => {
     const index = tabs.indexOf(event.target);
     if (index === -1) return;
     const last = tabs.length - 1;
+    const previousKey = stackedExhibits.matches ? 'ArrowLeft' : 'ArrowUp';
+    const nextKey = stackedExhibits.matches ? 'ArrowRight' : 'ArrowDown';
     const next = {
-      ArrowLeft: index === 0 ? last : index - 1,
-      ArrowRight: index === last ? 0 : index + 1,
+      [previousKey]: index === 0 ? last : index - 1,
+      [nextKey]: index === last ? 0 : index + 1,
       Home: 0,
       End: last
     }[event.key];
@@ -67,6 +76,8 @@
     showPanel(next);
     tabs[next].focus();
   });
+  controls.hidden = false;
+  gallery.classList.add('is-interactive');
   if (window.Swiper) {
     carousel = new window.Swiper(stage, {
       initialSlide: initialPanelIndex,
@@ -83,8 +94,6 @@
     reducedMotion.addEventListener('change', () => { carousel.params.speed = speed(); });
   }
   reflectSelection(initialPanelIndex);
-  controls.hidden = false;
-  gallery.classList.add('is-interactive');
   share.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (!navigator.clipboard?.writeText) {
