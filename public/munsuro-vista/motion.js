@@ -187,8 +187,8 @@
     const navHeight = topbar.offsetHeight;
     const visibleHeight = Math.min(opening.bottom, bounds.top, innerHeight) - Math.max(0, opening.top);
     const visible = visibleHeight >= Math.min(opening.height, innerHeight) * .34;
-    topbar.classList.toggle('is-over-opening', visible);
-    topbar.classList.toggle('is-over-aerial', !visible && bounds.top <= navHeight && gardenBounds.top > navHeight);
+    topbar.classList.toggle('is-over-opening', opening.bottom > navHeight && bounds.top > navHeight);
+    topbar.classList.toggle('is-over-aerial', bounds.top <= navHeight && gardenBounds.bottom > navHeight);
     if (!visible) waitingForLinkedSection = false;
     const useOpening = visible && !waitingForLinkedSection;
     if (useOpening !== openingMedia.visible) {
