@@ -305,7 +305,7 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(1.75rem, 7vw, 7rem);
-  align-items: end;
+  align-items: start;
 }
 .section-link {
   display: inline-flex;
@@ -625,8 +625,32 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
 .flow-copy > span { display: block; margin-top: .35rem; color: #e0ddcf; font-size: clamp(.73rem, 1.2vw, .94rem); line-height: 1.5; }
 .contact { padding-top: 0; background: var(--outro); color: var(--white); }
 .contact-inner { padding-top: clamp(2rem, 4.5vw, 4rem); border-top: 1px solid #fffdf84a; }
-.contact p { color: #e0ddcf; }
-.email { min-height: 2.75rem; margin-top: .45rem; font-size: clamp(.95rem, 2vw, 1.3rem); }
+.contact-inner h2 { font-size: clamp(2.55rem, 6vw, 5.6rem); }
+.contact-services { min-width: 0; margin: 0; padding: 0; border: 0; }
+.contact-services legend { padding: 0 0 .65rem; color: #e0ddcf; font-size: .85rem; }
+.contact-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+}
+.contact-options label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 3rem;
+  padding: .35rem .45rem;
+  border: 1px solid #fffdf84a;
+  color: var(--white);
+  font-size: clamp(.76rem, 1.1vw, .9rem);
+  cursor: pointer;
+}
+.contact-options input { flex: 0 0 auto; width: 1rem; height: 1rem; margin: 0; accent-color: #edc789; }
+.contact-options label:is(:hover, :focus-within, :has(:checked)) { border-color: #edc789; }
+.contact-options label:has(:checked) { background: #edc78919; }
+.contact-compose { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin-top: 1.15rem; }
+.contact-compose p { color: #e0ddcf; font-size: .83rem; overflow-wrap: anywhere; }
+.email { min-height: 2.75rem; font-size: clamp(.95rem, 2vw, 1.3rem); }
 .footer { background: var(--film); color: var(--white); }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-block: 1.2rem; font-size: .84rem; }
 .showroom-dialog {
@@ -725,6 +749,8 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
   .booking-preview { gap: .28rem; }
 }
 @media (max-width: 520px) {
+  .contact-options { grid-template-columns: minmax(0, 1fr); }
+  .contact-options label { justify-content: flex-start; padding-inline: .8rem; }
   .header { gap: .72rem; }
   .hero-scenes img, .hero-scenes video { object-position: 50% 56%; }
   .hero-stage::before { background: linear-gradient(180deg, #101716a8 10%, #10171635 60%, #101716b5 100%); }

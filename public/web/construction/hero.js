@@ -59,6 +59,23 @@
     });
   }
 
+  const contactServices = document.querySelector('.contact-services');
+  const composeMail = document.querySelector('#contact .email');
+  const recipient = composeMail.href.split('?')[0];
+  const defaultSubject = new URL(composeMail.href).searchParams.get('subject');
+
+  function prepareInquiry() {
+    const services = [...contactServices.querySelectorAll('input:checked')].map(input => input.value);
+    const subject = services.length ? `${defaultSubject} · ${services.join(' · ')}` : defaultSubject;
+    const body = `현장명\r\n\r\n일정\r\n\r\n필요한 작업\r\n${services.join('\r\n')}`;
+    composeMail.href = `${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  contactServices.hidden = false;
+  contactServices.addEventListener('change', prepareInquiry);
+  window.addEventListener('pageshow', prepareInquiry);
+  prepareInquiry();
+
   if (!gsap || !ScrollTrigger) return;
 
   function enablePlanSequence(planning) {
