@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f7f4ec">
   <base href="/munsuro-vista/">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="문수로 비스타 더파크의 단지, 평면, 입지와 분양 안내를 담은 슈퍼마케터 검토 시안.">
-  <title>문수로 비스타 더파크 | 슈퍼마케터 검토 시안</title>
+  <meta name="description" content="공간더하기의 분양 광고 제작 시안. 문수로 비스타 더파크 영상과 인터랙티브 분양 페이지를 확인하세요.">
+  <title>문수로 비스타 더파크 | 공간더하기 분양 광고 제작 시안</title>
   <link rel="preload" href="assets/fonts/noto-serif-kr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -18,10 +18,10 @@
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="topbar">
-    <a class="wordmark" href="#top" aria-label="문수로 비스타 더파크 처음으로">
-      <span class="wordmark-name">문수로 비스타 더파크</span>
+    <a class="wordmark" href="/" aria-label="공간더하기 홈페이지">
+      <span class="wordmark-name">공간더하기</span>
     </a>
-    <a class="top-visit" href="mailto:Contact@aispacepluss.com?subject=%EB%AC%B8%EC%88%98%EB%A1%9C%20%EB%B9%84%EC%8A%A4%ED%83%80%20%EB%8D%94%ED%8C%8C%ED%81%AC%20%EB%B6%84%EC%96%91%20%EC%83%81%EB%8B%B4">분양 상담</a>
+    <a class="top-visit" href="mailto:Contact@aispacepluss.com?subject=%EB%B6%84%EC%96%91%20%EA%B4%91%EA%B3%A0%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98">제작 문의</a>
     <button class="menu-button" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="navigation">메뉴<span class="menu-mark" aria-hidden="true"></span></button>
   </header>
   <dialog id="navigation" class="site-menu" aria-labelledby="menu-title">
@@ -34,6 +34,7 @@
           <a href="#location">입지</a>
           <a href="#sale">공급 안내</a>
           <a href="#visit">견본주택 안내</a>
+          <a href="#production">광고 제작 문의</a>
         </nav>
         <figure class="menu-image"><img src="assets/aerial.webp" width="1150" height="670" loading="lazy" alt="문수로 비스타 더파크 단지 조감도"><figcaption class="image-credit">공식 단지 조감 CG</figcaption></figure>
       </div>
@@ -42,30 +43,40 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-stage">
-        <figure class="hero-visual">
-          <div class="hero-media">
-            <img class="hero-image" src="assets/living.webp" width="1200" height="744"
-                 alt="문수로 비스타 더파크 84A 견본주택 거실" fetchpriority="high">
-            <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-                   data-wide="assets/vista-evening-landscape.mp4" data-compact="assets/vista-evening-portrait.mp4"></video>
-          </div>
-          <figcaption class="hero-caption">84A 견본주택 · 조명 연출 · 창밖은 실제 세대 조망과 다를 수 있습니다</figcaption>
-          <div class="hero-timeline" aria-hidden="true"><span></span></div>
+      <div class="hero-stage film-scene">
+        <figure class="film-visual hero-visual">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/vista-opening-poster-portrait.webp">
+            <img src="assets/vista-opening-poster-landscape.webp" width="1440" height="900"
+                 alt="문수로 비스타 더파크 단지 전경 CG" fetchpriority="high">
+          </picture>
+          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+                 data-wide="assets/vista-opening-landscape.mp4" data-compact="assets/vista-opening-portrait.mp4"></video>
+          <figcaption class="film-caption">단지·조경 CG · 84A 견본주택 · 조망 연출</figcaption>
         </figure>
         <div class="hero-copy">
-          <div class="hero-masthead">
-            <p class="eyebrow">울산 남구 무거삼호지구</p>
-            <h1 id="hero-title"><span>문수로</span><span>비스타 더파크</span></h1>
-          </div>
+          <p class="hero-context">분양 광고 제작 시안</p>
+          <h1 id="hero-title">문수로 <span>비스타 더파크</span></h1>
           <div class="hero-actions">
-            <button type="button" class="button hero-film" data-open-film><span class="play-icon" aria-hidden="true"></span> 단지 영상 보기</button>
-            <button type="button" class="hero-playback" aria-label="배경 영상 일시정지" title="배경 영상 일시정지" hidden><span class="playback-mark" aria-hidden="true"></span><span class="playback-label" aria-hidden="true">배경 영상</span></button>
+            <button type="button" class="button hero-film" data-open-film><span class="play-icon" aria-hidden="true"></span> 광고 영상 보기</button>
+            <a class="hero-next" href="#complex">단지 둘러보기 <span aria-hidden="true">↓</span></a>
           </div>
-          <a class="hero-next" href="#complex"><span aria-hidden="true"></span>단지 둘러보기</a>
         </div>
+        <button type="button" class="film-playback" aria-label="배경 영상 재생" hidden><span class="playback-mark" aria-hidden="true"></span></button>
       </div>
     </section>
+
+    <section class="complex" id="complex" aria-labelledby="complex-title">
+      <div class="film-scene complex-scene">
+        <figure class="film-visual">
+          <img src="assets/aerial.webp" width="1150" height="670" loading="lazy" alt="문수로 비스타 더파크 단지와 주변 녹지 조감도">
+          <figcaption class="film-caption">단지 조감 CG</figcaption>
+        </figure>
+        <div class="scene-copy">
+          <h2 id="complex-title">단지와 정원</h2>
+          <button type="button" class="button hero-film" data-open-layout>단지 배치도</button>
+        </div>
+      </div>
 
     <div class="facts" aria-label="단지 핵심 정보">
       <div class="wrap fact-grid">
@@ -76,22 +87,7 @@
       </div>
     </div>
 
-    <section class="block wrap complex" id="complex" aria-labelledby="complex-title">
-      <div class="section-heading">
-        <h2 id="complex-title">단지와 정원</h2>
-      </div>
-      <div class="complex-feature">
-        <figure class="hero-figure">
-          <img src="assets/aerial.webp" width="1150" height="670" loading="lazy" alt="문수로 비스타 더파크 단지와 주변 녹지 조감도">
-          <figcaption class="image-credit">단지 조감 CG</figcaption>
-        </figure>
-        <div class="story">
-          <h3>열 개 동과 중앙 정원</h3>
-          <p>단지 안에 마당과 어린이놀이터, 보행 공간을 두었습니다. 정원에서 집으로 이어지는 일상의 동선을 단지 배치에서 살펴보세요.</p>
-          <button type="button" class="text-link" data-open-layout>단지 배치도 보기</button>
-        </div>
-      </div>
-      <div class="garden-feature">
+      <div class="wrap garden-feature">
         <div class="amenities">
           <h3>단지 안에서 누리는 생활</h3>
           <dl>
@@ -109,11 +105,21 @@
     </section>
 
     <section class="residences" id="residences" aria-labelledby="residences-title">
-      <div class="wrap block">
+      <div class="film-scene residence-scene">
+        <figure class="film-visual">
+          <img src="assets/living.webp" width="1200" height="744" loading="lazy" alt="84A 견본주택 거실">
+          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+                 data-wide="assets/vista-evening-landscape.mp4" data-compact="assets/vista-evening-portrait.mp4"></video>
+          <figcaption class="film-caption">84A 견본주택 · 조명 연출 · 창밖은 실제 세대 조망과 다를 수 있습니다</figcaption>
+        </figure>
+        <div class="scene-copy">
+          <h2 id="residences-title">주택형과 평면</h2>
+          <a class="button hero-film" href="#floor-plans">평면 비교</a>
+        </div>
+        <button type="button" class="film-playback" aria-label="거실 영상 재생" hidden><span class="playback-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="wrap block" id="floor-plans">
         <div class="section-heading residence-heading">
-          <div>
-            <h2 id="residences-title">주택형과 평면</h2>
-          </div>
           <p>거실과 주방, 수납과 침실의 자리를<br>전용 68㎡·84㎡ 네 가지 타입에서 비교해 보세요.</p>
         </div>
         <div class="plan-tabs" role="tablist" aria-label="주택형"></div>
@@ -277,9 +283,18 @@
           <p><strong>현장</strong> 울산광역시 남구 무거동 1615-1번지 일원</p>
           <div class="visit-actions">
             <a class="button button-light" data-source="map" target="_blank" rel="noopener noreferrer">견본주택 지도</a>
-            <a class="button button-outline" href="mailto:Contact@aispacepluss.com?subject=%EB%AC%B8%EC%88%98%EB%A1%9C%20%EB%B9%84%EC%8A%A4%ED%83%80%20%EB%8D%94%ED%8C%8C%ED%81%AC%20%EB%B6%84%EC%96%91%20%EC%83%81%EB%8B%B4">공간더하기에 분양 문의</a>
           </div>
-          <p>문의 이메일 <span lang="en">Contact@aispacepluss.com</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="production" id="production" aria-labelledby="production-title">
+      <div class="wrap production-inner">
+        <h2 id="production-title">우리 현장도<br>이렇게 보여주고 싶다면</h2>
+        <div>
+          <p>현장명과 분양 일정을 알려주세요. 단지의 강점이 화면에 드러나는 광고 영상과 분양 페이지를 제안합니다.</p>
+          <a class="button button-light" href="mailto:Contact@aispacepluss.com?subject=%EB%B6%84%EC%96%91%20%EA%B4%91%EA%B3%A0%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98">분양 광고 제작 문의</a>
+          <a class="production-email" href="mailto:Contact@aispacepluss.com?subject=%EB%B6%84%EC%96%91%20%EA%B4%91%EA%B3%A0%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98" lang="en">Contact@aispacepluss.com</a>
         </div>
       </div>
     </section>
@@ -287,8 +302,8 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div><strong>문수로 비스타 더파크</strong><p>사업주체 및 시공 ㈜동원개발</p><a class="project-home" href="/">공간더하기 홈</a></div>
-      <p>슈퍼마케터 검토 시안입니다. CG, 견본주택과 평면 이미지는 이해를 돕기 위한 것으로 실제와 다를 수 있습니다. 공식 분양 정보는 최신 공고와 현장에서 확인해 주세요.</p>
+      <div><strong>문수로 비스타 더파크</strong><p>사업주체 및 시공 ㈜동원개발</p><a class="project-home" href="/web/construction/#production">건설·분양 서비스 돌아가기</a></div>
+      <p>공간더하기의 분양 광고 제작 시안입니다. CG, 견본주택과 평면 이미지는 실제와 다를 수 있습니다. 공식 분양 정보는 최신 공고를 확인해 주세요.</p>
     </div>
   </footer>
 
@@ -310,7 +325,7 @@
   </dialog>
   <dialog id="film-dialog" class="media-dialog film-dialog" aria-labelledby="film-title">
     <div class="dialog-inner">
-      <div class="dialog-header"><h2 id="film-title">문수로 비스타 더파크 단지 영상</h2><button type="button" data-close>닫기</button></div>
+      <div class="dialog-header"><h2 id="film-title">문수로 비스타 더파크 광고 영상 시안</h2><button type="button" data-close>닫기</button></div>
       <video controls playsinline preload="none" poster="assets/hero.webp">
         <source src="munsuro-vista-vr-web.mp4" type="video/mp4">
         <track kind="captions" src="tour-film-ko.vtt" srclang="ko" label="한국어">
