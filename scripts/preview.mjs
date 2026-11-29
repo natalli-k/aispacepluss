@@ -2,7 +2,7 @@ import http from 'node:http';
 import { createReadStream, readFileSync } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
-import { renderHome, renderTeamIndex } from './team.mjs';
+import { renderHome } from './team.mjs';
 
 const root = path.resolve('public');
 const types = {
@@ -31,10 +31,10 @@ http.createServer(async (req, res) => {
     return;
   }
 
-  // 메인 화면과 /team/ 목록은 배포 때와 똑같이 팀원 카드를 붙여서 보여 준다.
-  if (['/', '/index.html', '/team/', '/team/index.html'].includes(pathname)) {
+  // 메인 화면은 배포 때와 똑같이 카테고리 카드를 엮어서 보여 준다.
+  if (pathname === '/' || pathname === '/index.html') {
     try {
-      const body = pathname.startsWith('/team') ? renderTeamIndex() : renderHome(readFileSync(path.join(root, 'index.html'), 'utf8'));
+      const body = renderHome(readFileSync(path.join(root, 'index.html'), 'utf8'));
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       res.end(req.method === 'HEAD' ? undefined : body);
     } catch (error) {

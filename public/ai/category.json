@@ -1,0 +1,24 @@
+{
+  "slug": "ai",
+  "published": false,
+  "order": 1,
+  "title": "AI 업무 자동화",
+  "symbol": "✳",
+  "tagline": "반복되는 정보 정리와 운영 업무를 살펴보고, 팀의 업무 흐름에 맞는 자동화 방법을 설계합니다.",
+  "points": [],
+  "cases": [],
+  "services": [
+    {
+      "name": "",
+      "detail": ""
+    }
+  ],
+  "history": [
+    {
+      "period": "",
+      "title": "",
+      "detail": ""
+    }
+  ],
+  "direction": ""
+}

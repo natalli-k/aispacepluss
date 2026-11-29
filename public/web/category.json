@@ -1,0 +1,41 @@
+{
+  "slug": "web",
+  "published": false,
+  "order": 2,
+  "title": "웹·분양 페이지",
+  "symbol": "⊞",
+  "tagline": "홈페이지와 업무 공간을 함께 기획하고 다듬으며, 팀이 지속적으로 사용할 수 있는 형태를 찾아갑니다.",
+  "points": [],
+  "cases": [
+    {
+      "label": "문수로 분양 페이지",
+      "url": "/munsuro-vista/"
+    }
+  ],
+  "featured": [
+    {
+      "id": "bunyang",
+      "label": "분양",
+      "title": "문수로 비스타 더파크",
+      "text": "단지·평면·입지와 분양 안내를 한 페이지에 담은 분양 소개 페이지입니다. 오프닝 영상과 평면 보기까지 팀이 직접 만들었습니다.",
+      "image": "/munsuro-vista/assets/hero.webp",
+      "alt": "문수로 비스타 더파크 단지 모습",
+      "url": "/munsuro-vista/",
+      "cta": "분양 페이지 보기"
+    }
+  ],
+  "services": [
+    {
+      "name": "",
+      "detail": ""
+    }
+  ],
+  "history": [
+    {
+      "period": "",
+      "title": "",
+      "detail": ""
+    }
+  ],
+  "direction": ""
+}
