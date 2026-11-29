@@ -389,6 +389,7 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   background: #8a6742;
 }
 
+.production { padding-top: clamp(2.75rem, 6vw, 5.5rem); }
 .case-gallery {
   margin-bottom: clamp(1.1rem, 3vw, 2.3rem);
   scroll-margin-top: 1rem;
@@ -489,6 +490,29 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   background: #0e1711;
 }
 .case-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 51%; }
+.case-film-player { position: relative; }
+.case-preview { position: absolute; inset: 0; overflow: hidden; background: var(--film); }
+.case-preview img, .case-preview video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.case-preview video { position: absolute; inset: 0; opacity: 0; }
+.case-preview.has-frame video { opacity: 1; }
+.case-film-play, .case-preview-toggle { position: absolute; bottom: clamp(1.1rem, 3.5%, 2.25rem); }
+.case-film-play {
+  left: clamp(.75rem, 3%, 1.75rem);
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.8rem;
+  padding-inline: .9rem;
+  border: 1px solid #fffdf7a8;
+  border-radius: 2rem;
+  background: #151d18e0;
+  color: var(--white);
+  font: 550 .86rem var(--sans);
+  cursor: pointer;
+}
+.case-film-play:hover { background: var(--film); }
+.case-film-play span { border-block: .29rem solid transparent; border-left: .44rem solid currentColor; }
+.case-preview-toggle { right: clamp(.75rem, 3%, 1.75rem); }
 .case-plan .case-media { background: #e8e2d6; }
 .case-caption {
   display: flex;
@@ -746,6 +770,8 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
   .showroom-dialog iframe { height: min(76dvh, 42rem); }
   .reel-frame video { object-position: 46% 52%; }
   .reveal-copy { padding-bottom: clamp(6rem, 14svh, 8rem); }
+  .case-gallery.is-interactive .case-stage { width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); }
+  .case-gallery.is-interactive .case-caption { padding-inline: var(--gutter); }
   .planning-media { grid-template-columns: minmax(0, 1fr); }
   .planning.has-scroll-sequence .planning-stage { width: min(calc(100% - 2 * var(--gutter)), 64svh); }
   .planning.has-scroll-sequence .planning-media {

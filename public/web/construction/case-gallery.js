@@ -7,13 +7,89 @@
   const stage = gallery.querySelector('.case-stage');
   const tabs = [...tabList.querySelectorAll('[role="tab"]')];
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-  const videos = panels.map(panel => panel.querySelector('video'));
+  const videos = panels.map(panel => panel.querySelector('video.case-media'));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const stackedExhibits = matchMedia('(max-width: 860px)');
   const speed = () => reducedMotion.matches ? 0 : 300;
   const linkedPanelIndex = () => panels.findIndex(panel => location.hash === '#' + panel.id);
   const initialPanelIndex = Math.max(0, linkedPanelIndex());
   let carousel;
+
+  function setupFilmPreview() {
+    const banner = gallery.querySelector('.case-preview');
+    if (!banner || !('IntersectionObserver' in window)) return () => {};
+
+    const film = videos[0];
+    const preview = banner.querySelector('video');
+    const toggle = banner.querySelector('.case-preview-toggle');
+    let visible = false;
+    let selected = initialPanelIndex === 0;
+    let pausedByViewer = false;
+    let failed = false;
+
+    function reflectPlayback() {
+      const playing = !preview.paused;
+      toggle.dataset.playing = String(playing);
+      toggle.setAttribute('aria-label', playing ? '미리보기 일시정지' : '미리보기 재생');
+    }
+
+    function syncPlayback() {
+      const allowed = !failed && !reducedMotion.matches && !navigator.connection?.saveData;
+      toggle.hidden = !allowed;
+      if (!allowed || banner.hidden || !visible || !selected || pausedByViewer || document.hidden) {
+        preview.pause();
+        return;
+      }
+      if (!preview.hasAttribute('src')) preview.src = preview.dataset.src;
+      if (preview.paused) preview.play().catch(reflectPlayback);
+    }
+
+    banner.hidden = false;
+    film.inert = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .45;
+      syncPlayback();
+    }, { threshold: [.45] });
+    observer.observe(banner);
+
+    preview.addEventListener('play', reflectPlayback);
+    preview.addEventListener('pause', reflectPlayback);
+    preview.addEventListener('playing', () => banner.classList.add('has-frame'));
+    preview.addEventListener('error', () => {
+      failed = true;
+      banner.classList.remove('has-frame');
+      syncPlayback();
+    });
+    toggle.addEventListener('click', () => {
+      pausedByViewer = !preview.paused;
+      syncPlayback();
+    });
+    document.addEventListener('visibilitychange', syncPlayback);
+    reducedMotion.addEventListener('change', syncPlayback);
+
+    banner.querySelector('.case-film-play').addEventListener('click', () => {
+      banner.hidden = true;
+      banner.classList.remove('has-frame');
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', syncPlayback);
+      reducedMotion.removeEventListener('change', syncPlayback);
+      preview.pause();
+      if (preview.hasAttribute('src')) {
+        preview.removeAttribute('src');
+        preview.load();
+      }
+      film.inert = false;
+      film.focus({ preventScroll: true });
+      film.play().catch(() => {});
+    });
+
+    return index => {
+      selected = index === 0;
+      syncPlayback();
+    };
+  }
+
+  const selectFilmPreview = setupFilmPreview();
 
   function refreshScroll() {
     requestAnimationFrame(() => window.ScrollTrigger?.refresh());
@@ -36,6 +112,7 @@
         panel.hidden = !selected;
       }
     }
+    selectFilmPreview(index);
   }
 
   function showPanel(index) {
@@ -86,7 +163,7 @@
       threshold: 8,
       autoHeight: true,
       grabCursor: true,
-      noSwipingSelector: 'video, a',
+      noSwipingSelector: 'video, a, button',
       a11y: { enabled: false }
     });
     carousel.on('slideChange', () => reflectSelection(carousel.activeIndex));
