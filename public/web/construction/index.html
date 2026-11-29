@@ -13,6 +13,7 @@
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script defer src="vendor/swiper-bundle.min.js"></script>
+  <script defer src="/munsuro-vista/project.js"></script>
   <script defer src="hero.js"></script>
   <script defer src="project-reel.js"></script>
   <script defer src="case-gallery.js"></script>
@@ -28,11 +29,12 @@
     </nav>
     <a class="header-contact" href="#contact">프로젝트 문의 <span aria-hidden="true">↗</span></a>
     <details class="mobile-menu">
-      <summary>메뉴</summary>
+      <summary aria-label="서비스 메뉴"><span aria-hidden="true"></span></summary>
       <nav aria-label="모바일 서비스 단계">
         <a href="#planning">사전 기획</a>
         <a href="#production">디지털 제작</a>
         <a href="#marketing">미분양 마케팅</a>
+        <a href="#contact">프로젝트 문의</a>
       </nav>
     </details>
   </header>
@@ -52,39 +54,38 @@
           <div class="hero-shot"><img src="/munsuro-vista/assets/living.webp" width="1200" height="744" decoding="async" alt=""></div>
         </div>
         <div class="wrap hero-inner">
+          <h1 id="hero-title"><span>분양의</span> <span>첫 장면을</span> <span>설계합니다.</span></h1>
           <p class="section-name">공간더하기 건설·분양</p>
-          <h1 id="hero-title">분양의 첫 장면을<br>설계합니다.</h1>
-          <a class="hero-case" href="#munsuro-case">문수로 제작 시안 보기 <span aria-hidden="true">↘</span></a>
         </div>
         <div class="hero-footer">
           <p class="hero-credit">문수로 비스타 더파크 단지 CG</p>
           <div class="scene-controls" role="group" aria-label="첫 화면 장면 선택" hidden>
-            <button type="button" data-scene="0" aria-pressed="true">단지</button>
-            <button type="button" data-scene="1" aria-pressed="false">정원</button>
-            <button type="button" data-scene="2" aria-pressed="false">견본주택</button>
+            <button type="button" data-scene="0" aria-pressed="true" aria-label="단지"></button>
+            <button type="button" data-scene="1" aria-pressed="false" aria-label="정원"></button>
+            <button type="button" data-scene="2" aria-pressed="false" aria-label="견본주택"></button>
             <button type="button" class="scene-play" aria-label="장면 자동 전환 정지" hidden><span aria-hidden="true"></span></button>
           </div>
         </div>
+        <a class="hero-case" href="#munsuro-case">문수로 제작 시안 보기 <span aria-hidden="true">↘</span></a>
       </div>
     </section>
 
     <section class="project-reveal" aria-labelledby="project-reveal-title">
       <div class="wrap project-reveal-grid">
+        <div class="reveal-copy">
+          <p class="section-name">분양 광고 제작 시안</p>
+          <h2 id="project-reveal-title">문수로 비스타 더파크</h2>
+          <a class="section-link" href="#munsuro-case">전체 영상·평면 보기 <span aria-hidden="true">↘</span></a>
+        </div>
         <figure class="project-reel">
           <div class="reel-frame">
-            <video muted playsinline loop preload="none" width="1440" height="900"
+            <video muted playsinline loop preload="none" width="720" height="886"
                    poster="/munsuro-vista/assets/living.webp" aria-hidden="true"
-                   data-wide="/munsuro-vista/assets/vista-evening-landscape.mp4"
-                   data-compact="/munsuro-vista/assets/vista-evening-portrait.mp4"></video>
+                   data-src="/munsuro-vista/assets/vista-evening-portrait.mp4"></video>
             <button class="reel-toggle" type="button" aria-label="거실 영상 재생" hidden><span aria-hidden="true"></span></button>
           </div>
           <figcaption>84A 견본주택 · 조명 연출 · 창밖은 실제 세대 조망과 다를 수 있습니다</figcaption>
         </figure>
-        <div class="reveal-copy">
-          <p class="section-name">분양 광고 제작 시안</p>
-          <h2 id="project-reveal-title">문수로 비스타<br>더파크</h2>
-          <a class="section-link" href="#munsuro-case">전체 영상·평면 보기 <span aria-hidden="true">↘</span></a>
-        </div>
       </div>
     </section>
 
@@ -152,7 +153,7 @@
               <div class="case-media"><img src="/munsuro-vista/assets/living.webp" width="1200" height="744" loading="lazy" decoding="async" draggable="false" alt="창과 소파, 주방으로 이어지는 문수로 84A 견본주택 거실"></div>
               <figcaption class="case-caption">
                 <span>84A 견본주택 거실 · 연출된 조망과 선택품목 포함</span>
-                <a class="section-link" href="/munsuro-vista/#showroom">거실·주방과 360° 견본주택 <span aria-hidden="true">↗</span></a>
+                <a class="section-link" href="/munsuro-vista/#showroom" data-showroom>360° 견본주택 보기 <span aria-hidden="true">↗</span></a>
               </figcaption>
             </figure>
           </div>
@@ -199,5 +200,17 @@
       <a href="/#bunyang">공간더하기 홈</a>
     </div>
   </footer>
+  <dialog class="showroom-dialog" aria-labelledby="showroom-dialog-title">
+    <div class="showroom-toolbar">
+      <h2 id="showroom-dialog-title">360° 견본주택</h2>
+      <div class="showroom-types" role="group" aria-label="견본주택 타입">
+        <button type="button" data-showroom-type="84A" aria-pressed="true">84A</button>
+        <button type="button" data-showroom-type="84B" aria-pressed="false">84B</button>
+      </div>
+      <form method="dialog"><button type="submit" autofocus>닫기</button></form>
+    </div>
+    <iframe title="문수로 공식 360° 견본주택" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
+    <a class="showroom-external" target="_blank" rel="noopener noreferrer">새 창에서 보기 <span aria-hidden="true">↗</span></a>
+  </dialog>
 </body>
 </html>

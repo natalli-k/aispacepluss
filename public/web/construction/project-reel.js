@@ -3,7 +3,6 @@
   const video = reel.querySelector('video');
   const button = reel.querySelector('.reel-toggle');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const compact = matchMedia('(max-width: 640px)');
   let visible = false;
   let preference;
 
@@ -19,8 +18,7 @@
       video.pause();
       return;
     }
-    const source = compact.matches ? video.dataset.compact : video.dataset.wide;
-    if (video.getAttribute('src') !== source) video.src = source;
+    if (!video.getAttribute('src')) video.src = video.dataset.src;
     video.play().catch(reflectPlayback);
   }
 
@@ -40,7 +38,6 @@
     preference = undefined;
     syncPlayback();
   });
-  compact.addEventListener('change', syncPlayback);
   document.addEventListener('visibilitychange', syncPlayback);
 
   if ('IntersectionObserver' in window) {
