@@ -459,6 +459,7 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   background: #e8e2d6;
 }
 .case-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.case-thumb-web img { object-position: center 78%; }
 .case-tab-label {
   display: flex;
   align-items: center;
@@ -511,6 +512,54 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   background: #0e1711;
 }
 .case-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 51%; }
+.case-site-preview {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #e5e1d5;
+}
+.case-gallery:not(.is-interactive) .case-site-preview { display: none; }
+.case-site-window {
+  position: relative;
+  width: var(--preview-width, 100%);
+  height: var(--preview-height, 100%);
+  overflow: hidden;
+  background: #263830 center / cover;
+  box-shadow: 0 0 0 1px #17241e65, 0 .8rem 1.7rem #17241e1f;
+}
+.case-web:not([aria-hidden="true"]):not([hidden]) .case-site-window {
+  background-image: url("/munsuro-vista/assets/vista-opening-poster-landscape.webp");
+}
+.case-web:not([aria-hidden="true"]):not([hidden]) [data-device="mobile"] .case-site-window {
+  background-image: url("case-site-mobile.webp");
+}
+.case-site-frame {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--device-width, 1280px);
+  height: var(--device-height, 800px);
+  border: 0;
+  transform: scale(var(--preview-scale, 1));
+  transform-origin: top left;
+  pointer-events: none;
+  opacity: 0;
+}
+.case-site-preview.is-preview-ready .case-site-frame { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .case-site-frame { transition: opacity .24s ease; }
+}
+.case-device-choices { display: flex; gap: .36rem; }
+.case-device-choices button {
+  min-height: 2.75rem;
+  padding-inline: .64rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: 550 .81rem var(--sans);
+  cursor: pointer;
+}
+.case-device-choices button[aria-pressed="true"] { background: var(--outro); border-color: var(--outro); color: var(--white); }
 .case-film-player { position: relative; }
 .case-preview { position: absolute; inset: 0; overflow: hidden; background: var(--film); }
 .case-preview img, .case-preview video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
@@ -832,7 +881,7 @@ html:has(:is(.showroom-dialog, .booking-dialog)[open]) { overflow: hidden; }
     grid-template-areas: "exhibits" "stage";
     gap: .35rem;
   }
-  .case-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.4rem, 2vw, .9rem); }
+  .case-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.4rem, 2vw, .9rem); }
   .case-thumb { aspect-ratio: 16 / 10; }
   .case-controls { text-align: end; }
 }
@@ -852,6 +901,7 @@ html:has(:is(.showroom-dialog, .booking-dialog)[open]) { overflow: hidden; }
   .reveal-copy { padding-bottom: clamp(6rem, 14svh, 8rem); }
   .case-gallery.is-interactive .case-stage { width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); }
   .case-gallery.is-interactive .case-caption { padding-inline: var(--gutter); }
+  .case-site-preview[data-device="mobile"] { aspect-ratio: 4 / 5; }
   .planning-media { grid-template-columns: minmax(0, 1fr); }
   .planning.has-scroll-sequence .planning-stage { width: min(calc(100% - 2 * var(--gutter)), 64svh); }
   .planning.has-scroll-sequence .planning-media {
@@ -889,6 +939,7 @@ html:has(:is(.showroom-dialog, .booking-dialog)[open]) { overflow: hidden; }
 }
 @media (max-width: 360px) {
   .hero-case { gap: .45rem; padding-inline: .6rem; font-size: .8rem; }
+  .case-tabs button { font-size: .7rem; }
 }
 @media (max-height: 39rem) {
   .hero-stage { min-height: 100svh; }

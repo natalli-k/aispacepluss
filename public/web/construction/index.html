@@ -139,6 +139,10 @@
                 <span class="case-thumb"><img src="case-showroom-thumb.webp" width="480" height="270" loading="lazy" decoding="async" alt="" draggable="false"></span>
                 <span class="case-tab-label">360° 견본주택</span>
               </button>
+              <button type="button" id="case-tab-web" role="tab" aria-controls="case-web" aria-selected="false" tabindex="-1">
+                <span class="case-thumb case-thumb-web"><img src="case-site-mobile.webp" width="260" height="563" loading="lazy" decoding="async" alt="" draggable="false"></span>
+                <span class="case-tab-label">분양 웹</span>
+              </button>
             </div>
             <a class="case-share" href="#case-film">링크 복사 <span aria-hidden="true">↗</span></a>
             <p class="case-share-status" role="status"></p>
@@ -176,6 +180,20 @@
                 <figcaption class="case-caption">
                   <span>84A 견본주택 거실 · 연출된 조망과 선택품목 포함</span>
                   <a class="section-link" href="/munsuro-vista/#showroom" data-showroom>360° 견본주택 보기 <span aria-hidden="true">↗</span></a>
+                </figcaption>
+              </figure>
+              <figure class="case-panel case-web swiper-slide" id="case-web">
+                <div class="case-site-preview" data-device="desktop">
+                  <div class="case-site-window">
+                    <iframe class="case-site-frame" data-src="/munsuro-vista/?preview=gallery" title="문수로 분양 홈페이지 미리보기" tabindex="-1" aria-hidden="true"></iframe>
+                  </div>
+                </div>
+                <figcaption class="case-caption">
+                  <div class="case-device-choices" role="group" aria-label="홈페이지 화면 크기" hidden>
+                    <button type="button" data-site-device="desktop" aria-pressed="true">데스크톱</button>
+                    <button type="button" data-site-device="mobile" aria-pressed="false">모바일</button>
+                  </div>
+                  <a class="section-link" href="/munsuro-vista/">홈페이지 열기 <span aria-hidden="true">↗</span></a>
                 </figcaption>
               </figure>
             </div>

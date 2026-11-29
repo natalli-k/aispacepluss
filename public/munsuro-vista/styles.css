@@ -16,6 +16,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html.vista-preview-frame { overflow: hidden; }
 body { margin: 0; color: var(--dark); background: var(--paper); font: 1rem/1.68 var(--sans); word-break: keep-all; }
 h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 button, input { font: inherit; }
