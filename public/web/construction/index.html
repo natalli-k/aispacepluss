@@ -126,7 +126,7 @@
           </div>
           <div class="case-tabs" role="tablist" aria-label="문수로 제작 시안 둘러보기" hidden>
             <button type="button" id="case-tab-film" role="tab" aria-controls="case-film" aria-selected="true">광고 영상</button>
-            <button type="button" id="case-tab-plan" role="tab" aria-controls="case-plan" aria-selected="false" tabindex="-1">평면</button>
+            <button type="button" id="case-tab-plan" role="tab" aria-controls="case-plan" aria-selected="false" tabindex="-1">평면 영상</button>
             <button type="button" id="case-tab-showroom" role="tab" aria-controls="case-showroom" aria-selected="false" tabindex="-1">견본주택</button>
           </div>
         </div>
@@ -141,9 +141,12 @@
               <figcaption class="case-caption">단지 · 중앙정원 · 84A 견본주택</figcaption>
             </figure>
             <figure class="case-panel case-plan swiper-slide" id="case-plan">
-              <div class="case-media"><img src="/munsuro-vista/assets/plan-84a.webp" loading="lazy" decoding="async" draggable="false" alt="문수로 84A 확장형 입체 평면도"></div>
+              <video class="case-media" controls playsinline preload="none" width="1600" height="900"
+                     poster="munsuro-84a-plan-lift.webp" aria-label="문수로 84A 기본형 평면도에서 벽체가 올라오는 시안">
+                <source src="munsuro-84a-plan-lift.mp4" type="video/mp4">
+              </video>
               <figcaption class="case-caption">
-                <span>84A 확장형 입체도 · 참고 이미지</span>
+                <span>84A 기본형 · 제공 평면도 기반 입체 연출</span>
                 <a class="section-link" href="/munsuro-vista/?plan=84a#floor-plans">전체 평면 비교 <span aria-hidden="true">↗</span></a>
               </figcaption>
             </figure>

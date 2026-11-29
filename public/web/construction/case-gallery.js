@@ -4,10 +4,11 @@
   const stage = gallery.querySelector('.case-stage');
   const tabs = [...tabList.querySelectorAll('[role="tab"]')];
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-  const film = gallery.querySelector('video');
-  const filmPanel = film.closest('figure');
+  const videos = panels.map(panel => panel.querySelector('video'));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const speed = () => reducedMotion.matches ? 0 : 300;
+  const linkedPanelIndex = () => panels.findIndex(panel => location.hash === '#' + panel.id);
+  const initialPanelIndex = Math.max(0, linkedPanelIndex());
   let carousel;
 
   function refreshScroll() {
@@ -15,10 +16,10 @@
   }
 
   function reflectSelection(index) {
-    if (panels[index] !== filmPanel) film.pause();
     for (const [position, tab] of tabs.entries()) {
       const selected = position === index;
       const panel = panels[position];
+      if (!selected) videos[position]?.pause();
       tab.setAttribute('aria-selected', String(selected));
       tab.tabIndex = selected ? 0 : -1;
       panel.tabIndex = selected ? 0 : -1;
@@ -32,9 +33,12 @@
   }
 
   function showPanel(index) {
-    if (carousel) carousel.slideTo(index, speed());
+    if (carousel) {
+      carousel.slideTo(index, speed());
+      return;
+    }
     reflectSelection(index);
-    if (!carousel) refreshScroll();
+    refreshScroll();
   }
 
   for (const [index, tab] of tabs.entries()) {
@@ -60,6 +64,7 @@
   });
   if (window.Swiper) {
     carousel = new window.Swiper(stage, {
+      initialSlide: initialPanelIndex,
       speed: speed(),
       slidesPerView: 1,
       threshold: 8,
@@ -72,9 +77,13 @@
     carousel.on('slideChangeTransitionEnd', refreshScroll);
     reducedMotion.addEventListener('change', () => { carousel.params.speed = speed(); });
   }
-  reflectSelection(0);
+  reflectSelection(initialPanelIndex);
   tabList.hidden = false;
   gallery.classList.add('is-interactive');
+  window.addEventListener('hashchange', () => {
+    const index = linkedPanelIndex();
+    if (index >= 0) showPanel(index);
+  });
 
   const showroom = document.querySelector('.showroom-dialog');
   const showroomLink = gallery.querySelector('[data-showroom]');
