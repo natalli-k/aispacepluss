@@ -229,8 +229,16 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
 .section-link:hover { text-decoration: underline; }
 .planning { padding-bottom: clamp(2rem, 6vw, 5rem); }
 .planning-stage { width: min(calc(100% - 2 * var(--gutter)), 89rem); }
-.planning-heading { margin-bottom: clamp(1.3rem, 2.8vw, 2.7rem); }
+.planning-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .5rem 1.25rem;
+  margin-bottom: clamp(1.3rem, 2.8vw, 2.7rem);
+}
 .planning-heading .section-name { margin-bottom: .3rem; }
+.planning-heading .section-link { min-height: 2.75rem; }
 .planning-media {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -238,8 +246,9 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
 }
 .planning-figure { position: relative; overflow: hidden; background: #e8e2d6; }
 .planning-frame { aspect-ratio: 8 / 5; overflow: hidden; }
+.planning-frame picture { display: block; height: 100%; }
 .planning-frame img { width: 100%; height: 100%; object-fit: cover; }
-.plan-drawing img { padding: clamp(.55rem, 2vw, 1.6rem); object-fit: contain; mix-blend-mode: multiply; }
+.plan-drawing img { padding: clamp(.55rem, 1.6vw, 1.4rem); object-fit: contain; }
 .planning-figure figcaption {
   position: absolute;
   right: .75rem;
@@ -356,13 +365,14 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   background: var(--outro);
   color: var(--white);
 }
-.marketing-visual { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.marketing-visual { position: absolute; inset: 0 0 10%; z-index: -1; overflow: hidden; }
+.marketing-visual picture { display: block; height: 100%; }
 .marketing-visual img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 35%; }
 .marketing-visual::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #17241e10 6%, #17241e48 30%, #17241ee8 57%, var(--outro) 95%);
+  background: linear-gradient(180deg, #17241e08 6%, #17241e2f 37%, #17241ee8 65%, var(--outro) 100%);
 }
 .marketing-visual figcaption {
   position: absolute;
@@ -477,7 +487,7 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
   .planning-media { grid-template-columns: minmax(0, 1fr); }
   .planning.has-scroll-sequence .planning-media { height: clamp(17rem, 52svh, 29rem); }
   .marketing { min-height: clamp(31rem, 78svh, 44rem); padding-top: clamp(14rem, 37svh, 19rem); }
-  .marketing-visual img { object-position: 59% 28%; }
+  .marketing-visual img { object-position: 55% 39%; }
 }
 @media (max-width: 520px) {
   .header { gap: .72rem; }
