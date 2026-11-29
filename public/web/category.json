@@ -1,0 +1,29 @@
+{
+  "slug": "web",
+  "published": false,
+  "order": 2,
+  "title": "웹·분양 페이지",
+  "symbol": "⊞",
+  "tagline": "홈페이지와 업무 공간을 함께 기획하고 다듬으며, 팀이 지속적으로 사용할 수 있는 형태를 찾아갑니다.",
+  "points": [],
+  "cases": [
+    {
+      "label": "문수로 분양 페이지",
+      "url": "/munsuro-vista/"
+    }
+  ],
+  "services": [
+    {
+      "name": "",
+      "detail": ""
+    }
+  ],
+  "history": [
+    {
+      "period": "",
+      "title": "",
+      "detail": ""
+    }
+  ],
+  "direction": ""
+}
