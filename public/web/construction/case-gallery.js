@@ -117,6 +117,7 @@
 
   function showPanel(index) {
     if (carousel) {
+      if (stage.scrollLeft) stage.scrollLeft = 0;
       carousel.slideTo(index, speed());
       return;
     }
@@ -189,7 +190,11 @@
   });
   window.addEventListener('hashchange', () => {
     const index = linkedPanelIndex();
-    if (index >= 0) showPanel(index);
+    if (index < 0) return;
+    showPanel(index);
+    if (document.activeElement === document.body || document.activeElement.closest('.hero-exhibits')) {
+      panels[index].focus({ preventScroll: true });
+    }
   });
 
   const showroom = document.querySelector('.showroom-dialog');
