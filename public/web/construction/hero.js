@@ -29,7 +29,7 @@
   }, ({ conditions }) => {
     if (!conditions.motion) return;
 
-    const planning = document.querySelector('.planning-stage');
+    const planning = document.querySelector('#planning');
     const production = document.querySelector('#production');
     const marketing = document.querySelector('#marketing');
     const flow = document.querySelector('.flow-graphic');
@@ -50,14 +50,14 @@
     if (conditions.tallViewport) {
       planning.classList.add('has-scroll-sequence');
       const render = planning.querySelector('.plan-render');
+      const planningInset = () => parseFloat(getComputedStyle(planning).paddingTop) - header.offsetHeight;
+      const planningTravel = () => parseFloat(getComputedStyle(planning, '::after').height);
       gsap.timeline({
         scrollTrigger: {
           id: 'planning-sequence',
           trigger: planning,
-          start: () => 'top top+=' + header.offsetHeight,
-          end: () => '+=' + Math.round(Math.min(window.innerHeight * .62, 450)),
-          pin: true,
-          anticipatePin: 1,
+          start: () => `top+=${planningInset()} top`,
+          end: () => '+=' + planningTravel(),
           scrub: true,
           invalidateOnRefresh: true
         }

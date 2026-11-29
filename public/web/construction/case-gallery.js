@@ -30,6 +30,7 @@
   function showPanel(index) {
     if (carousel) carousel.slideTo(index, speed());
     reflectSelection(index);
+    if (!carousel) window.ScrollTrigger?.refresh(true);
   }
 
   for (const [index, tab] of tabs.entries()) {
@@ -64,6 +65,7 @@
       a11y: { enabled: false }
     });
     carousel.on('slideChange', () => reflectSelection(carousel.activeIndex));
+    carousel.on('slideChangeTransitionEnd', () => window.ScrollTrigger?.refresh(true));
     reducedMotion.addEventListener('change', () => { carousel.params.speed = speed(); });
   }
   reflectSelection(0);
@@ -100,5 +102,6 @@
   showroom.addEventListener('close', () => {
     showroomFrame.removeAttribute('src');
     showroomLink.focus({ preventScroll: true });
+    window.ScrollTrigger?.refresh(true);
   });
 })();
