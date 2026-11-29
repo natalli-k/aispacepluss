@@ -608,8 +608,11 @@ html:has(.site-menu[open]) { overflow: hidden; }
     .vista-motion .opening-sequence .garden-scene .film-visual { height: calc(100% + var(--scene-overlap)); }
     .vista-motion .opening-sequence .garden-scene .film-caption { transform: translateY(calc(-1 * var(--scene-overlap))); }
     .vista-motion .opening-sequence :is(.garden-scene, .residence-scene) { background: transparent; }
+    .vista-motion .opening-sequence .garden-scene .film-visual {
+      --scene-feather: calc(var(--scene-overlap) * max(.3, 1 - 1.3 * var(--scene-progress, .5)));
+    }
     .vista-motion .opening-sequence :is(.garden-scene, .residence-scene) .film-visual {
-      mask-image: linear-gradient(to bottom, transparent, black var(--scene-overlap));
+      mask-image: linear-gradient(to bottom, transparent, black var(--scene-feather, var(--scene-overlap)));
     }
     .vista-motion .hero-visual picture,
     .vista-motion .hero-visual video { transform: scale(calc(1 + .045 * var(--opening-progress))); }
