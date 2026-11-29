@@ -29,6 +29,38 @@
       "slug": "ax",
       "title": "제조 AX",
       "github": "droid37"
+    },
+    {
+      "slug": "video",
+      "title": "영상제작",
+      "github": "droid37"
+    },
+    {
+      "slug": "advertising",
+      "title": "광고대행",
+      "github": "droid37"
+    }
+  ],
+  "homeCategories": [
+    {
+      "slug": "ax",
+      "title": "AX",
+      "label": "제조 AX 서비스 보기"
+    },
+    {
+      "slug": "web",
+      "title": "건설/분양",
+      "tagline": "도면과 현장 자료를 바탕으로 분양 웹, 영상과 견본주택 체험을 제작합니다.",
+      "url": "/web/construction/",
+      "label": "건설/분양 서비스 보기"
+    },
+    {
+      "slug": "video",
+      "label": "영상제작 서비스 보기"
+    },
+    {
+      "slug": "advertising",
+      "label": "광고대행 서비스 보기"
     }
   ]
 }

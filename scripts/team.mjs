@@ -33,17 +33,18 @@ export function readCategories() {
 // 안전한 링크만 통과: 사이트 안 주소(/…)나 https 주소
 const safeUrl = (u) => (/^\/[^/]/.test(String(u)) || /^https:\/\//.test(String(u)) ? String(u) : null);
 
-function card(c) {
-  const points = (c.points ?? []).filter(Boolean).slice(0, 4);
-  const cases = (c.cases ?? []).filter((x) => x?.label && safeUrl(x.url)).slice(0, 3);
+function card(c, home) {
+  const points = home ? [] : (c.points ?? []).filter(Boolean).slice(0, 4);
+  const cases = home ? [] : (c.cases ?? []).filter((x) => x?.label && safeUrl(x.url)).slice(0, 3);
+  const url = safeUrl(home?.url) ?? (c.published === true ? `/${c.dir}/` : null);
   return [
     '<article class="service">',
     `<div class="symbol" aria-hidden="true">${esc(c.symbol || '✳')}</div>`,
-    `<h3>${esc(c.title)}</h3>`,
-    `<p>${esc(c.tagline)}</p>`,
+    `<h3>${esc(home?.title ?? c.title)}</h3>`,
+    `<p>${esc(home?.tagline ?? c.tagline)}</p>`,
     points.length ? `<ul>${points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : '',
     ...cases.map((x) => `<p><a class="more" href="${esc(safeUrl(x.url))}">${esc(x.label)} →</a></p>`),
-    c.published === true ? `<p><a class="more" href="/${esc(c.dir)}/">자세히 보기 →</a></p>` : '',
+    url ? `<p><a class="more" href="${esc(url)}">${esc(home?.label ?? '자세히 보기')} →</a></p>` : '',
     '</article>',
   ].join('');
 }
@@ -83,7 +84,11 @@ export function renderHome(html) {
   const start = html.indexOf(START_MARK);
   const end = html.indexOf(END_MARK);
   if (start < 0 || end < start) return html;
-  const cards = readCategories().filter((c) => !c.error).map(card).join('');
+  const categories = readCategories().filter((c) => !c.error);
+  const selection = readMembersConfig().homeCategories;
+  const cards = selection
+    ? selection.map((entry) => card(categories.find((c) => c.dir === entry.slug), entry)).join('')
+    : categories.map((c) => card(c)).join('');
   const list = featuredList();
   const nav = (html.match(/<nav[\s\S]*?<\/nav>/) || [''])[0];
   const page = (html.slice(0, start) + cards + html.slice(end + END_MARK.length))
