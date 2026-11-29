@@ -7,6 +7,7 @@
   const stage = hero.querySelector('.hero-stage');
   const complex = document.querySelector('.complex-scene');
   const garden = document.querySelector('.garden-scene');
+  const production = document.querySelector('#production');
   const topbar = document.querySelector('.topbar');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 700px)');
@@ -127,6 +128,7 @@
     openingSequence.style.setProperty('--opening-progress', progress.toFixed(4));
     setSceneProgress(complex, bounds);
     setSceneProgress(garden, gardenBounds);
+    setSceneProgress(production, production.getBoundingClientRect());
   }
   function setSceneProgress(scene, bounds) {
     if (bounds.top >= innerHeight || bounds.bottom <= 0) return;
@@ -147,6 +149,7 @@
       openingSequence.style.removeProperty('--opening-progress');
       complex.style.removeProperty('--scene-progress');
       garden.style.removeProperty('--scene-progress');
+      production.style.removeProperty('--scene-progress');
     }
     syncScenes();
     resizeStage();
