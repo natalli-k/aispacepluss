@@ -1,0 +1,54 @@
+# 팀원 PR 자동 공개
+# 1) verify : PR 내용으로 검사(npm test)와 빌드(npm run build)를 돌린다. (읽기 권한만)
+# 2) publish: 검사를 통과한 PR 이 "자기 팀원 폴더 안의 파일만" 바꿨으면 main 에 합친다.
+#             판단 규칙과 팀원 표는 PR 이 아니라 main 에 있는 것을 쓴다.
+name: team-publish
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: team-publish-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run build
+
+  publish:
+    needs: verify
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 자동 공개 판단
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -f scripts/automerge.mjs ] && [ -f team/members.json ]; then
+            node scripts/automerge.mjs
+          else
+            echo "main 에 자동 공개 규칙이 아직 없습니다. 건너뜁니다."
+          fi
