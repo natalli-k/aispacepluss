@@ -77,15 +77,13 @@ h4 { font-size: 1.06rem; line-height: 1.4; font-weight: 550; }
 .fact-grid span { font-size: .875rem; color: var(--sage); }
 .fact-grid .unit { font-size: .55em; padding-left: .19em; }
 
-.garden-photo, .interior-figure, .options > figure, .map-figure { position: relative; overflow: hidden; }
+.interior-figure, .options > figure, .map-figure { position: relative; overflow: hidden; }
 .text-link {
   color: inherit; background: none; display: inline-block; padding: .18rem 0;
   border: 0; border-bottom: 1px solid currentColor; text-decoration: none;
   font-weight: 550; font-size: .925rem;
 }
 .text-link:hover { color: #745725; }
-.garden-feature { margin-top: clamp(3rem, 7vw, 6.5rem); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr); gap: clamp(1.4rem, 6vw, 6rem); align-items: center; }
-.garden-photo img { width: 100%; aspect-ratio: 1.67; object-fit: cover; object-position: center; background: #dbe1d1; }
 .amenities dl, .place-facts dl { margin-top: 1.16rem; }
 .amenities dl > div, .place-facts dl > div { border-top: 1px solid var(--line); padding: .75rem 0; display: grid; grid-template-columns: minmax(5rem, auto) 1fr; gap: .85rem; }
 .amenities dt, .place-facts dt { font-size: .875rem; font-weight: 600; }
@@ -234,9 +232,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .top-visit { padding: .35rem .5rem; font-size: .84rem; }
   .facts .fact-grid { grid-template-columns: repeat(2, 1fr); gap: .85rem 0; padding-block: 1.1rem; }
   .fact-grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
-  .complex-feature, .garden-feature, .residence-heading, .place-heading, .plan-panel, .options, .place-grid, .sale-grid, .visit-inner, .footer-inner { grid-template-columns: minmax(0, 1fr); }
-  .garden-photo { grid-row: 1; }
-  .garden-photo img { aspect-ratio: 1.5; }
+  .complex-feature, .residence-heading, .place-heading, .plan-panel, .options, .place-grid, .sale-grid, .visit-inner, .footer-inner { grid-template-columns: minmax(0, 1fr); }
   .options > figure img { aspect-ratio: 1.33; }
   .development-grid { grid-template-columns: 1fr; }
   .development-grid > div { border-left: 0; border-top: 1px solid #58675a; padding: .75rem 0; }
@@ -503,6 +499,11 @@ html:has(.site-menu[open]) { overflow: hidden; }
       --feather: calc(max(0, 1 - 1.25 * var(--opening-progress)) * 18%);
       mask-image: linear-gradient(to bottom, transparent, black var(--feather));
     }
+    .vista-motion .opening-sequence .complex { --garden-overlap: clamp(3rem, 10svh, 6rem); }
+    .vista-motion .complex-scene .film-visual { height: calc(100% + var(--garden-overlap)); }
+    .vista-motion .complex-scene .film-caption { transform: translateY(calc(-1 * var(--garden-overlap))); }
+    .vista-motion .opening-sequence .garden-scene { background: transparent; }
+    .vista-motion .garden-scene .film-visual { mask-image: linear-gradient(to bottom, transparent, black var(--garden-overlap)); }
     .vista-motion .hero-visual picture,
     .vista-motion .hero-visual video { transform: scale(calc(1 + .045 * var(--opening-progress))); }
     .vista-motion .hero-copy { transform: translateY(calc(-1.1rem * var(--opening-progress))); opacity: calc(1 - .65 * var(--opening-progress)); }
@@ -533,7 +534,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
 }
 .hero-copy, .scene-copy { position: relative; justify-self: start; }
 .hero-context { margin-bottom: .65rem; color: #fffdf7e8; font-size: .8rem; letter-spacing: .08em; }
-.hero h1, .scene-copy h2 {
+.hero h1, .scene-copy h2, .garden-scene h3 {
   color: var(--white);
   font-weight: 450;
   line-height: 1.12;
@@ -541,7 +542,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
 }
 .hero h1 { font-size: clamp(3.2rem, 6.8vw, 7.1rem); }
 .hero h1 span { white-space: nowrap; }
-.scene-copy h2 { font-size: clamp(2.6rem, 5.4vw, 5.5rem); }
+.scene-copy h2, .garden-scene h3 { font: 450 clamp(2.6rem, 5.4vw, 5.5rem)/1.12 var(--serif); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.45rem; }
 .hero-actions, .scene-copy > .button { margin-top: clamp(1rem, 3svh, 1.9rem); }
 .hero-film {
@@ -590,10 +591,16 @@ html:has(.site-menu[open]) { overflow: hidden; }
   border-inline: 2px solid currentColor;
 }
 .complex-scene img { object-position: 50% 56%; }
-.vista-motion .complex-scene img {
-  transform: translateY(calc((var(--complex-progress, .5) - .5) * 9%)) scale(1.1);
+.opening-sequence .garden-scene { min-height: clamp(29rem, 78svh, 53rem); }
+.garden-scene img { object-position: 58% 48%; }
+.vista-motion :is(.complex-scene, .garden-scene) img {
+  transform: translateY(calc((var(--scene-progress, .5) - .5) * 9%)) scale(1.1);
 }
-.complex .garden-feature { margin-block: clamp(3.25rem, 8vw, 7rem); }
+.complex-detail .amenities { padding-block: clamp(2.3rem, 5.6vw, 5rem); }
+@media (min-width: 761px) {
+  .complex-detail .amenities dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+  .complex-detail .amenities dl > div { grid-template-columns: 1fr; gap: .38rem; }
+}
 .residence-scene img { object-position: 52% 50%; }
 #floor-plans .residence-heading { display: block; }
 .production { background: var(--pine); color: var(--white); }
@@ -663,6 +670,8 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .menu-shell { width: calc(100% - 2rem); }
   .chapter-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .film-scene { min-height: 66svh; }
+  .opening-sequence .garden-scene { min-height: clamp(27rem, 68svh, 44rem); }
+  .garden-scene img { object-position: 50% 51%; }
   .hero-stage { min-height: max(100svh, 31rem); }
   .hero h1 { font-size: clamp(2.75rem, 11vw, 4.7rem); }
   .hero h1 span { display: block; }
