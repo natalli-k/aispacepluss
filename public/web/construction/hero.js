@@ -114,14 +114,14 @@
     gsap.timeline({
       scrollTrigger: { id: 'marketing-flow', trigger: flow, start: 'top 90%', end: 'top 55%', scrub: true }
     })
-      .from(flow.querySelector('.flow-track span'), { scaleX: 0, duration: 1, ease: 'none' }, 0)
-      .from([...flow.querySelectorAll('.flow-node')].slice(1), {
-        opacity: .4,
-        scale: .8,
-        duration: .12,
-        stagger: .45,
+      .fromTo(flow, { '--flow-progress': 0 }, { '--flow-progress': 1, duration: 1, ease: 'none' }, 0)
+      .from([...flow.querySelectorAll('.flow-steps li')].slice(1).map(step => step.querySelector('.flow-scene')), {
+        y: 8,
+        opacity: .65,
+        duration: .28,
+        stagger: .3,
         ease: 'power1.out'
-      }, .43);
+      }, .4);
 
     return () => {
       planning.classList.remove('has-scroll-sequence');
