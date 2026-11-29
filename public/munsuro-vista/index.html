@@ -13,6 +13,7 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <script defer src="project.js"></script>
   <script defer src="site.js"></script>
+  <script defer src="motion.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
@@ -20,32 +21,52 @@
     <a class="wordmark" href="#top" aria-label="문수로 비스타 더파크 처음으로">
       <span class="wordmark-name">문수로 비스타 더파크</span>
     </a>
-    <nav class="nav" id="navigation" aria-label="주 메뉴">
-      <a href="#complex">단지와 조경</a>
-      <a href="#residences">주거와 평면</a>
-      <a href="#location">입지</a>
-      <a href="#sale">공급 안내</a>
-    </nav>
     <a class="top-visit" href="#visit">견본주택 안내</a>
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">메뉴</button>
+    <button class="menu-button" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="navigation">메뉴<span class="menu-mark" aria-hidden="true"></span></button>
   </header>
+  <dialog id="navigation" class="site-menu" aria-labelledby="menu-title">
+    <div class="menu-shell">
+      <div class="menu-bar"><p id="menu-title">문수로 비스타 더파크</p><button class="menu-close" type="button" autofocus>메뉴 닫기</button></div>
+      <div class="menu-main">
+        <nav class="chapter-nav" aria-label="주 메뉴">
+          <a href="#complex">단지와 조경</a>
+          <a href="#residences">주거와 평면</a>
+          <a href="#location">입지</a>
+          <a href="#sale">공급 안내</a>
+          <a href="#visit">견본주택 안내</a>
+        </nav>
+        <figure class="menu-image"><img src="assets/aerial.webp" width="1150" height="670" loading="lazy" alt="문수로 비스타 더파크 단지 조감도"><figcaption class="image-credit">공식 단지 조감 CG</figcaption></figure>
+      </div>
+    </div>
+  </dialog>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <figure class="hero-visual">
-        <picture>
-          <source media="(max-width: 700px)" type="image/avif" srcset="assets/facade-portrait.avif">
-          <source type="image/avif" srcset="assets/facade-1280.avif 1280w, assets/facade-2000.avif 2000w" sizes="100vw">
-          <img class="hero-image" src="assets/hero.webp" width="2000" height="1000"
-               alt="삼호산 앞에 늘어선 문수로 비스타 더파크 주동의 단지 투시도" fetchpriority="high">
-        </picture>
-        <figcaption class="image-credit hero-caption">공식 단지 투시 CG</figcaption>
-      </figure>
-      <div class="hero-masthead">
-        <p class="eyebrow">울산 남구 무거삼호지구</p>
-        <h1 id="hero-title">문수로<br>비스타 더파크</h1>
+      <div class="hero-stage">
+        <figure class="hero-visual">
+          <div class="hero-media">
+            <picture>
+              <source media="(max-width: 700px)" type="image/avif" srcset="assets/facade-portrait.avif">
+              <source type="image/avif" srcset="assets/facade-1280.avif 1280w, assets/facade-2000.avif 2000w" sizes="100vw">
+              <img class="hero-image" src="assets/hero.webp" width="2000" height="1000" alt="삼호산 앞에 늘어선 문수로 비스타 더파크 주동의 공식 단지 투시도" fetchpriority="high">
+            </picture>
+            <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+                   data-wide="assets/vista-opening-landscape.mp4" data-compact="assets/vista-opening-portrait.mp4"></video>
+          </div>
+        </figure>
+        <div class="hero-copy">
+          <div class="hero-masthead">
+            <p class="eyebrow">울산 남구 무거삼호지구</p>
+            <h1 id="hero-title">문수로<br>비스타 더파크</h1>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="button hero-film" data-open-film><span class="play-icon" aria-hidden="true"></span> 단지 영상 보기</button>
+            <button type="button" class="hero-playback" aria-label="배경 영상 일시정지" title="배경 영상 일시정지" hidden><span class="playback-mark" aria-hidden="true"></span><span class="playback-label" aria-hidden="true">배경 영상</span></button>
+          </div>
+          <p class="image-credit hero-caption">공식 CG · 견본주택 연출</p>
+          <a class="hero-next" href="#complex"><span aria-hidden="true"></span>단지 둘러보기</a>
+        </div>
       </div>
-      <button type="button" class="button hero-film" data-open-film><span class="play-icon" aria-hidden="true"></span> 단지 영상 보기</button>
     </section>
 
     <div class="facts" aria-label="단지 핵심 정보">
@@ -132,6 +153,11 @@
             <p class="eyebrow">견본주택</p>
             <h3 id="gallery-title">집 안을 둘러보기</h3>
             <div class="gallery-picks" role="group" aria-label="견본주택 공간 선택"></div>
+            <div class="gallery-control" role="group" aria-label="견본주택 사진 넘기기">
+              <button type="button" data-gallery-step="-1">이전</button>
+              <span class="gallery-count" aria-hidden="true"></span>
+              <button type="button" data-gallery-step="1">다음</button>
+            </div>
             <div class="gallery-tours" role="group" aria-label="공식 E-모델하우스">
               <button type="button" class="text-link" data-tour="84A">84A 360° 둘러보기</button>
               <button type="button" class="text-link" data-tour="84B">84B 360° 둘러보기</button>
