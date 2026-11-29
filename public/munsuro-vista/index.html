@@ -113,13 +113,11 @@
           <button type="button" class="text-link complex-layout" data-open-layout>단지 배치도 <span aria-hidden="true">↗</span></button>
         </div>
         <figure class="film-visual complex-visual">
-          <div class="complex-photo">
-            <picture>
-              <source type="image/avif" media="(max-width: 700px)" srcset="assets/aerial-portrait.avif" width="810" height="472">
-              <source type="image/avif" srcset="assets/aerial-wide.avif" width="1150" height="670">
-              <img src="assets/aerial.webp" width="1150" height="670" loading="lazy" decoding="async" fetchpriority="low" alt="문수로 비스타 더파크 단지와 주변 녹지 조감도">
-            </picture>
-          </div>
+          <picture class="complex-photo">
+            <source type="image/avif" media="(max-width: 700px) and (orientation: portrait)" srcset="assets/aerial-portrait.avif" width="810" height="472">
+            <source type="image/avif" srcset="assets/aerial-wide.avif" width="1150" height="670">
+            <img src="assets/aerial.webp" width="1150" height="670" loading="lazy" decoding="async" fetchpriority="low" alt="문수로 비스타 더파크 단지와 주변 녹지 조감도">
+          </picture>
           <figcaption class="film-caption">단지 조감 CG</figcaption>
         </figure>
       </div>
