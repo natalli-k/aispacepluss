@@ -8,6 +8,8 @@
   <title>영상제작 | 공간더하기</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/service-page.css">
+  <link rel="stylesheet" href="/video/showcase.css">
+  <script defer src="/video/showcase.js"></script>
 </head>
 <body>
   <a class="skip" href="#core">본문 바로가기</a>
@@ -23,7 +25,10 @@
         <p class="eyebrow">영상제작</p>
         <h1 id="main-title">제품이 쓰이는 순간을<br>영상으로 보여줍니다.</h1>
         <p class="intro">스타트업의 제품 데모부터 브랜드와 공간을 소개하는 영상까지. 실제 사용 장면을 중심으로, 처음 보는 사람도 제품을 이해할 수 있게 만듭니다.</p>
-        <a class="button" href="#contact">영상제작 문의</a>
+        <div class="video-actions">
+          <a class="button" href="#contact">영상제작 문의</a>
+          <a class="watch-work" href="#showcase">대표 영상 보기</a>
+        </div>
       </div>
       <figure class="video-case" id="history">
         <a href="/web/construction/#case-film">
@@ -31,6 +36,41 @@
           <figcaption>문수로 비스타 더파크 영상 시안 보기</figcaption>
         </a>
       </figure>
+    </section>
+    <section id="showcase" class="section wrap showcase" aria-labelledby="showcase-title">
+      <h2 id="showcase-title">DIZITAL KIDZ 뮤직비디오</h2>
+      <div class="showcase-grid">
+        <article class="showcase-item">
+          <a class="showcase-link" href="https://www.youtube.com/watch?v=5DSqYXTLmho" data-showcase-video>
+            <div class="showcase-poster">
+              <img src="/video/your-breath.webp" width="768" height="432" loading="lazy" decoding="async" alt="">
+              <span class="showcase-play" aria-hidden="true">재생</span>
+            </div>
+            <h3>너의 숨결</h3>
+            <p>어두운 빛과 인물 클로즈업으로 긴장을 만드는 영상.</p>
+          </a>
+        </article>
+        <article class="showcase-item">
+          <a class="showcase-link" href="https://www.youtube.com/watch?v=NiG8Lin1LfU" data-showcase-video>
+            <div class="showcase-poster">
+              <img src="/video/i-drank-the-dawn.webp" width="768" height="432" loading="lazy" decoding="async" alt="">
+              <span class="showcase-play" aria-hidden="true">재생</span>
+            </div>
+            <h3>새벽을 마셨다</h3>
+            <p>물웅덩이에 비친 하늘과 새벽 골목을 그린 애니메이션.</p>
+          </a>
+        </article>
+        <article class="showcase-item">
+          <a class="showcase-link" href="https://www.youtube.com/watch?v=R79-IdmHAQ4" data-showcase-video>
+            <div class="showcase-poster">
+              <img src="/video/you-called-me-brother.webp" width="768" height="432" loading="lazy" decoding="async" alt="">
+              <span class="showcase-play" aria-hidden="true">재생</span>
+            </div>
+            <h3>형제라 불렀잖아</h3>
+            <p>강한 표정과 색 대비가 돋보이는 그래픽 뮤직비디오.</p>
+          </a>
+        </article>
+      </div>
     </section>
     <section id="services" class="section wrap" aria-labelledby="services-title">
       <h2 id="services-title">영상이 쓰일 곳부터 정합니다.</h2>
@@ -52,5 +92,14 @@
     </section>
   </main>
   <footer><div class="wrap"><a href="/">공간더하기 홈</a><span>AI SPACE PLUSS</span></div></footer>
+
+  <dialog class="showcase-dialog" aria-labelledby="showcase-video-title">
+    <div class="showcase-dialog-bar">
+      <h2 id="showcase-video-title"></h2>
+      <form method="dialog"><button type="submit">닫기</button></form>
+    </div>
+    <iframe title="DIZITAL KIDZ 뮤직비디오" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <a class="showcase-youtube" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>
+  </dialog>
 </body>
 </html>

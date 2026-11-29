@@ -1,0 +1,26 @@
+.video-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.3rem; margin-top: 1.6rem; }
+.video-actions .button { margin-top: 0; }
+.watch-work { padding-block: .6rem; font-size: .95rem; font-weight: 750; }
+.showcase { border-top: 1px solid var(--line); padding-top: clamp(2.3rem, 5vw, 4.4rem); }
+.showcase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1rem, 2.8vw, 2.25rem); row-gap: 2rem; margin-top: clamp(1.4rem, 3vw, 2rem); }
+.showcase-link { display: block; text-decoration: none; }
+.showcase-link:hover h3 { text-decoration: underline; }
+.showcase-poster { position: relative; background: var(--light-green); overflow: hidden; }
+.showcase-poster img { aspect-ratio: 16 / 9; object-fit: cover; }
+.showcase-play { position: absolute; bottom: .7rem; right: .7rem; min-width: 3.5rem; padding: .32rem .6rem; border: 1px solid #ffffff66; background: #10221feb; color: white; font-size: .86rem; font-weight: 750; text-align: center; }
+.showcase-item h3 { margin: .7rem 0 .25rem; line-height: 1.35; font-size: clamp(1.2rem, 2vw, 1.65rem); letter-spacing: -.035em; }
+.showcase-item p { color: var(--muted); font-size: 1rem; word-break: keep-all; }
+
+.showcase-dialog { width: min(62rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: clamp(.7rem, 2vw, 1.3rem); border: 1px solid #57736c; background: var(--forest); color: #f7faf6; }
+.showcase-dialog::backdrop { background: #071815d9; }
+.showcase-dialog-bar { display: flex; justify-content: space-between; align-items: center; gap: .7rem; padding-bottom: .7rem; }
+.showcase-dialog h2 { font-size: clamp(1.05rem, 3vw, 1.45rem); }
+.showcase-dialog button { min-height: 2.5rem; padding: .25rem .8rem; border: 1px solid #9bb2a8; background: transparent; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
+.showcase-dialog button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.showcase-dialog iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #0b1714; }
+.showcase-youtube { display: inline-block; margin-top: .65rem; font-size: .9rem; }
+body:has(.showcase-dialog[open]) { overflow: hidden; }
+
+@media (max-width: 680px) {
+  .showcase-grid { grid-template-columns: 1fr; }
+}
