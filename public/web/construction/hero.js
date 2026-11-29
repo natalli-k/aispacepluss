@@ -1,9 +1,9 @@
 (() => {
   const hero = document.querySelector('.hero');
+  const stage = hero.querySelector('.hero-stage');
   const controls = hero.querySelector('.scene-controls');
   const slides = [...hero.querySelectorAll('.hero-shot')];
   const choices = [...controls.querySelectorAll('[data-scene]')];
-  const play = controls.querySelector('.scene-play');
   const credit = hero.querySelector('.hero-credit');
   const credits = [
     '문수로 비스타 더파크 단지 CG',
@@ -12,9 +12,13 @@
   ];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
-  let autoplay = !reducedMotion.matches;
-  let visible = true;
-  let timer;
+  let frame = 0;
+  let previousProgress = -1;
+  const clamp = value => Math.min(1, Math.max(0, value));
+  const fade = value => {
+    const progress = clamp(value);
+    return progress * progress * (3 - 2 * progress);
+  };
 
   function select(index) {
     if (index === current) return;
@@ -26,40 +30,53 @@
     credit.textContent = credits[current];
   }
 
-  function schedule() {
-    clearTimeout(timer);
-    play.dataset.playing = String(autoplay);
-    play.setAttribute('aria-label', autoplay ? '장면 자동 전환 정지' : '장면 자동 전환 시작');
-    if (!autoplay || !visible || document.hidden) return;
-    timer = setTimeout(() => {
-      select((current + 1) % slides.length);
-      schedule();
-    }, 6200);
+  function scrollDistance() {
+    return hero.offsetHeight - stage.offsetHeight;
+  }
+
+  function renderScroll() {
+    frame = 0;
+    if (reducedMotion.matches) return;
+    const distance = scrollDistance();
+    if (distance <= 0) return;
+    const progress = clamp(-hero.getBoundingClientRect().top / distance);
+    if (progress === previousProgress) return;
+    previousProgress = progress;
+    stage.style.setProperty('--story-progress', progress.toFixed(4));
+    stage.style.setProperty('--story-position', (progress * 100).toFixed(2) + '%');
+    slides[1].style.setProperty('--shot-opacity', fade(progress / .48).toFixed(4));
+    slides[2].style.setProperty('--shot-opacity', fade((progress - .5) / .48).toFixed(4));
+    select(Math.round(progress * (slides.length - 1)));
+  }
+
+  function queueRender() {
+    if (!frame && !reducedMotion.matches) frame = requestAnimationFrame(renderScroll);
+  }
+
+  function applyMotionPreference() {
+    hero.classList.toggle('has-scroll-story', !reducedMotion.matches);
+    previousProgress = -1;
+    queueRender();
   }
 
   for (const button of choices) {
     button.addEventListener('click', () => {
-      autoplay = false;
-      select(Number(button.dataset.scene));
-      schedule();
+      const index = Number(button.dataset.scene);
+      if (reducedMotion.matches) {
+        select(index);
+        return;
+      }
+      const start = window.scrollY + hero.getBoundingClientRect().top;
+      window.scrollTo({
+        top: start + scrollDistance() * index / (slides.length - 1),
+        behavior: 'instant'
+      });
+      queueRender();
     });
   }
-  play.addEventListener('click', () => {
-    autoplay = !autoplay;
-    schedule();
-  });
-  reducedMotion.addEventListener('change', () => {
-    autoplay = !reducedMotion.matches;
-    schedule();
-  });
-  document.addEventListener('visibilitychange', schedule);
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= .22;
-      schedule();
-    }, { threshold: .22 });
-    observer.observe(hero);
-  }
+  window.addEventListener('scroll', queueRender, { passive: true });
+  window.addEventListener('resize', queueRender, { passive: true });
+  reducedMotion.addEventListener('change', applyMotionPreference);
   controls.hidden = false;
-  schedule();
+  applyMotionPreference();
 })();
