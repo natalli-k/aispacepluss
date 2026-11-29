@@ -39,7 +39,8 @@ button:focus-visible { outline: 2px solid #b58b4e; outline-offset: 4px; }
 .wrap { width: min(calc(100% - 2 * var(--gutter)), 80rem); margin-inline: auto; }
 .skip { position: fixed; z-index: 9; top: -5rem; padding: .6rem 1rem; background: var(--white); color: var(--ink); }
 .skip:focus { top: .6rem; }
-main { isolation: isolate; }
+main { isolation: isolate; --plan-transition: 0px; }
+main.has-plan-transition { --plan-transition: clamp(3.5rem, 10svh, 6.5rem); }
 
 .header {
   position: fixed;
@@ -257,7 +258,7 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   isolation: isolate;
 }
 .project-reel, .reel-frame { position: absolute; inset: 0; }
-.project-reel { background: var(--film); }
+.project-reel { bottom: calc(-1 * var(--plan-transition)); background: var(--film); }
 .has-scene-transition .project-reel {
   mask-image: linear-gradient(to bottom, transparent, #0006 calc(var(--scene-feather, 17%) * .42), #000 var(--scene-feather, 17%));
 }
@@ -273,7 +274,7 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
 .project-reel figcaption {
   position: absolute;
   right: calc(var(--gutter) + 3.5rem);
-  bottom: max(1.6rem, env(safe-area-inset-bottom));
+  bottom: calc(var(--plan-transition) + max(1.6rem, env(safe-area-inset-bottom)));
   left: var(--gutter);
   color: #fffdf7;
   font-size: .77rem;
@@ -284,7 +285,7 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   position: absolute;
   z-index: 1;
   right: var(--gutter);
-  bottom: max(1rem, env(safe-area-inset-bottom));
+  bottom: calc(var(--plan-transition) + max(1rem, env(safe-area-inset-bottom)));
 }
 .reveal-copy {
   position: relative;
@@ -321,6 +322,10 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
 }
 .section-link:hover { text-decoration: underline; }
 .planning { padding-bottom: clamp(2rem, 6vw, 5rem); }
+.has-plan-transition .planning {
+  padding-top: var(--plan-transition);
+  background: linear-gradient(180deg, transparent, var(--paper) var(--plan-transition));
+}
 .planning-stage { width: min(calc(100% - 2 * var(--gutter)), 89rem); }
 .planning-heading {
   display: flex;
@@ -355,8 +360,12 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
 }
 .planning-caption .section-link { min-height: 2.75rem; color: var(--ink); }
 .planning.has-scroll-sequence::after { content: ""; display: block; height: clamp(19rem, 70svh, 38rem); }
-.planning.has-scroll-sequence .planning-stage { position: sticky; top: var(--header-height); width: min(calc(100% - 2 * var(--gutter)), 103svh, 71rem); }
-.has-scroll-sequence .planning-media { display: block; aspect-ratio: 16 / 9; }
+.planning.has-scroll-sequence .planning-stage {
+  position: sticky;
+  top: var(--header-height);
+  width: min(calc(100% - 2 * var(--gutter)), calc((100svh - 16rem) * 16 / 9), 74rem);
+}
+.has-scroll-sequence .planning-media { display: block; aspect-ratio: 16 / 9; background: var(--paper); }
 .has-scroll-sequence .plan-raised { display: none; }
 .has-scroll-sequence .planning-media .plan-flat, .has-scroll-sequence .plan-scroll-video {
   position: absolute;
@@ -364,6 +373,9 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   width: 100%;
   height: 100%;
   object-fit: cover;
+  mask-image: linear-gradient(90deg, transparent, black 5% 95%, transparent),
+              linear-gradient(180deg, transparent, black 5% 95%, transparent);
+  mask-composite: intersect;
 }
 .has-scroll-sequence .plan-scroll-video { display: block; opacity: 0; }
 .has-scroll-sequence .plan-scroll-video.is-frame-ready { opacity: 1; }
@@ -736,7 +748,10 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
   .reveal-copy { padding-bottom: clamp(6rem, 14svh, 8rem); }
   .planning-media { grid-template-columns: minmax(0, 1fr); }
   .planning.has-scroll-sequence .planning-stage { width: min(calc(100% - 2 * var(--gutter)), 64svh); }
-  .planning.has-scroll-sequence .planning-media { aspect-ratio: 6 / 5; }
+  .planning.has-scroll-sequence .planning-media {
+    aspect-ratio: 6 / 5;
+    margin-inline: max(calc(-1 * var(--gutter)), calc((100% - (100svh - 19rem) * 6 / 5) / 2));
+  }
   .marketing { min-height: clamp(31rem, 78svh, 44rem); padding-top: clamp(14rem, 37svh, 19rem); }
   .marketing-visual { height: min(76svh, 34rem); }
   .marketing-visual img { object-position: 55% 39%; }
