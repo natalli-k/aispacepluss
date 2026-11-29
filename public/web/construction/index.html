@@ -10,12 +10,12 @@
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="vendor/swiper-bundle.min.css">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="scene-video.js" fetchpriority="high"></script>
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script defer src="vendor/swiper-bundle.min.js"></script>
   <script defer src="/munsuro-vista/project.js"></script>
   <script defer src="hero.js"></script>
-  <script defer src="scene-video.js"></script>
   <script defer src="case-gallery.js"></script>
 </head>
 <body>
@@ -73,7 +73,7 @@
         <figure class="project-reel">
           <div class="reel-frame" data-scene-media="reel">
             <video muted playsinline loop preload="none" width="720" height="886"
-                   poster="/munsuro-vista/assets/living.webp" aria-hidden="true"
+                   data-poster="/munsuro-vista/assets/living.webp" aria-hidden="true"
                    data-src="/munsuro-vista/assets/vista-evening-portrait.mp4"></video>
             <button class="scene-toggle reel-toggle" type="button" data-video-name="거실 영상" aria-label="거실 영상 재생" hidden><span aria-hidden="true"></span></button>
           </div>
@@ -98,7 +98,7 @@
                 <source media="(max-width: 640px)" srcset="munsuro-site-plan-1100.webp" width="1100" height="656">
                 <img src="munsuro-site-plan-1100.webp"
                      srcset="munsuro-site-plan-1100.webp 1100w, munsuro-site-plan-2189.webp 2189w"
-                     sizes="min(68vw, 1100px)" width="2189" height="1305" loading="lazy" decoding="async"
+                     sizes="min(68vw, 1100px)" width="2189" height="1305" loading="lazy" decoding="async" fetchpriority="low"
                      alt="문수로 비스타 더파크의 열 개 동과 중앙정원, 보행로를 위에서 본 단지 배치">
               </picture>
             </div>
@@ -138,7 +138,7 @@
           <div class="swiper-wrapper">
             <figure class="case-panel case-film swiper-slide" id="case-film">
               <video class="case-media" controls playsinline preload="none" width="1920" height="1080"
-                   poster="/munsuro-vista/assets/living.webp" aria-label="문수로 비스타 더파크 광고 영상 시안">
+                   data-poster="/munsuro-vista/assets/living.webp" aria-label="문수로 비스타 더파크 광고 영상 시안">
                 <source src="/munsuro-vista/munsuro-vista-vr-web.mp4" type="video/mp4">
                 <track kind="captions" src="/munsuro-vista/tour-film-ko.vtt" srclang="ko" label="한국어">
               </video>
@@ -146,7 +146,7 @@
             </figure>
             <figure class="case-panel case-plan swiper-slide" id="case-plan">
               <video class="case-media" controls playsinline preload="none" width="1600" height="900"
-                     poster="munsuro-84a-plan-lift.webp" aria-label="문수로 84A 기본형 평면도에서 벽체가 올라오는 시안">
+                     data-poster="munsuro-84a-plan-lift.webp" aria-label="문수로 84A 기본형 평면도에서 벽체가 올라오는 시안">
                 <source src="munsuro-84a-plan-lift.mp4" type="video/mp4">
               </video>
               <figcaption class="case-caption">

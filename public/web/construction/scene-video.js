@@ -14,6 +14,15 @@
   const [opening, reel] = scenes;
   let openingCutoff;
 
+  const posterObserver = new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.poster = target.dataset.poster;
+      observer.unobserve(target);
+    }
+  }, { rootMargin: '200px 0px' });
+  for (const video of document.querySelectorAll('video[data-poster]')) posterObserver.observe(video);
+
   function reflectPlayback({ video, button }) {
     const playing = !video.paused;
     button.dataset.playing = String(playing);
