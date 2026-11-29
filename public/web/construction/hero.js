@@ -116,11 +116,30 @@
     draft.select();
     feedback.textContent = '선택된 내용을 복사해 메일 본문에 붙여넣어 주세요.';
   });
-  marketing.querySelector('.campaign-contact').addEventListener('click', event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    contactServices.querySelector('#contact-marketing').checked = true;
-    prepareInquiry();
-  });
+  const booking = document.querySelector('#booking-demo');
+  const openBooking = marketing.querySelector('.flow-booking');
+  const isPlainClick = event => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  if (typeof booking.showModal === 'function') {
+    openBooking.setAttribute('aria-haspopup', 'dialog');
+    openBooking.setAttribute('aria-controls', booking.id);
+    openBooking.addEventListener('click', event => {
+      if (!isPlainClick(event)) return;
+      event.preventDefault();
+      booking.showModal();
+    });
+    const bookingStatus = booking.querySelector('.booking-status');
+    booking.querySelector('.booking-slots').addEventListener('change', event => {
+      bookingStatus.textContent = `예시 시간 ${event.target.value}을 선택했습니다.`;
+    });
+  }
+  for (const link of document.querySelectorAll('[data-campaign-contact]')) {
+    link.addEventListener('click', event => {
+      if (!isPlainClick(event)) return;
+      if (booking.open) booking.close();
+      contactServices.querySelector('#contact-marketing').checked = true;
+      prepareInquiry();
+    });
+  }
   window.addEventListener('pageshow', prepareInquiry);
   prepareInquiry();
 

@@ -1,8 +1,7 @@
 (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 640px)');
-  const menu = document.querySelector('.service-menu');
-  const showroom = document.querySelector('.showroom-dialog');
+  const dialogs = [...document.querySelectorAll('dialog')];
   const scenes = [...document.querySelectorAll('[data-scene-media]')].map(element => ({
     element,
     video: element.querySelector('video'),
@@ -112,7 +111,7 @@
   function syncPlayback() {
     const active = opening.visible ? opening : reel.visible ? reel : null;
     const canAutoplay = !reducedMotion.matches && !navigator.connection?.saveData;
-    const canUseMedia = !document.hidden && !menu.open && !showroom.open;
+    const canUseMedia = !document.hidden && !dialogs.some(dialog => dialog.open);
     if (canUseMedia && canAutoplay && active === opening && reelApproaching && reel.preference !== false &&
         opening.element.classList.contains('is-video-ready')) {
       prepareSource(reel, 'auto');
@@ -199,7 +198,7 @@
   document.addEventListener('visibilitychange', syncPlayback);
   window.addEventListener('hashchange', loadLinkedReelPoster);
   const dialogObserver = new MutationObserver(syncPlayback);
-  for (const dialog of [menu, showroom]) {
+  for (const dialog of dialogs) {
     dialogObserver.observe(dialog, { attributes: true, attributeFilter: ['open'] });
   }
   measureOpening();

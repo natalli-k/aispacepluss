@@ -217,13 +217,15 @@
             </li>
             <li>
               <span class="flow-node" aria-hidden="true"></span>
-              <div class="flow-scene flow-booking">
-                <div class="booking-preview" aria-hidden="true">
-                  <span class="booking-calendar"><i></i><i></i><i></i></span>
-                  <span>방문 예약</span>
-                </div>
-                <span class="flow-copy"><strong>문의·예약</strong><span>현장 상담 연결</span></span>
-              </div>
+              <a class="flow-scene flow-booking" href="#contact">
+                <img src="/munsuro-vista/assets/kitchen-84a.webp" width="547" height="381" loading="lazy" decoding="async" alt="">
+                <span class="booking-preview" aria-hidden="true">
+                  <span>견본주택 방문 시간</span>
+                  <span class="booking-preview-times"><span>11:00</span><span>14:00</span><span>16:00</span></span>
+                </span>
+                <span class="flow-copy"><strong>문의·예약</strong><span>예약 화면 시연</span></span>
+                <span class="flow-scene-arrow" aria-hidden="true">↗</span>
+              </a>
             </li>
             <li>
               <span class="flow-node" aria-hidden="true"></span>
@@ -235,11 +237,11 @@
             </li>
           </ol>
         </div>
-        <a class="section-link campaign-contact" href="#contact">미분양 캠페인 문의 <span aria-hidden="true">↘</span></a>
+        <a class="section-link campaign-contact" href="#contact" data-campaign-contact>미분양 캠페인 문의 <span aria-hidden="true">↘</span></a>
       </div>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
+    <section class="contact" id="contact" aria-labelledby="contact-title" tabindex="-1">
       <div class="wrap contact-inner">
         <h2 id="contact-title">프로젝트 문의</h2>
         <div>
@@ -304,6 +306,27 @@
     </nav>
     <div class="wrap service-menu-footer">
       <a class="section-link" href="#contact">프로젝트 문의 <span aria-hidden="true">↗</span></a>
+    </div>
+  </dialog>
+  <dialog id="booking-demo" class="booking-dialog" aria-labelledby="booking-title">
+    <div class="booking-heading">
+      <div>
+        <p class="section-name">문수로 캠페인 시연</p>
+        <h2 id="booking-title">견본주택 방문 예약 예시</h2>
+      </div>
+      <form method="dialog"><button type="submit" autofocus>닫기</button></form>
+    </div>
+    <div class="booking-body">
+      <fieldset class="booking-slots">
+        <legend>예시 시간 선택</legend>
+        <div class="booking-times">
+          <label><input type="radio" name="demo-visit-time" value="11:00"><span>11:00</span></label>
+          <label><input type="radio" name="demo-visit-time" value="14:00"><span>14:00</span></label>
+          <label><input type="radio" name="demo-visit-time" value="16:00"><span>16:00</span></label>
+        </div>
+      </fieldset>
+      <p class="booking-status" role="status">시간대를 선택해 보세요.</p>
+      <a class="section-link booking-contact" href="#contact" data-campaign-contact>캠페인 제작 문의 <span aria-hidden="true">↘</span></a>
     </div>
   </dialog>
   <dialog class="showroom-dialog" aria-labelledby="showroom-dialog-title">
