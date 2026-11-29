@@ -1,6 +1,9 @@
 (() => {
   const gallery = document.querySelector('.case-gallery');
+  const controls = gallery.querySelector('.case-controls');
   const tabList = gallery.querySelector('.case-tabs');
+  const share = gallery.querySelector('.case-share');
+  const shareStatus = gallery.querySelector('.case-share-status');
   const stage = gallery.querySelector('.case-stage');
   const tabs = [...tabList.querySelectorAll('[role="tab"]')];
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
@@ -16,6 +19,8 @@
   }
 
   function reflectSelection(index) {
+    share.hash = panels[index].id;
+    shareStatus.textContent = '';
     for (const [position, tab] of tabs.entries()) {
       const selected = position === index;
       const panel = panels[position];
@@ -78,8 +83,24 @@
     reducedMotion.addEventListener('change', () => { carousel.params.speed = speed(); });
   }
   reflectSelection(initialPanelIndex);
-  tabList.hidden = false;
+  controls.hidden = false;
   gallery.classList.add('is-interactive');
+  share.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!navigator.clipboard?.writeText) {
+      shareStatus.textContent = '주소창에서 링크를 복사할 수 있습니다.';
+      return;
+    }
+    event.preventDefault();
+    const url = new URL(location.pathname, location.origin);
+    url.hash = share.hash;
+    navigator.clipboard.writeText(url.href).then(() => {
+      shareStatus.textContent = '링크를 복사했습니다.';
+    }, () => {
+      location.hash = url.hash;
+      shareStatus.textContent = '주소창에서 링크를 복사할 수 있습니다.';
+    });
+  });
   window.addEventListener('hashchange', () => {
     const index = linkedPanelIndex();
     if (index >= 0) showPanel(index);
