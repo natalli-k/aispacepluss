@@ -1,50 +1,81 @@
-
 (() => {
   const menu = document.querySelector('.menu-button');
   const panel = document.querySelector('.site-menu');
   const hero = document.querySelector('.hero');
   const stage = hero.querySelector('.hero-stage');
-  const video = hero.querySelector('.hero-video');
-  const play = hero.querySelector('.hero-playback');
-  const timeline = hero.querySelector('.hero-timeline');
-  const film = document.querySelector('#film-dialog');
+  const complex = document.querySelector('.complex-scene');
   const topbar = document.querySelector('.topbar');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 700px)');
   const previewMotion = new URLSearchParams(location.search).get('motion') === 'on';
-  const pageMotion = () => previewMotion || !reduce.matches;
-  let manualPlayback;
-  let heroVisible = true;
+  const motionEnabled = () => previewMotion || !reduce.matches;
+  const scenes = [...document.querySelectorAll('.film-scene')].flatMap(scene => {
+    const video = scene.querySelector('video');
+    if (!video) return [];
+    return [{
+      scene,
+      video,
+      button: scene.querySelector('.film-playback'),
+      name: scene === stage ? '배경 영상' : '거실 영상',
+      visible: scene === stage,
+      preference: undefined
+    }];
+  });
   let frame = 0;
 
-  function reflectVideoState() {
+  function reflectPlayback({ video, button, name }) {
     const playing = !video.paused;
-    const label = playing ? '배경 영상 일시정지' : '배경 영상 재생';
-    play.setAttribute('aria-label', label);
-    play.title = label;
-    play.dataset.playing = String(playing);
+    const label = name + (playing ? ' 일시정지' : ' 재생');
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.dataset.playing = String(playing);
   }
-  function syncVideo() {
-    const allowVideo = manualPlayback ?? (pageMotion() && !navigator.connection?.saveData);
-    if (!allowVideo || !heroVisible || document.hidden || film.open || panel.open) {
+
+  function syncPlayback(item) {
+    const { video, visible, preference } = item;
+    const allowPlayback = preference ?? (motionEnabled() && !navigator.connection?.saveData);
+    if (!allowPlayback || !visible || document.hidden || document.querySelector('dialog[open]')) {
       video.pause();
       return;
     }
     if (!video.getAttribute('src')) video.src = compact.matches ? video.dataset.compact : video.dataset.wide;
-    video.play().catch(reflectVideoState);
+    if (video.paused) video.play().catch(() => reflectPlayback(item));
   }
-  function openMenu() {
+
+  const syncScenes = () => scenes.forEach(syncPlayback);
+  for (const item of scenes) {
+    const { scene, video, button } = item;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      item.preference = video.paused;
+      syncPlayback(item);
+    });
+    for (const event of ['play', 'pause']) {
+      video.addEventListener(event, () => reflectPlayback(item));
+    }
+    video.addEventListener('playing', () => { scene.dataset.video = 'ready'; });
+    video.addEventListener('error', () => {
+      delete scene.dataset.video;
+      video.removeAttribute('src');
+      item.preference = false;
+      reflectPlayback(item);
+    });
+    reflectPlayback(item);
+  }
+
+  menu.addEventListener('click', () => {
     panel.showModal();
     menu.setAttribute('aria-expanded', 'true');
-    syncVideo();
-  }
-  menu.addEventListener('click', openMenu);
+  });
   panel.querySelector('.menu-close').addEventListener('click', () => panel.close());
   panel.querySelectorAll('a').forEach(link => link.addEventListener('click', () => panel.close()));
-  panel.addEventListener('close', () => {
-    menu.setAttribute('aria-expanded', 'false');
-    syncVideo();
+  panel.addEventListener('close', () => menu.setAttribute('aria-expanded', 'false'));
+  const dialogObserver = new MutationObserver(syncScenes);
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialogObserver.observe(dialog, { attributes: true, attributeFilter: ['open'] });
   });
+
+  // Fragment navigation should retain a URL's selected plan.
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || !location.search || event.defaultPrevented || event.button !== 0 ||
@@ -52,36 +83,20 @@
     event.preventDefault();
     location.hash = link.hash;
   });
-  play.hidden = false;
-  play.addEventListener('click', () => {
-    manualPlayback = video.paused;
-    syncVideo();
-    reflectVideoState();
-  });
-  ['play', 'pause'].forEach(name => video.addEventListener(name, reflectVideoState));
-  video.addEventListener('playing', () => { stage.dataset.video = 'ready'; });
-  video.addEventListener('timeupdate', () => {
-    if (Number.isFinite(video.duration) && video.duration > 0) {
-      timeline.style.setProperty('--film-progress', String(video.currentTime / video.duration));
-    }
-  });
-  video.addEventListener('error', () => {
-    delete stage.dataset.video;
-    video.removeAttribute('src');
-    manualPlayback = false;
-    reflectVideoState();
-  });
-  document.addEventListener('visibilitychange', syncVideo);
-  hero.querySelector('[data-open-film]').addEventListener('click', syncVideo);
-  film.addEventListener('close', syncVideo);
 
   function updateFrame() {
     frame = 0;
-    if (!pageMotion()) return;
+    if (!motionEnabled()) return;
     const track = hero.offsetHeight - stage.offsetHeight;
-    if (track < 1) return;
-    const t = Math.max(0, Math.min(1, (topbar.offsetHeight - hero.getBoundingClientRect().top) / track));
-    stage.style.setProperty('--opening-progress', (t * t * (3 - 2 * t)).toFixed(4));
+    if (track > 0) {
+      const progress = Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / track));
+      stage.style.setProperty('--opening-progress', (progress * progress * (3 - 2 * progress)).toFixed(4));
+    }
+    const bounds = complex.getBoundingClientRect();
+    if (bounds.top < innerHeight && bounds.bottom > 0) {
+      const progress = (innerHeight - bounds.top) / (innerHeight + bounds.height);
+      complex.style.setProperty('--complex-progress', progress.toFixed(4));
+    }
   }
   function queueFrame() {
     if (!frame) frame = requestAnimationFrame(updateFrame);
@@ -91,32 +106,44 @@
     queueFrame();
   }
   function setMotion() {
-    document.documentElement.classList.toggle('vista-motion', pageMotion());
-    if (!pageMotion()) {
-      manualPlayback = undefined;
+    document.documentElement.classList.toggle('vista-motion', motionEnabled());
+    if (!motionEnabled()) {
+      for (const item of scenes) item.preference = undefined;
       stage.style.removeProperty('--opening-progress');
+      complex.style.removeProperty('--complex-progress');
     }
-    syncVideo();
+    syncScenes();
     resizeStage();
   }
+
   window.addEventListener('scroll', queueFrame, { passive: true });
   window.addEventListener('resize', resizeStage, { passive: true });
+  document.addEventListener('visibilitychange', syncScenes);
+  navigator.connection?.addEventListener('change', syncScenes);
   compact.addEventListener('change', () => {
-    if (!video.getAttribute('src')) return;
-    delete stage.dataset.video;
-    video.removeAttribute('src');
-    video.load();
-    syncVideo();
+    for (const item of scenes) {
+      const { scene, video } = item;
+      if (!video.getAttribute('src')) continue;
+      delete scene.dataset.video;
+      video.removeAttribute('src');
+      video.load();
+    }
+    syncScenes();
   });
   reduce.addEventListener('change', setMotion);
-  if ('IntersectionObserver' in window) {
-    const movieObserver = new IntersectionObserver(([entry]) => {
-      heroVisible = entry.isIntersecting && entry.intersectionRatio >= .10;
-      syncVideo();
-    }, { threshold: [.10] });
-    movieObserver.observe(stage);
 
-    const reveals = document.querySelectorAll('.complex .section-heading, .hero-figure, .garden-photo, .residence-heading, .place-heading');
+  if ('IntersectionObserver' in window) {
+    const mediaByScene = new Map(scenes.map(item => [item.scene, item]));
+    const mediaObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const item = mediaByScene.get(entry.target);
+        item.visible = entry.isIntersecting && entry.intersectionRatio >= .15;
+        syncPlayback(item);
+      }
+    }, { threshold: .15 });
+    scenes.forEach(({ scene }) => mediaObserver.observe(scene));
+
+    const reveals = document.querySelectorAll('.garden-photo, .residence-heading, .place-heading');
     const revealObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -124,11 +151,12 @@
         revealObserver.unobserve(entry.target);
       }
     }, { threshold: .13 });
-    reveals.forEach(node => {
-      if (node.getBoundingClientRect().top > window.innerHeight) node.classList.add('vista-enter');
+    for (const node of reveals) {
+      if (node.getBoundingClientRect().top > innerHeight) node.classList.add('vista-enter');
       revealObserver.observe(node);
-    });
+    }
+  } else {
+    for (const item of scenes) item.visible = true;
   }
-  reflectVideoState();
   setMotion();
 })();

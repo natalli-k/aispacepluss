@@ -8,8 +8,8 @@
   "points": [],
   "cases": [
     {
-      "label": "문수로 분양 페이지",
-      "url": "/munsuro-vista/"
+      "label": "건설·분양 서비스",
+      "url": "/web/construction/"
     },
     {
       "label": "Tindica · KIKAE",
@@ -19,13 +19,13 @@
   "featured": [
     {
       "id": "bunyang",
-      "label": "문수로 분양",
-      "title": "문수로 비스타 더파크",
-      "text": "단지·평면·입지와 분양 안내를 한 페이지에 담은 분양 소개 페이지입니다. 오프닝 영상과 평면 보기까지 팀이 직접 만들었습니다.",
-      "image": "/munsuro-vista/assets/aerial.webp",
-      "alt": "문수로 비스타 더파크 단지 조감",
-      "url": "/munsuro-vista/",
-      "cta": "분양 페이지 보기"
+      "label": "건설·분양",
+      "title": "건설·분양 서비스",
+      "text": "도면·조감도 기반 사전 기획, 분양 광고 영상과 홈페이지 제작, 미분양 마케팅까지. 현장에 필요한 단계부터 의뢰할 수 있습니다.",
+      "image": "/munsuro-vista/assets/vista-opening-poster-landscape.webp",
+      "alt": "문수로 분양 광고 제작 시안의 첫 장면",
+      "url": "/web/construction/",
+      "cta": "건설·분양 서비스 보기"
     }
   ],
   "services": [
