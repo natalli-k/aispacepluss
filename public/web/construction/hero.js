@@ -11,11 +11,21 @@
     '문수로 비스타 더파크 84A 견본주택'
   ];
   const { gsap, ScrollTrigger } = window;
+  const menu = document.querySelector('.mobile-menu');
   let current = 0;
   let rotation;
   let motionEnabled = false;
   let playing = true;
   let heroVisible = true;
+
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) menu.open = false;
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  });
 
   function select(index, animate) {
     if (index === current) return;
