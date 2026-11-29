@@ -316,7 +316,6 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
 }
 .case-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 51%; }
 .case-plan .case-media { background: #e8e2d6; }
-.case-plan img { object-fit: contain; padding: clamp(.7rem, 3vw, 2.7rem); }
 .case-caption {
   display: flex;
   flex-wrap: wrap;
