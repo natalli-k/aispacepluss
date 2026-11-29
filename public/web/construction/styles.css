@@ -408,7 +408,7 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   background: #8a6742;
 }
 
-.production { padding-top: clamp(1.5rem, 3.6vw, 3.25rem); }
+.production { padding-block: clamp(1.5rem, 3.6vw, 3.25rem) clamp(1.15rem, 3vw, 2.5rem); }
 .case-gallery {
   margin-bottom: clamp(1.1rem, 3vw, 2.3rem);
   scroll-margin-top: 1rem;
@@ -609,6 +609,7 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   list-style: none;
 }
 .marketing {
+  --garden-entry: clamp(2rem, 4vw, 3.5rem);
   display: grid;
   align-items: end;
   isolation: isolate;
@@ -624,12 +625,13 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #17241e08 6%, #17241e2f 37%, #17241ee8 65%, var(--outro) 100%);
+  background: linear-gradient(180deg, var(--paper), transparent var(--garden-entry)),
+              linear-gradient(180deg, #17241e08 6%, #17241e2f 37%, #17241ee8 65%, var(--outro) 100%);
 }
 .marketing-visual figcaption {
   position: absolute;
   z-index: 1;
-  top: 1rem;
+  top: var(--garden-entry);
   right: var(--gutter);
   padding: .3rem .6rem;
   background: #111c15e8;
