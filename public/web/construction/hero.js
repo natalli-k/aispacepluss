@@ -80,8 +80,9 @@
   document.addEventListener('visibilitychange', syncRotation);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const header = document.querySelector('.header');
-    const planning = document.querySelector('.planning-figure');
+    const planning = document.querySelector('.planning-media');
     const production = document.querySelector('#production');
+    const flow = document.querySelector('.flow-graphic');
     hero.classList.add('is-presentation');
     motionEnabled = true;
     play.hidden = false;
@@ -112,6 +113,18 @@
       ease: 'none',
       scrollTrigger: { trigger: planning, start: 'top 96%', end: 'top 54%', scrub: true }
     });
+
+    gsap.timeline({
+      scrollTrigger: { id: 'marketing-flow', trigger: flow, start: 'top 90%', end: 'top 55%', scrub: true }
+    })
+      .from(flow.querySelector('.flow-track span'), { scaleX: 0, duration: 1, ease: 'none' }, 0)
+      .from([...flow.querySelectorAll('.flow-node')].slice(1), {
+        opacity: .4,
+        scale: .8,
+        duration: .12,
+        stagger: .45,
+        ease: 'power1.out'
+      }, .43);
 
     ScrollTrigger.create({
       start: 0,
