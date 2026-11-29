@@ -3,13 +3,44 @@
   const { gsap, ScrollTrigger } = window;
   const menu = document.querySelector('.mobile-menu');
   const header = document.querySelector('.header');
+  const chapters = [...document.querySelectorAll('#planning, #production, #marketing, #contact')].reverse();
+  const marketing = document.querySelector('#marketing');
+  const chapterLinks = [...header.querySelectorAll('a[href^="#"]')];
+  let currentChapter;
+  let headerFrame = 0;
 
-  function syncHeaderTone() {
-    header.classList.toggle('is-over-hero', window.scrollY < hero.offsetHeight - header.offsetHeight);
+  function syncHeader() {
+    headerFrame = 0;
+    const y = window.scrollY;
+    const headerHeight = header.offsetHeight;
+    const scrollRange = document.scrollingElement.scrollHeight - window.innerHeight;
+    const isOverHero = y < hero.offsetHeight - headerHeight;
+    const isOverOutro = marketing.getBoundingClientRect().top <= headerHeight + 1;
+    const readingLine = headerHeight + Math.min(window.innerHeight * .18, 100);
+    const chapter = scrollRange - y <= 4
+      ? chapters[0]
+      : chapters.find(section => section.getBoundingClientRect().top <= readingLine);
+
+    header.style.setProperty('--read-progress', scrollRange > 0 ? Math.min(1, Math.max(0, y / scrollRange)) : 0);
+    header.classList.toggle('is-over-hero', isOverHero);
+    header.classList.toggle('is-over-outro', isOverOutro);
+    if (chapter === currentChapter) return;
+    currentChapter = chapter;
+    for (const link of chapterLinks) {
+      if (chapter && link.hash === '#' + chapter.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
   }
-  window.addEventListener('scroll', syncHeaderTone, { passive: true });
-  window.addEventListener('resize', syncHeaderTone, { passive: true });
-  syncHeaderTone();
+
+  function scheduleHeader() {
+    if (!headerFrame) headerFrame = requestAnimationFrame(syncHeader);
+  }
+
+  window.addEventListener('scroll', scheduleHeader, { passive: true });
+  window.addEventListener('resize', scheduleHeader, { passive: true });
+  window.addEventListener('pageshow', scheduleHeader);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleHeader).observe(document.querySelector('main'));
+  syncHeader();
 
   menu.addEventListener('click', event => {
     if (event.target.closest('a')) menu.open = false;
@@ -30,8 +61,6 @@
     if (!conditions.motion) return;
 
     const planning = document.querySelector('#planning');
-    const production = document.querySelector('#production');
-    const marketing = document.querySelector('#marketing');
     const flow = document.querySelector('.flow-graphic');
     hero.classList.add('is-presentation');
     gsap.timeline({
@@ -86,18 +115,9 @@
         ease: 'power1.out'
       }, .43);
 
-    ScrollTrigger.create({
-      start: 0,
-      end: 'max',
-      onUpdate: trigger => {
-        header.classList.toggle('is-scrolled-away', trigger.direction > 0 && window.scrollY >= production.offsetTop);
-      }
-    });
-
     return () => {
       planning.classList.remove('has-scroll-sequence');
       hero.classList.remove('is-presentation');
-      header.classList.remove('is-scrolled-away');
     };
   });
 })();
