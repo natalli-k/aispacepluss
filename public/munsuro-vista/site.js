@@ -40,6 +40,9 @@
   const planOptions = document.querySelector('.plan-options');
   const planSheet = document.querySelector('#plan-sheet');
   const planTour = document.querySelector('.plan-tour');
+  const planRoomPicker = document.querySelector('[data-plan-room-picker]');
+  const roomPicker = document.querySelector('#room-picker');
+  const roomMaps = [...roomPicker.querySelectorAll('[data-room-map]')];
   const optionLabels = ['확장 기본형', '확장 옵션형 1', '확장 옵션형 2'];
   let selectedPlan;
   let preferredView = 'iso';
@@ -189,6 +192,7 @@
     selectedPlan = plan;
     planTour.hidden = !tours[plan.name];
     planTour.dataset.tour = plan.name;
+    planRoomPicker.hidden = !roomMaps.some(map => map.dataset.roomMap === plan.name);
     optionIndex = 0;
     tabs.querySelectorAll('button').forEach(button => {
       const selected = button.id === 'tab-' + id;
@@ -242,9 +246,10 @@
   ];
   let galleryRequest = 0;
   let galleryTarget = 0;
+  let galleryCurrent = 0;
   let galleryOverlay;
 
-  galleryRooms.forEach(([type, room, file], index) => {
+  const galleryButtons = galleryRooms.map(([type, room, file], index) => {
     const button = document.createElement('button');
     const preview = document.createElement('img');
     const title = document.createElement('span');
@@ -258,61 +263,61 @@
     title.textContent = type + ' ' + room;
     button.append(preview, title);
     button.setAttribute('aria-pressed', String(index === 0));
-    button.addEventListener('click', async () => {
-      galleryTarget = index;
-      const request = ++galleryRequest;
-      if (button.getAttribute('aria-pressed') === 'true') return;
-
-      const nextImage = new Image();
-      nextImage.src = 'assets/' + file;
-      try {
-        await nextImage.decode();
-      } catch {
-        if (request === galleryRequest) galleryTarget = [...galleryChoices.children].findIndex(item => item.getAttribute('aria-pressed') === 'true');
-        return;
-      }
-      if (request !== galleryRequest) return;
-
-      const update = () => {
-        if (request !== galleryRequest) return;
-        galleryChoices.querySelectorAll('button').forEach(item => {
-          item.setAttribute('aria-pressed', String(item === button));
-        });
-        galleryImage.src = nextImage.src;
-        galleryImage.alt = type + ' 견본주택 ' + room;
-        galleryCaption.textContent = type + ' 견본주택 ' + room + ' · 전시 연출 및 선택품목 포함';
-        const tile = button.getBoundingClientRect();
-        const rail = galleryChoices.getBoundingClientRect();
-        if (tile.left < rail.left || tile.right > rail.right) {
-          galleryChoices.scrollBy({ left: tile.left - rail.left, behavior: 'instant' });
-        }
-      };
-
-      galleryOverlay?.remove();
-      if (document.documentElement.classList.contains('vista-motion') && galleryImage.complete && galleryImage.naturalWidth) {
-        const overlay = galleryImage.cloneNode(false);
-        overlay.removeAttribute('id');
-        overlay.alt = '';
-        overlay.setAttribute('aria-hidden', 'true');
-        overlay.classList.add('gallery-outgoing');
-        galleryImage.after(overlay);
-        galleryOverlay = overlay;
-        const animation = overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
-          duration: 580, easing: 'cubic-bezier(.22, .74, .26, 1)',
-        });
-        animation.finished.catch(() => {}).finally(() => {
-          overlay.remove();
-          if (galleryOverlay === overlay) galleryOverlay = undefined;
-        });
-      }
-      update();
-    });
+    button.addEventListener('click', () => showGalleryRoom(index));
     galleryChoices.append(button);
+    return button;
   });
+
+  async function showGalleryRoom(index) {
+    galleryTarget = index;
+    const request = ++galleryRequest;
+    if (index === galleryCurrent) return true;
+
+    const [type, room, file] = galleryRooms[index];
+    const nextImage = new Image();
+    nextImage.src = 'assets/' + file;
+    try {
+      await nextImage.decode();
+    } catch {
+      if (request === galleryRequest) galleryTarget = galleryCurrent;
+      return false;
+    }
+    if (request !== galleryRequest) return false;
+
+    galleryOverlay?.remove();
+    if (document.documentElement.classList.contains('vista-motion') && galleryImage.complete && galleryImage.naturalWidth) {
+      const overlay = galleryImage.cloneNode(false);
+      overlay.removeAttribute('id');
+      overlay.alt = '';
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.classList.add('gallery-outgoing');
+      galleryImage.after(overlay);
+      galleryOverlay = overlay;
+      const animation = overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 580, easing: 'cubic-bezier(.22, .74, .26, 1)',
+      });
+      animation.finished.catch(() => {}).finally(() => {
+        overlay.remove();
+        if (galleryOverlay === overlay) galleryOverlay = undefined;
+      });
+    }
+
+    galleryCurrent = index;
+    galleryButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    galleryImage.src = nextImage.src;
+    galleryImage.alt = type + ' 견본주택 ' + room;
+    galleryCaption.textContent = type + ' 견본주택 ' + room + ' · 전시 연출 및 선택품목 포함';
+    const tile = galleryButtons[index].getBoundingClientRect();
+    const rail = galleryChoices.getBoundingClientRect();
+    if (tile.left < rail.left || tile.right > rail.right) {
+      galleryChoices.scrollBy({ left: tile.left - rail.left, behavior: 'instant' });
+    }
+    return true;
+  }
 
   function stepGallery(step) {
     const next = (galleryTarget + step + galleryRooms.length) % galleryRooms.length;
-    galleryChoices.children[next].click();
+    showGalleryRoom(next);
   }
   document.querySelectorAll('[data-gallery-step]').forEach(button => {
     button.addEventListener('click', () => stepGallery(Number(button.dataset.galleryStep)));
@@ -335,6 +340,76 @@
     if (Math.abs(x) > 48 && Math.abs(x) > Math.abs(y) * 1.35) stepGallery(x < 0 ? 1 : -1);
   });
   galleryStage.addEventListener('pointercancel', () => { touchStart = undefined; });
+
+  const galleryRoomPicker = document.querySelector('[data-gallery-room-picker]');
+  const roomTypes = [...roomPicker.querySelectorAll('[data-room-type]')];
+  const roomPins = [...roomPicker.querySelectorAll('[data-room-file]')];
+  const roomMessage = roomPicker.querySelector('.room-message');
+  let roomTrigger;
+  let roomSelection = 0;
+
+  function showRoomMap(type) {
+    for (const button of roomTypes) button.setAttribute('aria-pressed', String(button.dataset.roomType === type));
+    for (const map of roomMaps) {
+      map.hidden = map.dataset.roomMap !== type;
+      if (!map.hidden) {
+        const drawing = map.querySelector('img');
+        if (!drawing.hasAttribute('src')) drawing.src = drawing.dataset.src;
+      }
+    }
+    for (const pin of roomPins) pin.setAttribute('aria-current', String(pin.dataset.roomFile === galleryRooms[galleryCurrent][2]));
+    roomMessage.hidden = true;
+  }
+
+  function openRoomPicker(type, trigger) {
+    roomTrigger = trigger;
+    showRoomMap(type);
+    roomPicker.showModal();
+  }
+
+  planRoomPicker.addEventListener('click', () => openRoomPicker(selectedPlan.name, planRoomPicker));
+  galleryRoomPicker.addEventListener('click', () => openRoomPicker(galleryRooms[galleryCurrent][0], galleryRoomPicker));
+  galleryRoomPicker.hidden = false;
+  for (const button of roomTypes) button.addEventListener('click', () => {
+    if (roomPicker.hasAttribute('aria-busy')) return;
+    showRoomMap(button.dataset.roomType);
+  });
+  for (const pin of roomPins) pin.addEventListener('click', async () => {
+    if (roomPicker.hasAttribute('aria-busy')) return;
+    const index = galleryRooms.findIndex(([, , file]) => file === pin.dataset.roomFile);
+    if (index < 0) return;
+    const selection = ++roomSelection;
+    roomPicker.setAttribute('aria-busy', 'true');
+    roomMessage.hidden = true;
+    const selected = await showGalleryRoom(index);
+    if (selection !== roomSelection || !roomPicker.open) return;
+    roomPicker.removeAttribute('aria-busy');
+    if (!selected) {
+      roomMessage.textContent = '사진을 불러오지 못했습니다. 다시 선택해 주세요.';
+      roomMessage.hidden = false;
+      return;
+    }
+    roomPicker.close('room');
+    if (roomTrigger === planRoomPicker && location.hash !== '#showroom') location.hash = 'showroom';
+    else galleryStage.scrollIntoView({ block: 'start' });
+    galleryStage.focus({ preventScroll: true });
+  });
+  function cancelRoomSelection() {
+    if (!roomPicker.hasAttribute('aria-busy')) return;
+    ++roomSelection;
+    ++galleryRequest;
+    galleryTarget = galleryCurrent;
+    roomPicker.removeAttribute('aria-busy');
+  }
+  function closeRoomPicker() {
+    cancelRoomSelection();
+    roomPicker.close();
+  }
+  roomPicker.querySelector('[data-room-close]').addEventListener('click', closeRoomPicker);
+  roomPicker.addEventListener('click', event => {
+    if (event.target === roomPicker) closeRoomPicker();
+  });
+  roomPicker.addEventListener('cancel', cancelRoomSelection);
 
   const availability = document.querySelector('#availability-list');
   const availabilityFilters = document.querySelector('.availability-filters');

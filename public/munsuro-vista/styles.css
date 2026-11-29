@@ -679,9 +679,15 @@ html:has(.site-menu[open]) { overflow: hidden; }
 .vista-motion .vista-enter:not(.in-view) { opacity: .72; transform: translateY(2.25rem); }
 .vista-motion .vista-enter:focus-within { opacity: 1; transform: none; }
 .gallery-section { background: var(--pine); color: var(--white); }
-.gallery-heading { padding-block: clamp(1.8rem, 5vw, 4.4rem) clamp(1.15rem, 2.8vw, 2.5rem); }
+.gallery-heading {
+  display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .65rem 1.25rem;
+  padding-block: clamp(1.8rem, 5vw, 4.4rem) clamp(1.15rem, 2.8vw, 2.5rem);
+}
 .gallery-heading h3 { margin-top: .35rem; font: 470 clamp(1.95rem, 4.6vw, 4.65rem)/1.14 var(--serif); }
 .gallery-heading .eyebrow, .gallery-footer .fine { color: var(--light-sage); }
+.gallery-heading .gallery-plan-picker { min-height: 2.75rem; color: var(--white); border-bottom-color: var(--bright-line); }
+.gallery-heading .gallery-plan-picker:hover { border-color: var(--white); }
+.gallery-plan-picker span { margin-left: .35rem; }
 .gallery-stage { position: relative; height: clamp(25rem, 66svh, 46rem); overflow: hidden; touch-action: pan-y pinch-zoom; background: #495146; }
 .gallery-stage:focus-visible { outline-offset: -4px; }
 .gallery-stage img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
@@ -719,6 +725,31 @@ html:has(.site-menu[open]) { overflow: hidden; }
 .gallery-tours .text-link { color: var(--white); border-bottom-color: var(--bright-line); }
 .gallery-tours .text-link:hover { border-color: var(--white); }
 .gallery-footer .fine { margin-top: .45rem; }
+.room-picker { width: min(32rem, calc(100% - 1.8rem)); }
+.room-types { display: flex; gap: .5rem; margin-bottom: .9rem; }
+.room-types button {
+  min-height: 2.75rem; min-width: 4.6rem; border: 1px solid var(--line);
+  background: transparent; color: var(--pine); font-weight: 550;
+}
+.room-types button[aria-pressed="true"] { background: var(--pine); color: var(--white); border-color: var(--pine); }
+.room-map { position: relative; max-width: 25rem; margin-inline: auto; }
+.room-map img { height: auto; background: var(--white); }
+.room-pin {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+  display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem;
+  padding: 0 .56rem; border: 1px solid var(--white); border-radius: 99px;
+  background: var(--pine); color: var(--white); font-size: .8rem; font-weight: 650;
+  box-shadow: 0 2px 8px #08140b55;
+}
+.room-pin:is(:hover, [aria-current="true"]) { background: #e9c687; color: var(--pine); border-color: var(--pine); }
+.room-picker .fine, .room-message { margin-top: .85rem; }
+.room-message { color: #8e3028; font-size: .88rem; }
+@media (max-height: 32rem) {
+  .room-picker .dialog-inner { padding: .75rem .9rem; }
+  .room-picker .dialog-header, .room-types { margin-bottom: .6rem; }
+  .room-map { max-width: min(16rem, 55svh); }
+  .room-picker .fine { margin-top: .6rem; }
+}
 @media (max-width: 700px) {
   .gallery-stage { height: clamp(17rem, 76vw, 25rem); }
   .gallery-picks { display: flex; overflow-x: auto; scroll-snap-type: x proximity; }

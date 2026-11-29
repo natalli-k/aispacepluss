@@ -187,6 +187,7 @@
             </dl>
             <a id="plan-sheet" class="text-link" target="_blank" rel="noopener noreferrer">공식 타입 안내 크게 보기</a>
             <a id="plan-source" class="text-link" data-source="notice" target="_blank" rel="noopener noreferrer">최초 모집공고 보기</a>
+            <button type="button" class="text-link" data-plan-room-picker aria-haspopup="dialog" hidden>공간 사진 보기</button>
             <button type="button" class="text-link plan-tour" hidden>공식 360° 둘러보기</button>
           </div>
         </article>
@@ -194,8 +195,11 @@
       </div>
       <section class="gallery-section" id="showroom" aria-labelledby="gallery-title">
         <div class="wrap gallery-heading">
-          <p class="eyebrow">견본주택</p>
-          <h3 id="gallery-title">집 안을 둘러보기</h3>
+          <div>
+            <p class="eyebrow">견본주택</p>
+            <h3 id="gallery-title">집 안을 둘러보기</h3>
+          </div>
+          <button type="button" class="text-link gallery-plan-picker" data-gallery-room-picker aria-haspopup="dialog" hidden>평면에서 공간 선택 <span aria-hidden="true">↗</span></button>
         </div>
         <figure class="interior-figure">
           <div class="gallery-stage" tabindex="0" role="group" aria-label="견본주택 사진. 좌우 방향키로 사진 이동">
@@ -383,6 +387,28 @@
     <div class="dialog-inner">
       <div class="dialog-header"><h2 id="layout-title">단지 배치도</h2><button type="button" data-close>닫기</button></div>
       <figure><img src="assets/layout.webp" alt="문수로 비스타 더파크 주동과 단지 시설의 배치도"><figcaption>단지 배치 참고 이미지. 현재 잔여 동·호표는 현장에서 확인해 주세요.</figcaption></figure>
+    </div>
+  </dialog>
+  <dialog id="room-picker" class="media-dialog room-picker" aria-labelledby="room-picker-title">
+    <div class="dialog-inner">
+      <div class="dialog-header"><h2 id="room-picker-title">평면에서 공간 선택</h2><button type="button" data-room-close autofocus>닫기</button></div>
+      <div class="room-types" role="group" aria-label="견본주택 타입">
+        <button type="button" data-room-type="84A" aria-pressed="true">84A</button>
+        <button type="button" data-room-type="84B" aria-pressed="false">84B</button>
+      </div>
+      <div class="room-map" data-room-map="84A">
+        <img data-src="assets/plan-84a-option-0.webp" width="362" height="306" alt="84A 확장 기본형 평면도">
+        <button type="button" class="room-pin" data-room-file="living.webp" style="--x: 57%; --y: 81%">거실</button>
+        <button type="button" class="room-pin" data-room-file="kitchen-84a.webp" style="--x: 51%; --y: 32%">주방</button>
+        <button type="button" class="room-pin" data-room-file="bedroom.webp" style="--x: 15.5%; --y: 52%">안방</button>
+      </div>
+      <div class="room-map" data-room-map="84B" hidden>
+        <img data-src="assets/plan-84b-option-0.webp" width="425" height="310" alt="84B 확장 기본형 평면도">
+        <button type="button" class="room-pin" data-room-file="living-84b.webp" style="--x: 77%; --y: 46%">거실</button>
+        <button type="button" class="room-pin" data-room-file="kitchen.webp" style="--x: 61%; --y: 79%">주방</button>
+      </div>
+      <p class="fine">확장 기본형 평면 · 사진은 전시 연출 및 선택품목 포함</p>
+      <p class="room-message" role="status" hidden></p>
     </div>
   </dialog>
   <dialog id="tour-dialog" class="media-dialog tour-dialog" aria-labelledby="tour-title">
