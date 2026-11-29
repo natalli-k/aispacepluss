@@ -14,6 +14,7 @@
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script defer src="vendor/swiper-bundle.min.js"></script>
   <script defer src="hero.js"></script>
+  <script defer src="project-reel.js"></script>
   <script defer src="case-gallery.js"></script>
 </head>
 <body>
@@ -26,6 +27,14 @@
       <a href="#marketing">미분양 마케팅</a>
     </nav>
     <a class="header-contact" href="#contact">프로젝트 문의 <span aria-hidden="true">↗</span></a>
+    <details class="mobile-menu">
+      <summary>메뉴</summary>
+      <nav aria-label="모바일 서비스 단계">
+        <a href="#planning">사전 기획</a>
+        <a href="#production">디지털 제작</a>
+        <a href="#marketing">미분양 마케팅</a>
+      </nav>
+    </details>
   </header>
 
   <main id="main">
@@ -47,11 +56,6 @@
           <h1 id="hero-title">분양의 첫 장면을<br>설계합니다.</h1>
           <p class="hero-intro">단지의 강점을 화면에 담고, 분양 문의로 연결합니다.</p>
           <a class="hero-case" href="#munsuro-case">문수로 제작 시안 보기 <span aria-hidden="true">↘</span></a>
-          <nav class="hero-nav" aria-label="서비스 바로 보기">
-            <a href="#planning">사전 기획 <span aria-hidden="true">↓</span></a>
-            <a href="#production">디지털 제작 <span aria-hidden="true">↓</span></a>
-            <a href="#marketing">미분양 마케팅 <span aria-hidden="true">↓</span></a>
-          </nav>
         </div>
         <div class="hero-footer">
           <p class="hero-credit">문수로 비스타 더파크 단지 CG</p>
@@ -61,6 +65,27 @@
             <button type="button" data-scene="2" aria-pressed="false">견본주택</button>
             <button type="button" class="scene-play" aria-label="장면 자동 전환 정지" hidden><span aria-hidden="true"></span></button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-reveal" aria-labelledby="project-reveal-title">
+      <div class="wrap project-reveal-grid">
+        <figure class="project-reel">
+          <div class="reel-frame">
+            <video muted playsinline loop preload="none" width="1440" height="900"
+                   poster="/munsuro-vista/assets/living.webp" aria-hidden="true"
+                   data-wide="/munsuro-vista/assets/vista-evening-landscape.mp4"
+                   data-compact="/munsuro-vista/assets/vista-evening-portrait.mp4"></video>
+            <button class="reel-toggle" type="button" aria-label="거실 영상 재생" hidden><span aria-hidden="true"></span></button>
+          </div>
+          <figcaption>84A 견본주택 · 조명 연출 · 창밖은 실제 세대 조망과 다를 수 있습니다</figcaption>
+        </figure>
+        <div class="reveal-copy">
+          <p class="section-name">분양 광고 제작 시안</p>
+          <h2 id="project-reveal-title">문수로 비스타<br>더파크</h2>
+          <p class="intro">해 질 무렵의 거실을 먼저 둘러보고, 단지 영상과 84A 평면까지 살펴보세요.</p>
+          <a class="section-link" href="#munsuro-case">전체 영상·평면 보기 <span aria-hidden="true">↘</span></a>
         </div>
       </div>
     </section>
