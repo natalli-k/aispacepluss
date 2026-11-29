@@ -60,20 +60,62 @@
     });
   }
 
-  const contactServices = document.querySelector('.contact-services');
-  const composeMail = document.querySelector('#contact .email');
+  const inquiry = document.querySelector('#contact');
+  const contactEditor = inquiry.querySelector('.contact-editor');
+  const contactServices = inquiry.querySelector('.contact-services');
+  const composeMail = inquiry.querySelector('.email');
+  const copyInquiry = inquiry.querySelector('.contact-copy');
+  const copyFallback = inquiry.querySelector('.contact-text-copy');
+  const draft = inquiry.querySelector('#contact-draft');
+  const feedback = inquiry.querySelector('.contact-feedback');
+  const [siteField, scheduleField, noteField] = contactEditor.querySelectorAll('.contact-field :is(input, textarea)');
   const recipient = composeMail.href.split('?')[0];
   const defaultSubject = new URL(composeMail.href).searchParams.get('subject');
 
   function prepareInquiry() {
     const services = [...contactServices.querySelectorAll('input:checked')].map(input => input.value);
     const subject = services.length ? `${defaultSubject} · ${services.join(' · ')}` : defaultSubject;
-    const body = `현장명\r\n\r\n일정\r\n\r\n필요한 작업\r\n${services.join('\r\n')}`;
-    composeMail.href = `${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const site = siteField.value.trim();
+    const schedule = scheduleField.value.trim();
+    const note = noteField.value.trim().replace(/\r?\n/g, '\r\n');
+    const body = [
+      site ? '현장명\r\n' + site : '현장명',
+      schedule ? '일정\r\n' + schedule : '일정',
+      '필요한 작업\r\n' + services.join('\r\n'),
+      ...(note ? ['요청 사항\r\n' + note] : [])
+    ].join('\r\n\r\n');
+    const query = new URLSearchParams({ subject, body }).toString().replaceAll('+', '%20');
+    composeMail.href = recipient + '?' + query;
+    draft.value = body;
+    feedback.textContent = '';
+    return body;
   }
 
-  contactServices.hidden = false;
+  if (new URLSearchParams(location.search).get('inquiry') === 'production') {
+    contactServices.querySelector('#contact-production').checked = true;
+  }
+  contactEditor.hidden = false;
+  copyInquiry.hidden = false;
+  for (const field of [siteField, scheduleField, noteField]) field.addEventListener('input', prepareInquiry);
   contactServices.addEventListener('change', prepareInquiry);
+  composeMail.addEventListener('click', prepareInquiry);
+  copyInquiry.addEventListener('click', async () => {
+    const body = prepareInquiry();
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(body);
+        copyFallback.hidden = true;
+        feedback.textContent = '문의 내용을 복사했습니다.';
+        return;
+      } catch {
+        // Select the draft so the visitor can copy it with their browser.
+      }
+    }
+    copyFallback.hidden = false;
+    draft.focus();
+    draft.select();
+    feedback.textContent = '선택된 내용을 복사해 메일 본문에 붙여넣어 주세요.';
+  });
   marketing.querySelector('.campaign-contact').addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     contactServices.querySelector('#contact-marketing').checked = true;

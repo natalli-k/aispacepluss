@@ -696,6 +696,24 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
 .contact { padding-top: 0; background: var(--outro); color: var(--white); }
 .contact-inner { padding-top: clamp(2rem, 4.5vw, 4rem); border-top: 1px solid #fffdf84a; }
 .contact-inner h2 { font-size: clamp(2.55rem, 6vw, 5.6rem); }
+.contact-editor { display: grid; gap: 1.15rem; }
+.contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.contact-field { display: block; min-width: 0; color: #f0eadc; font-size: .85rem; }
+.contact-field span { color: #d0c7b6; font-size: .73rem; }
+.contact-field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: .4rem;
+  padding: .6rem .7rem;
+  border: 1px solid #fffdf87a;
+  border-radius: 0;
+  background: #fffdf80c;
+  color: var(--white);
+  font: max(1rem, 16px)/1.5 var(--sans);
+}
+.contact-field textarea { resize: vertical; }
+.contact-field :is(input, textarea):focus-visible { outline: 2px solid #edc789; outline-offset: 2px; }
 .contact-services { min-width: 0; margin: 0; padding: 0; border: 0; }
 .contact-services legend { padding: 0 0 .65rem; color: #e0ddcf; font-size: .85rem; }
 .contact-options {
@@ -719,8 +737,18 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
 .contact-options label:is(:hover, :focus-within, :has(:checked)) { border-color: #edc789; }
 .contact-options label:has(:checked) { background: #edc78919; }
 .contact-compose { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin-top: 1.15rem; }
-.contact-compose p { color: #e0ddcf; font-size: .83rem; overflow-wrap: anywhere; }
-.email { min-height: 2.75rem; font-size: clamp(.95rem, 2vw, 1.3rem); }
+.email, .contact-copy { min-height: 2.75rem; font-size: .95rem; }
+.contact-copy {
+  padding-inline: 0;
+  border: 0;
+  border-bottom: 1px solid #fffdf87a;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+}
+.contact-address, .contact-feedback { margin-top: .65rem; color: #e0ddcf; font-size: .83rem; overflow-wrap: anywhere; }
+.contact-feedback:empty { margin: 0; }
+.contact-text-copy { margin-top: .65rem; }
 .footer { background: var(--film); color: var(--white); }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-block: 1.2rem; font-size: .84rem; }
 .showroom-dialog {
