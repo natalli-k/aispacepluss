@@ -13,6 +13,7 @@
   }));
   const [opening, reel] = scenes;
   let openingCutoff;
+  let reelApproaching = false;
 
   function sourceFor(video) {
     return (compact.matches && video.dataset.compact) || video.dataset.src;
@@ -92,23 +93,37 @@
     button.setAttribute('aria-label', button.dataset.videoName + (playing ? ' 일시정지' : ' 재생'));
   }
 
+  function prepareSource(scene, preload = 'none') {
+    const { element, video } = scene;
+    const source = sourceFor(video);
+    if (scene.failedSource === source) {
+      if (preload === 'auto' || video.preload !== 'auto') return false;
+      scene.failedSource = undefined;
+      video.removeAttribute('src');
+    }
+    if (video.getAttribute('src') !== source) {
+      element.classList.remove('is-video-ready');
+      video.preload = preload;
+      video.src = source;
+    }
+    return true;
+  }
+
   function syncPlayback() {
     const active = opening.visible ? opening : reel.visible ? reel : null;
     const canAutoplay = !reducedMotion.matches && !navigator.connection?.saveData;
+    const canUseMedia = !document.hidden && !menu.open && !showroom.open;
+    if (canUseMedia && canAutoplay && active === opening && reelApproaching && reel.preference !== false &&
+        opening.element.classList.contains('is-video-ready')) {
+      prepareSource(reel, 'auto');
+    }
     for (const scene of scenes) {
-      const { element, video, preference } = scene;
-      if (scene !== active || !(preference ?? canAutoplay) || document.hidden || menu.open || showroom.open) {
+      const { video, preference } = scene;
+      if (scene !== active || !(preference ?? canAutoplay) || !canUseMedia) {
         video.pause();
         continue;
       }
-
-      const source = sourceFor(video);
-      if (scene.failedSource === source) continue;
-      if (video.getAttribute('src') !== source) {
-        element.classList.remove('is-video-ready');
-        video.src = source;
-      }
-      if (video.paused) video.play().catch(() => reflectPlayback(scene));
+      if (prepareSource(scene) && video.paused) video.play().catch(() => reflectPlayback(scene));
     }
   }
 
@@ -137,7 +152,10 @@
     });
     video.addEventListener('play', () => reflectPlayback(scene));
     video.addEventListener('pause', () => reflectPlayback(scene));
-    video.addEventListener('playing', () => element.classList.add('is-video-ready'));
+    video.addEventListener('playing', () => {
+      element.classList.add('is-video-ready');
+      if (scene === opening) syncPlayback();
+    });
     video.addEventListener('error', () => {
       element.classList.remove('is-video-ready');
       scene.failedSource = video.getAttribute('src');
@@ -166,9 +184,10 @@
 
   const observer = new IntersectionObserver(([entry]) => {
     if (entry.intersectionRatio >= .005) loadReelPoster();
+    reelApproaching = entry.isIntersecting && entry.intersectionRatio >= .12;
     reel.visible = entry.isIntersecting && entry.intersectionRatio >= .28;
     syncPlayback();
-  }, { threshold: [.005, .28] });
+  }, { threshold: [.005, .12, .28] });
   observer.observe(reel.element);
   window.addEventListener('scroll', syncOpeningVisibility, { passive: true });
   window.addEventListener('resize', measureOpening, { passive: true });
