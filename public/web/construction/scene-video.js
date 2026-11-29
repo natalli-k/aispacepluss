@@ -1,7 +1,7 @@
 (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 640px)');
-  const menu = document.querySelector('.mobile-menu');
+  const menu = document.querySelector('.service-menu');
   const showroom = document.querySelector('.showroom-dialog');
   const scenes = [...document.querySelectorAll('[data-scene-media]')].map(element => ({
     element,
@@ -106,8 +106,10 @@
   });
   document.addEventListener('visibilitychange', syncPlayback);
   window.addEventListener('hashchange', loadLinkedReelPoster);
-  menu.addEventListener('toggle', syncPlayback);
-  new MutationObserver(syncPlayback).observe(showroom, { attributes: true, attributeFilter: ['open'] });
+  const dialogObserver = new MutationObserver(syncPlayback);
+  for (const dialog of [menu, showroom]) {
+    dialogObserver.observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  }
   measureOpening();
   loadLinkedReelPoster();
 })();

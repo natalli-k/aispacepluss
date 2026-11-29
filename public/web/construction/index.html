@@ -28,15 +28,7 @@
       <a href="#marketing">미분양 마케팅</a>
     </nav>
     <a class="header-contact" href="#contact">프로젝트 문의 <span aria-hidden="true">↗</span></a>
-    <details class="mobile-menu">
-      <summary aria-label="서비스 메뉴"><span aria-hidden="true"></span></summary>
-      <nav aria-label="모바일 서비스 단계">
-        <a href="#planning">사전 기획</a>
-        <a href="#production">디지털 제작</a>
-        <a href="#marketing">미분양 마케팅</a>
-        <a href="#contact">프로젝트 문의</a>
-      </nav>
-    </details>
+    <button class="menu-toggle" type="button" aria-label="서비스 메뉴" aria-haspopup="dialog" aria-controls="service-menu" aria-expanded="false" hidden><span aria-hidden="true"></span></button>
   </header>
 
   <main id="main">
@@ -239,6 +231,29 @@
       <a href="/#bunyang">공간더하기 홈</a>
     </div>
   </footer>
+  <dialog id="service-menu" class="service-menu" aria-labelledby="service-menu-title">
+    <div class="wrap service-menu-bar">
+      <h2 id="service-menu-title">건설·분양</h2>
+      <form method="dialog"><button class="menu-close" type="submit" aria-label="서비스 메뉴 닫기" autofocus><span aria-hidden="true"></span></button></form>
+    </div>
+    <nav class="wrap service-menu-links" aria-label="서비스 단계">
+      <a href="#planning">
+        <span class="menu-visual"><img src="munsuro-84a-plan-raised.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""></span>
+        <span class="menu-label">사전 기획 <span aria-hidden="true">↘</span></span>
+      </a>
+      <a href="#production">
+        <span class="menu-visual"><img src="case-film-thumb.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></span>
+        <span class="menu-label">디지털 제작 <span aria-hidden="true">↘</span></span>
+      </a>
+      <a href="#marketing">
+        <span class="menu-visual"><img src="munsuro-garden-wide.webp" width="1222" height="609" loading="lazy" decoding="async" alt=""></span>
+        <span class="menu-label">미분양 마케팅 <span aria-hidden="true">↘</span></span>
+      </a>
+    </nav>
+    <div class="wrap service-menu-footer">
+      <a class="section-link" href="#contact">프로젝트 문의 <span aria-hidden="true">↗</span></a>
+    </div>
+  </dialog>
   <dialog class="showroom-dialog" aria-labelledby="showroom-dialog-title">
     <div class="showroom-toolbar">
       <h2 id="showroom-dialog-title">360° 견본주택</h2>

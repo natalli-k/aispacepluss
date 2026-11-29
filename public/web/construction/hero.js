@@ -1,12 +1,13 @@
 (() => {
   const hero = document.querySelector('.hero');
   const { gsap, ScrollTrigger } = window;
-  const menu = document.querySelector('.mobile-menu');
+  const menu = document.querySelector('.service-menu');
+  const menuToggle = document.querySelector('.menu-toggle');
   const header = document.querySelector('.header');
   const chapters = [...document.querySelectorAll('#planning, #production, #marketing, #contact')].reverse();
   const projectReveal = document.querySelector('.project-reveal');
   const marketing = document.querySelector('#marketing');
-  const chapterLinks = [...header.querySelectorAll('a[href^="#"]')];
+  const chapterLinks = [...header.querySelectorAll('a[href^="#"]'), ...menu.querySelectorAll('a[href^="#"]')];
   let currentChapter;
   let headerFrame = 0;
 
@@ -43,14 +44,20 @@
   if ('ResizeObserver' in window) new ResizeObserver(scheduleHeader).observe(document.querySelector('main'));
   syncHeader();
 
-  menu.addEventListener('click', event => {
-    if (event.target.closest('a')) menu.open = false;
-  });
-  menu.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !menu.open) return;
-    menu.open = false;
-    menu.querySelector('summary').focus();
-  });
+  if (typeof menu.showModal === 'function') {
+    header.classList.add('has-service-menu');
+    menuToggle.hidden = false;
+    menuToggle.addEventListener('click', () => {
+      menu.showModal();
+      menuToggle.setAttribute('aria-expanded', 'true');
+    });
+    menu.addEventListener('close', () => {
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) menu.close();
+    });
+  }
 
   if (!gsap || !ScrollTrigger) return;
 
