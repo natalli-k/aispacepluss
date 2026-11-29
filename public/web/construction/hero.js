@@ -23,9 +23,15 @@
   if (!gsap || !ScrollTrigger) return;
 
   gsap.registerPlugin(ScrollTrigger);
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const planning = document.querySelector('.planning-media');
+  gsap.matchMedia().add({
+    motion: '(prefers-reduced-motion: no-preference)',
+    tallViewport: '(min-height: 550px)'
+  }, ({ conditions }) => {
+    if (!conditions.motion) return;
+
+    const planning = document.querySelector('.planning-stage');
     const production = document.querySelector('#production');
+    const marketing = document.querySelector('#marketing');
     const flow = document.querySelector('.flow-graphic');
     hero.classList.add('is-presentation');
     gsap.timeline({
@@ -41,11 +47,31 @@
       .to('.hero-scenes', { scale: 1.05, opacity: .78, ease: 'none' }, 0)
       .to('.hero-inner', { yPercent: -6, opacity: .26, ease: 'none' }, 0);
 
-    gsap.from(planning, {
-      y: 24,
-      opacity: .76,
+    if (conditions.tallViewport) {
+      planning.classList.add('has-scroll-sequence');
+      const render = planning.querySelector('.plan-render');
+      gsap.timeline({
+        scrollTrigger: {
+          id: 'planning-sequence',
+          trigger: planning,
+          start: () => 'top top+=' + header.offsetHeight,
+          end: () => '+=' + Math.round(Math.min(window.innerHeight * .62, 450)),
+          pin: true,
+          anticipatePin: 1,
+          scrub: true,
+          invalidateOnRefresh: true
+        }
+      }).fromTo(render, { clipPath: 'inset(0% 100% 0% 0%)' }, {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 1,
+        ease: 'none'
+      });
+    }
+
+    gsap.from(marketing.querySelector('.marketing-visual img'), {
+      scale: 1.11,
       ease: 'none',
-      scrollTrigger: { trigger: planning, start: 'top 96%', end: 'top 54%', scrub: true }
+      scrollTrigger: { trigger: marketing, start: 'top bottom', end: 'top 20%', scrub: true }
     });
 
     gsap.timeline({
@@ -69,6 +95,7 @@
     });
 
     return () => {
+      planning.classList.remove('has-scroll-sequence');
       hero.classList.remove('is-presentation');
       header.classList.remove('is-scrolled-away');
     };
