@@ -906,6 +906,24 @@ html:has(.site-menu[open]) { overflow: hidden; }
 @media (max-width: 350px) {
   .menu-mark { display: none; }
 }
+@media (max-height: 35rem) {
+  .hero-stage {
+    min-height: 100svh;
+    padding-block: calc(var(--nav-height) + clamp(.55rem, 3svh, 1.35rem)) clamp(2.4rem, 8.7svh, 3.2rem);
+  }
+  .hero h1 { font-size: clamp(1.95rem, 8.85svh, 3.65rem); }
+  .hero-context { margin-top: .5rem; }
+  .hero-stage .hero-actions { margin-top: .55rem; }
+  .hero-stage .film-playback { bottom: 2.5rem; }
+  .hero-visual .film-caption { bottom: .55rem; }
+}
+@media (max-height: 35rem) and (orientation: landscape) {
+  .hero-visual::after {
+    background: linear-gradient(82deg, #121a15db, #121a1560 44%, transparent 74%),
+                linear-gradient(180deg, #14191376, transparent 25%),
+                linear-gradient(0deg, #101913bd, transparent 35%);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .film-visual video { transition: none; }
 }
