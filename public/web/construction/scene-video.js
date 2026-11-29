@@ -146,8 +146,18 @@
     reflectPlayback(scene);
   }
 
+  const reelPoster = reel.element.querySelector('.reel-poster');
+  const reelPosterSource = reelPoster.querySelector('source');
+  const reelPosterImage = reelPoster.querySelector('img');
+  let reelPosterRequested = false;
+  reelPosterImage.addEventListener('load', () => reelPoster.classList.add('is-loaded'));
+  reelPosterImage.addEventListener('error', () => reelPoster.classList.remove('is-loaded'));
+
   function loadReelPoster() {
-    if (!reel.video.hasAttribute('poster')) reel.video.poster = reel.video.dataset.poster;
+    if (reelPosterRequested) return;
+    reelPosterRequested = true;
+    reelPosterSource.srcset = reelPosterSource.dataset.srcset;
+    reelPosterImage.src = reelPosterImage.dataset.src;
   }
 
   function loadLinkedReelPoster() {
@@ -155,10 +165,10 @@
   }
 
   const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio >= .04) loadReelPoster();
+    if (entry.intersectionRatio >= .005) loadReelPoster();
     reel.visible = entry.isIntersecting && entry.intersectionRatio >= .28;
     syncPlayback();
-  }, { threshold: [.04, .28] });
+  }, { threshold: [.005, .28] });
   observer.observe(reel.element);
   window.addEventListener('scroll', syncOpeningVisibility, { passive: true });
   window.addEventListener('resize', measureOpening, { passive: true });

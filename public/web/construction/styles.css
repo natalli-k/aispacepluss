@@ -262,7 +262,14 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
 .has-scene-transition .project-reel {
   mask-image: linear-gradient(to bottom, transparent, #0006 calc(var(--scene-feather, 17%) * .42), #000 var(--scene-feather, 17%));
 }
-.reel-frame video { width: 100%; height: 100%; object-fit: cover; object-position: 48% 51%; }
+.reel-frame picture, .reel-frame video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reel-frame img, .reel-frame video { width: 100%; height: 100%; object-fit: cover; object-position: 48% 51%; }
+.reel-poster, .reel-frame video { opacity: 0; }
+.reel-poster.is-loaded,
+.reel-frame.is-video-ready video { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .reel-poster, .reel-frame video { transition: opacity .18s ease; }
+}
 .reel-frame::after {
   content: "";
   position: absolute;
@@ -779,7 +786,7 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
   .hero-credit { max-width: 12rem; font-size: .7rem; line-height: 1.5; }
   .showroom-dialog { width: calc(100% - .75rem); }
   .showroom-dialog iframe { height: min(76dvh, 42rem); }
-  .reel-frame video { object-position: 46% 52%; }
+  .reel-frame img, .reel-frame video { object-position: 46% 52%; }
   .reveal-copy { padding-bottom: clamp(6rem, 14svh, 8rem); }
   .case-gallery.is-interactive .case-stage { width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); }
   .case-gallery.is-interactive .case-caption { padding-inline: var(--gutter); }
