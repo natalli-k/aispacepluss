@@ -64,7 +64,7 @@
     const planning = document.querySelector('#planning');
     const flow = document.querySelector('.flow-graphic');
     hero.classList.add('is-presentation');
-    gsap.timeline({
+    const opening = gsap.timeline({
       scrollTrigger: {
         id: 'construction-opening',
         trigger: hero,
@@ -74,8 +74,15 @@
         invalidateOnRefresh: true
       }
     })
-      .to('.hero-scenes', { scale: 1.05, opacity: .78, ease: 'none' }, 0)
-      .to('.hero-inner', { yPercent: -6, opacity: .26, ease: 'none' }, 0);
+      .to('.hero-scenes', { scale: 1.05, opacity: .78, duration: 1, ease: 'none' }, 0)
+      .to('.hero-inner', { yPercent: -6, opacity: .26, duration: 1, ease: 'none' }, 0);
+
+    if (conditions.tallViewport && CSS.supports('mask-image', 'linear-gradient(transparent, black)')) {
+      projectReveal.classList.add('has-scene-transition');
+      opening.fromTo(projectReveal, { '--scene-feather': '17%' }, {
+        '--scene-feather': '0%', duration: .28, ease: 'none'
+      }, .6);
+    }
 
     if (conditions.tallViewport) {
       planning.classList.add('has-scroll-sequence');
@@ -118,6 +125,7 @@
 
     return () => {
       planning.classList.remove('has-scroll-sequence');
+      projectReveal.classList.remove('has-scene-transition');
       hero.classList.remove('is-presentation');
     };
   });

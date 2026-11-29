@@ -202,6 +202,7 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   background: var(--paper);
 }
 .project-reveal { padding: 0; background: var(--film); color: var(--white); }
+.project-reveal.has-scene-transition { background: transparent; }
 .project-reveal-grid {
   position: relative;
   display: grid;
@@ -210,6 +211,10 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   isolation: isolate;
 }
 .project-reel, .reel-frame { position: absolute; inset: 0; }
+.project-reel { background: var(--film); }
+.has-scene-transition .project-reel {
+  mask-image: linear-gradient(to bottom, transparent, #0006 calc(var(--scene-feather, 17%) * .42), #000 var(--scene-feather, 17%));
+}
 .reel-frame video { width: 100%; height: 100%; object-fit: cover; object-position: 48% 51%; }
 .reel-frame::after {
   content: "";
