@@ -90,6 +90,55 @@
   }
 
   const selectFilmPreview = setupFilmPreview();
+  const selectSitePreview = setupSitePreview();
+
+  function setupSitePreview() {
+    const panel = gallery.querySelector('.case-web');
+    const preview = panel.querySelector('.case-site-preview');
+    const frame = preview.querySelector('.case-site-frame');
+    const choices = panel.querySelector('.case-device-choices');
+    const devices = { desktop: [1280, 800], mobile: [390, 844] };
+
+    function fit() {
+      const [width, height] = devices[preview.dataset.device];
+      const bounds = preview.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const margin = Math.min(24, bounds.width * .045);
+      const scale = Math.min((bounds.width - 2 * margin) / width, (bounds.height - 2 * margin) / height);
+      preview.style.setProperty('--device-width', width + 'px');
+      preview.style.setProperty('--device-height', height + 'px');
+      preview.style.setProperty('--preview-width', width * scale + 'px');
+      preview.style.setProperty('--preview-height', height * scale + 'px');
+      preview.style.setProperty('--preview-scale', scale);
+    }
+
+    function showDevice(device) {
+      preview.dataset.device = device;
+      for (const button of choices.querySelectorAll('button')) {
+        button.setAttribute('aria-pressed', String(button.dataset.siteDevice === device));
+      }
+      fit();
+      carousel?.updateAutoHeight(0);
+      refreshScroll();
+    }
+
+    showDevice(matchMedia('(max-width: 640px)').matches ? 'mobile' : 'desktop');
+    choices.addEventListener('click', event => {
+      const button = event.target.closest('[data-site-device]');
+      if (button) showDevice(button.dataset.siteDevice);
+    });
+    choices.hidden = false;
+    frame.addEventListener('load', () => {
+      if (frame.contentDocument?.querySelector('#hero-title')) preview.classList.add('is-preview-ready');
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(preview);
+    else window.addEventListener('resize', fit, { passive: true });
+    return selectedPanel => {
+      if (selectedPanel !== panel) return;
+      fit();
+      if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
+    };
+  }
 
   function refreshScroll() {
     requestAnimationFrame(() => window.ScrollTrigger?.refresh());
@@ -113,6 +162,7 @@
       }
     }
     selectFilmPreview(index);
+    selectSitePreview(panels[index]);
   }
 
   function showPanel(index) {

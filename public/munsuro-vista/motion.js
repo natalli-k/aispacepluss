@@ -10,8 +10,11 @@
   const topbar = document.querySelector('.topbar');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 700px)');
-  const previewMotion = new URLSearchParams(location.search).get('motion') === 'on';
-  const motionEnabled = () => previewMotion || !reduce.matches;
+  const params = new URLSearchParams(location.search);
+  const embeddedPreview = window.parent !== window && params.get('preview') === 'gallery';
+  const previewMotion = params.get('motion') === 'on';
+  const motionEnabled = () => !embeddedPreview && (previewMotion || !reduce.matches);
+  if (embeddedPreview) document.documentElement.classList.add('vista-preview-frame');
   const scenes = [...document.querySelectorAll('.film-scene')].flatMap(scene => {
     const video = scene.querySelector('video');
     if (!video) return [];
