@@ -66,7 +66,9 @@ export function renderHome(html) {
   if (start < 0 || end < start) return html;
   const cards = readCategories().filter((c) => !c.error).map(card).join('');
   const list = featuredList();
+  const nav = (html.match(/<nav[\s\S]*?<\/nav>/) || [''])[0];
   return (html.slice(0, start) + cards + html.slice(end + END_MARK.length))
     .replace(FEATURED_MARK, list.map(feature).join(''))
-    .replace(NAV_MARK, list.map((f) => `<a href="#${esc(f.id)}">${esc(f.label || f.title)}</a>`).join(''));
+    // 메뉴에 이미 같은 곳으로 가는 링크가 있으면 또 넣지 않는다.
+    .replace(NAV_MARK, list.filter((f) => !nav.includes(`href="${safeUrl(f.url)}"`)).map((f) => `<a href="#${esc(f.id)}">${esc(f.label || f.title)}</a>`).join(''));
 }
