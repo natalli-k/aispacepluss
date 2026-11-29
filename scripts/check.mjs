@@ -34,6 +34,26 @@ const TEXT = new Set(['.html', '.css', '.js', '.mjs', '.json', '.txt', '.md', '.
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]));
 const filled = (v) => typeof v === 'string' && v.trim().length > 0;
 
+if (config.homeCategories !== undefined) {
+  assert.ok(Array.isArray(config.homeCategories) && config.homeCategories.length > 0, 'homeCategories 는 비어 있지 않은 배열이어야 합니다.');
+  const homeSlugs = config.homeCategories.map((entry) => entry.slug);
+  assert.equal(new Set(homeSlugs).size, homeSlugs.length, '홈 카테고리 slug 가 겹칩니다.');
+  const categories = new Map(readCategories().map((c) => [c.dir, c]));
+  for (const entry of config.homeCategories) {
+    const category = categories.get(entry.slug);
+    assert.ok(category && !category.error, `홈 카테고리 ${entry.slug} 를 읽을 수 없습니다.`);
+    for (const key of ['title', 'tagline', 'label']) {
+      assert.ok(entry[key] === undefined || filled(entry[key]), `홈 카테고리 ${entry.slug} 의 ${key} 를 채워 주세요.`);
+    }
+    if (entry.url === undefined) {
+      assert.ok(category.published === true, `홈 카테고리 ${entry.slug} 에 공개 페이지 또는 이동 주소가 필요합니다.`);
+    } else {
+      assert.match(entry.url, /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/, `홈 카테고리 ${entry.slug} 의 이동 주소는 사이트 안의 경로여야 합니다.`);
+      assert.ok(fs.existsSync(path.join('public', entry.url, 'index.html')), `홈 카테고리 ${entry.slug} 의 이동 페이지가 없습니다.`);
+    }
+  }
+}
+
 for (const c of readCategories()) {
   const where = `public/${c.dir}`;
   assert.ok(!c.error, `${where}/category.json 을 읽을 수 없습니다: ${c.error}`);
