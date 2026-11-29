@@ -40,7 +40,7 @@ function card(c) {
     `<h3>${esc(c.title)}</h3>`,
     `<p>${esc(c.tagline)}</p>`,
     points.length ? `<ul>${points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : '',
-    ...cases.map((x) => `<p><a href="${esc(safeUrl(x.url))}"><strong>${esc(x.label)}</strong></a></p>`),
+    ...cases.map((x) => `<p><a class="more" href="${esc(safeUrl(x.url))}">${esc(x.label)} →</a></p>`),
     c.published === true ? `<p><a class="more" href="/${esc(c.dir)}/">자세히 보기 →</a></p>` : '',
     '</article>',
   ].join('');
