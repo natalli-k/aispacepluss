@@ -51,6 +51,10 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 3.5rem); font-weight: 720; }
 .section-heading p { margin-top: .85rem; color: var(--muted); font-size: 1.05rem; word-break: keep-all; }
 .film-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 5vw, 4rem); align-items: center; }
 .ax-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--forest); }
+.film-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem 1rem; }
+.film-caption button { min-height: 2.75rem; padding: .4rem .8rem; border: 1px solid var(--line); background: var(--paper); color: var(--forest); font: inherit; font-weight: 700; cursor: pointer; }
+.film-caption button:hover { background: #e9f0eb; }
+.film-caption button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .service-list { margin-top: 2rem; border-top: 1px solid var(--line); }
 .service-list > div { display: grid; grid-template-columns: minmax(12rem, .48fr) minmax(0, 1fr); gap: .4rem 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
 dt { font-size: 1.18rem; font-weight: 750; }
