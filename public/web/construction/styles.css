@@ -188,9 +188,9 @@ html:has(.service-menu[open]) { overflow: hidden; }
 .hero-stage::before {
   content: "";
   z-index: -1;
-  background: radial-gradient(ellipse 68% 29rem at 0 11rem, #171713a1, #1717135c 56%, transparent 100%),
-              radial-gradient(ellipse 35rem 10rem at 0 100%, #171713bd, transparent 100%),
-              linear-gradient(180deg, #171713ad 0%, #17171386 2.25rem, transparent 6rem);
+  background: radial-gradient(ellipse 72% 34rem at 0 13rem, #171713ad, #17171375 58%, transparent 100%),
+              radial-gradient(ellipse 36rem 10rem at 0 100%, #171713d9, #171713a6 51%, transparent 100%),
+              linear-gradient(180deg, #171713b8, #171713a1 2.5rem, transparent 6rem);
 }
 .hero-inner { width: calc(100% - 2 * var(--gutter)); padding-block: clamp(5.5rem, 14.17svh, 10rem) 8rem; }
 .hero h1 span:last-child { display: block; }
@@ -818,9 +818,9 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
 @media (max-width: 640px) {
   .hero-inner { padding-block: clamp(5.25rem, 11.6svh, 7rem) 8.4rem; }
   .hero-stage::before {
-    background: radial-gradient(ellipse 120% 23rem at 0 9rem, #171713a1, #17171366 52%, transparent 100%),
-                radial-gradient(ellipse 25rem 9rem at 0 calc(100% - 4rem), #171713b5, transparent 100%),
-                linear-gradient(180deg, #171713ad 0%, #17171386 2.25rem, transparent 6rem);
+    background: radial-gradient(ellipse 128% 23rem at 0 9.5rem, #171713b1, #17171381 55%, transparent 100%),
+                radial-gradient(ellipse 30rem 9rem at 0 100%, #171713db, #171713b5 51%, transparent 100%),
+                linear-gradient(180deg, #171713b8, #171713a1 2.5rem, transparent 6rem);
   }
   h1 { font-size: clamp(2.6rem, 12.82vw, 3.125rem); line-height: 1.06; letter-spacing: -.018em; }
   h1 span { display: block; }
