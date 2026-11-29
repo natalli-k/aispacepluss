@@ -4,9 +4,10 @@
 
 이 저장소는 aispacepluss.com 전용입니다. 기존 공간.com / gonggan-plus 프로젝트를 변경하지 마세요.
 
-- 팀원은 카테고리를 하나씩 맡습니다(`public/ai/`, `public/web/`, `public/content/`, `public/local/`). 자기 폴더는 자유롭게 고치고, PR 로 올리면 검사 통과 후 자동으로 공개됩니다.
-- 메인 화면 "하는 일" 카드는 각 카테고리의 `category.json` 에서 자동으로 엮입니다. 메인 화면 파일을 직접 고치지 마세요.
-- 메인 화면·공용 파일·다른 카테고리 폴더를 바꾸는 PR 은 자동 공개되지 않습니다. 대표가 확인하고 합칩니다.
+- 팀원은 카테고리를 하나씩 맡습니다(`public/ai/`, `public/web/`, `public/content/`, `public/local/`). 자기 폴더가 기본 작업 자리입니다.
+- 메인 화면 "하는 일" 카드는 각 카테고리의 `category.json` 에서 자동으로 엮입니다. 카드 내용은 메인 화면 파일이 아니라 `category.json` 에서 고치세요. `featured` 에 넣은 작업은 메인에 큰 섹션으로 나갑니다(예: 분양).
+- PR 은 검사를 통과하면 자동으로 합쳐져 공개됩니다(승인 대기 없음). 설정 파일(`.github/`, `scripts/`, `team/`, `package.json`, `vercel.json`)을 바꾼 PR 만 자동 공개되지 않습니다.
+- 다른 담당자의 폴더는 그 담당자와 먼저 이야기한 뒤에만 고칩니다.
 - 작업 시작 시 git status 와 현재 브랜치를 확인합니다. 다른 사람의 변경을 되돌리지 마세요.
 - main 최신 내용을 받은 후 개인 브랜치에서 수정하세요. 강제 push 와 git reset --hard 는 하지 마세요.
 - npm run dev 로 미리보기, npm test 와 npm run build 로 확인합니다. 의존성 설치가 필요 없는 정적 사이트입니다.

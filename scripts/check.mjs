@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { START_MARK, END_MARK, readMembersConfig, readCategories } from './team.mjs';
+import { START_MARK, END_MARK, FEATURED_MARK, NAV_MARK, readMembersConfig, readCategories } from './team.mjs';
 
 // 1) 메인 화면과 검색용 파일
 const html = fs.readFileSync('public/index.html', 'utf8');
@@ -11,6 +11,7 @@ assert.ok(html.includes('name="description"'));
 assert.ok(html.includes('google-site-verification'), '구글 소유 확인 태그가 빠졌습니다.');
 assert.ok(html.includes('naver-site-verification'), '네이버 소유 확인 태그가 빠졌습니다.');
 assert.ok(html.indexOf(START_MARK) >= 0 && html.indexOf(END_MARK) > html.indexOf(START_MARK), `메인 화면에 카테고리 카드 자리(${START_MARK} … ${END_MARK})가 빠졌습니다.`);
+assert.ok(html.includes(FEATURED_MARK) && html.includes(NAV_MARK), '메인 화면에 크게 보여 줄 작업 자리 표시가 빠졌습니다.');
 for (const file of ['favicon.svg', 'robots.txt', 'sitemap.xml']) assert.ok(fs.existsSync('public/' + file));
 assert.ok(!html.includes('oai-authenticated-user'));
 
@@ -44,6 +45,14 @@ for (const c of readCategories()) {
   assert.ok(Array.isArray(c.points ?? []) && (c.points ?? []).length <= 4, `${where}/category.json: points(핵심)는 4개까지입니다.`);
   for (const p of c.points ?? []) assert.ok(filled(p) && p.length <= 60, `${where}/category.json: points 한 줄은 60자 안으로 적어 주세요.`);
   for (const x of c.cases ?? []) assert.ok(filled(x?.label) && (/^\/[^/]/.test(x.url) || /^https:\/\//.test(x.url)), `${where}/category.json: cases 는 label 과 url(/… 또는 https://…)이 필요합니다.`);
+  assert.ok((c.featured ?? []).length <= 2, `${where}/category.json: featured 는 2개까지입니다.`);
+  for (const f of c.featured ?? []) {
+    assert.match(String(f?.id), /^[a-z][a-z0-9-]*$/, `${where}/category.json: featured.id 는 영어 소문자로 적어 주세요.`);
+    assert.ok(filled(f.title) && f.title.length <= 40, `${where}/category.json: featured.title 은 40자 안으로 적어 주세요.`);
+    assert.ok(!f.text || f.text.length <= 160, `${where}/category.json: featured.text 는 160자 안으로 줄여 주세요.`);
+    assert.ok(/^\/[^/]/.test(f.url) || /^https:\/\//.test(f.url), `${where}/category.json: featured.url 은 /… 또는 https://… 여야 합니다.`);
+    if (f.image) assert.ok(/^\/[^/]/.test(f.image) && fs.existsSync(path.join('public', f.image)), `${where}/category.json: featured.image 파일이 없습니다 (${f.image}).`);
+  }
   if (c.published === true) assert.ok((c.points ?? []).length >= 1, `${where}/category.json: published 가 true 이면 points 를 1개 이상 적어야 합니다.`);
 
   const page = path.join('public', c.dir, 'index.html');

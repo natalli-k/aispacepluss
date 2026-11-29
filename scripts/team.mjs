@@ -5,6 +5,8 @@ import path from 'node:path';
 
 export const START_MARK = '<!--CATEGORIES-START-->';
 export const END_MARK = '<!--CATEGORIES-END-->';
+export const FEATURED_MARK = '<!--FEATURED-->';
+export const NAV_MARK = '<!--NAV-FEATURED-->';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -46,11 +48,25 @@ function card(c) {
   ].join('');
 }
 
+// 카테고리가 메인에 크게 내보이는 작업(category.json 의 featured). 그림 + 제목 + 글 + 버튼.
+export function featuredList() {
+  return readCategories().filter((c) => !c.error).flatMap((c) => (c.featured ?? []).filter((f) => f?.id && f?.title && safeUrl(f.url)).slice(0, 2));
+}
+
+function feature(f) {
+  const url = esc(safeUrl(f.url));
+  const img = safeUrl(f.image) ? `<a href="${url}" tabindex="-1" aria-hidden="true"><img src="${esc(safeUrl(f.image))}" alt="${esc(f.alt || '')}" loading="lazy" decoding="async"></a>` : '';
+  return `<div class="feature" id="${esc(f.id)}">${img}<div><p class="eyebrow">${esc(f.label || '')}</p><h3>${esc(f.title)}</h3><p>${esc(f.text || '')}</p><a class="cta" href="${url}">${esc(f.cta || '자세히 보기')}</a></div></div>`;
+}
+
 // 메인 화면: 표시 사이의 카드들을 카테고리 자료로 바꿔 끼운다.
 export function renderHome(html) {
   const start = html.indexOf(START_MARK);
   const end = html.indexOf(END_MARK);
   if (start < 0 || end < start) return html;
   const cards = readCategories().filter((c) => !c.error).map(card).join('');
-  return html.slice(0, start) + cards + html.slice(end + END_MARK.length);
+  const list = featuredList();
+  return (html.slice(0, start) + cards + html.slice(end + END_MARK.length))
+    .replace(FEATURED_MARK, list.map(feature).join(''))
+    .replace(NAV_MARK, list.map((f) => `<a href="#${esc(f.id)}">${esc(f.label || f.title)}</a>`).join(''));
 }
