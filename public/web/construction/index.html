@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#18201c">
+  <meta name="theme-color" content="#f3efe6">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="공간더하기 건설·분양 서비스. 도면 기반 사전 기획, 분양 광고 영상·홈페이지 제작, 미분양 마케팅을 현장에 필요한 단계부터 지원합니다.">
   <title>건설·분양 서비스 | 공간더하기</title>
@@ -32,14 +32,20 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-stage">
         <div class="hero-scenes" aria-hidden="true">
-          <div class="hero-shot is-current"><img src="/munsuro-vista/assets/aerial.webp" width="1150" height="670" fetchpriority="high" alt=""></div>
+          <div class="hero-shot is-current">
+            <picture>
+              <source media="(max-width: 640px)" srcset="/munsuro-vista/assets/facade-portrait.avif">
+              <source media="(max-width: 1100px)" srcset="/munsuro-vista/assets/facade-1280.avif">
+              <img src="/munsuro-vista/assets/facade-2000.avif" width="2000" height="1000" fetchpriority="high" alt="">
+            </picture>
+          </div>
           <div class="hero-shot"><img src="/munsuro-vista/assets/landscape.webp" decoding="async" alt=""></div>
           <div class="hero-shot"><img src="/munsuro-vista/assets/living.webp" width="1200" height="744" decoding="async" alt=""></div>
         </div>
         <div class="wrap hero-inner">
           <p class="section-name">공간더하기 건설·분양</p>
-          <h1 id="hero-title">건설·분양,<br>필요한 단계부터.</h1>
-          <p class="hero-intro">도면과 조감도에서 현장의 강점을 찾고, 영상과 웹으로 보여주고, 분양 문의까지 연결합니다.</p>
+          <h1 id="hero-title">분양의 첫 장면을<br>설계합니다.</h1>
+          <p class="hero-intro">단지의 강점을 화면에 담고, 분양 문의로 연결합니다.</p>
           <a class="hero-case" href="#munsuro-case">문수로 제작 시안 보기 <span aria-hidden="true">↘</span></a>
           <nav class="hero-nav" aria-label="서비스 바로 보기">
             <a href="#planning">사전 기획 <span aria-hidden="true">↓</span></a>
@@ -100,7 +106,7 @@
               <p class="section-name">분양 광고 제작 시안</p>
               <h3 id="case-title">문수로 비스타 더파크</h3>
             </div>
-            <a class="button button-light" href="/munsuro-vista/">분양 홈페이지 체험 <span aria-hidden="true">↗</span></a>
+            <a class="button button-solid" href="/munsuro-vista/">분양 홈페이지 체험 <span aria-hidden="true">↗</span></a>
           </div>
           <div class="case-tabs" role="tablist" aria-label="문수로 제작 시안 둘러보기" hidden>
             <button type="button" id="case-tab-film" role="tab" aria-controls="case-film" aria-selected="true">광고 영상</button>
@@ -112,7 +118,7 @@
           <div class="swiper-wrapper">
             <figure class="case-panel case-film swiper-slide" id="case-film">
               <video class="case-media" controls playsinline preload="none" width="1920" height="1080"
-                     poster="/munsuro-vista/assets/vista-opening-poster-landscape.webp" aria-label="문수로 비스타 더파크 광고 영상 시안">
+                   poster="/munsuro-vista/assets/living.webp" aria-label="문수로 비스타 더파크 광고 영상 시안">
                 <source src="/munsuro-vista/munsuro-vista-vr-web.mp4" type="video/mp4">
                 <track kind="captions" src="/munsuro-vista/tour-film-ko.vtt" srclang="ko" label="한국어">
               </video>
@@ -178,7 +184,7 @@
         <h2 id="contact-title">어떤 현장을<br>준비하고 계신가요?</h2>
         <div>
           <p>현장명, 현재 단계, 필요한 작업을 알려주세요. 시행·시공사 직접 의뢰와 광고·분양대행사 제작 협업을 받습니다.</p>
-          <a class="button button-light" href="mailto:Contact@aispacepluss.com?subject=%EA%B1%B4%EC%84%A4%C2%B7%EB%B6%84%EC%96%91%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EB%AC%B8%EC%9D%98">프로젝트 문의 <span aria-hidden="true">↗</span></a>
+          <a class="button button-solid" href="mailto:Contact@aispacepluss.com?subject=%EA%B1%B4%EC%84%A4%C2%B7%EB%B6%84%EC%96%91%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EB%AC%B8%EC%9D%98">프로젝트 문의 <span aria-hidden="true">↗</span></a>
           <a class="email" href="mailto:Contact@aispacepluss.com?subject=%EA%B1%B4%EC%84%A4%C2%B7%EB%B6%84%EC%96%91%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EB%AC%B8%EC%9D%98">Contact@aispacepluss.com</a>
         </div>
       </div>
