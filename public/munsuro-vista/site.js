@@ -12,6 +12,7 @@
   const planViews = document.querySelector('.plan-views');
   const buildChoice = planViews.querySelector('[data-view="build"]');
   const planBuild = document.querySelector('.plan-build');
+  const buildArt = planBuild.querySelector('.plan-build-art');
   const buildRange = planBuild.querySelector('.plan-build-range');
   const buildPlayer = window.createPlanFramePlayer?.(planBuild.querySelector('video'));
   const planOptions = document.querySelector('.plan-options');
@@ -21,6 +22,13 @@
   let selectedPlan;
   let preferredView = 'iso';
   let optionIndex = 0;
+
+  function updateBuildFrame() {
+    const amount = Number(buildRange.value);
+    buildPlayer?.seek(amount / 100);
+    const valueText = amount === 0 ? '평면' : amount === 100 ? '입체' : `입체 전환 ${amount}%`;
+    buildRange.setAttribute('aria-valuetext', valueText);
+  }
 
   function renderPlanImage() {
     const hasPlan = Boolean(selectedPlan.asset);
@@ -46,7 +54,7 @@
     const label = selectedPlan.id === '68a' ? '68㎡ 공통 대표형' : selectedPlan.name;
     planSheet.href = 'assets/plan-' + selectedPlan.optionStem + '-sheet.webp';
     if (isBuild) {
-      buildPlayer.seek(Number(buildRange.value) / 100);
+      updateBuildFrame();
       buildPlayer.load();
       return;
     }
@@ -70,7 +78,49 @@
     }
     renderPlanImage();
   });
-  buildRange.addEventListener('input', () => buildPlayer?.seek(Number(buildRange.value) / 100));
+  buildRange.addEventListener('input', updateBuildFrame);
+
+  let buildGesture;
+  function seekBuildAt(clientX) {
+    const { left, width } = buildArt.getBoundingClientRect();
+    const position = Math.min(1, Math.max(0, (clientX - left) / width));
+    const value = String(Math.round(position * 100));
+    if (buildRange.value === value) return;
+    buildRange.value = value;
+    updateBuildFrame();
+  }
+
+  buildArt.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    buildGesture = { id: event.pointerId, x: event.clientX, y: event.clientY, moving: event.pointerType === 'mouse' };
+    buildArt.setPointerCapture(event.pointerId);
+    if (buildGesture.moving) seekBuildAt(event.clientX);
+  });
+  buildArt.addEventListener('pointermove', event => {
+    if (event.pointerId !== buildGesture?.id) return;
+    const horizontal = Math.abs(event.clientX - buildGesture.x);
+    const vertical = Math.abs(event.clientY - buildGesture.y);
+    if (horizontal > 6 && horizontal > vertical) buildGesture.moving = true;
+    if (buildGesture.moving) seekBuildAt(event.clientX);
+  });
+  buildArt.addEventListener('pointerup', event => {
+    if (event.pointerId !== buildGesture?.id) return;
+    const tap = Math.hypot(event.clientX - buildGesture.x, event.clientY - buildGesture.y) <= 6;
+    if (buildGesture.moving || tap) seekBuildAt(event.clientX);
+    buildGesture = undefined;
+  });
+  buildArt.addEventListener('lostpointercapture', event => {
+    if (event.pointerId === buildGesture?.id) buildGesture = undefined;
+  });
+
+  document.querySelector('[data-open-plan-build]').addEventListener('click', event => {
+    if (!buildPlayer || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    preferredView = 'build';
+    selectPlan('84a', { updateUrl: true });
+    location.hash = 'floor-plans';
+    buildRange.focus({ preventScroll: true });
+  });
 
   function resetPlanOptions() {
     planOptions.replaceChildren();
