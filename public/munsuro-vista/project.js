@@ -4,7 +4,6 @@ window.project = {
   address: '울산광역시 남구 무거동 1615-1번지 일원',
   addressDetail: '무거삼호지구 11BL',
   showroom: '울산광역시 남구 달동 979',
-  phone: '1551-8454',
   sources: {
     official: 'https://munsuro-vista-park.com/',
     notice: 'https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000441&pblancNo=2026000441&atchmnflSeqNo=1973044&atchmnflSn=2',
