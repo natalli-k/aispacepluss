@@ -250,9 +250,11 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   font-size: .78rem;
   line-height: 1.5;
 }
-.planning-stage.has-scroll-sequence .planning-media { display: block; position: relative; height: clamp(19rem, 58svh, 38rem); }
-.planning-stage.has-scroll-sequence .planning-figure { position: absolute; inset: 0; }
-.planning-stage.has-scroll-sequence .planning-frame { height: 100%; aspect-ratio: auto; }
+.planning.has-scroll-sequence::after { content: ""; display: block; height: min(62svh, 450px); }
+.planning.has-scroll-sequence .planning-stage { position: sticky; top: var(--header-height); }
+.planning.has-scroll-sequence .planning-media { display: block; position: relative; height: clamp(19rem, 58svh, 38rem); }
+.planning.has-scroll-sequence .planning-figure { position: absolute; inset: 0; }
+.planning.has-scroll-sequence .planning-frame { height: 100%; aspect-ratio: auto; }
 
 .case-gallery {
   margin-bottom: clamp(1.1rem, 3vw, 2.3rem);
@@ -473,7 +475,7 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
   .project-reel { width: min(67vw, 26rem); }
   .reel-frame video { aspect-ratio: 2 / 3; }
   .planning-media { grid-template-columns: minmax(0, 1fr); }
-  .planning-stage.has-scroll-sequence .planning-media { height: clamp(17rem, 52svh, 29rem); }
+  .planning.has-scroll-sequence .planning-media { height: clamp(17rem, 52svh, 29rem); }
   .marketing { min-height: clamp(31rem, 78svh, 44rem); padding-top: clamp(14rem, 37svh, 19rem); }
   .marketing-visual img { object-position: 59% 28%; }
 }
