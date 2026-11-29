@@ -2,6 +2,7 @@
   const menu = document.querySelector('.menu-button');
   const panel = document.querySelector('.site-menu');
   const hero = document.querySelector('.hero');
+  const openingSequence = hero.closest('.opening-sequence');
   const stage = hero.querySelector('.hero-stage');
   const complex = document.querySelector('.complex-scene');
   const topbar = document.querySelector('.topbar');
@@ -17,10 +18,11 @@
       video,
       button: scene.querySelector('.film-playback'),
       name: scene === stage ? '배경 영상' : '거실 영상',
-      visible: scene === stage,
+      visible: scene === stage && (!location.hash || location.hash === '#top'),
       preference: undefined
     }];
   });
+  const openingMedia = scenes.find(item => item.scene === stage);
   let frame = 0;
 
   function reflectPlayback({ video, button, name }) {
@@ -86,13 +88,17 @@
 
   function updateFrame() {
     frame = 0;
-    if (!motionEnabled()) return;
-    const track = hero.offsetHeight - stage.offsetHeight;
-    if (track > 0) {
-      const progress = Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / track));
-      stage.style.setProperty('--opening-progress', (progress * progress * (3 - 2 * progress)).toFixed(4));
-    }
+    const opening = stage.getBoundingClientRect();
     const bounds = complex.getBoundingClientRect();
+    const visibleHeight = Math.min(opening.bottom, bounds.top, innerHeight) - Math.max(0, opening.top);
+    const visible = visibleHeight >= Math.min(opening.height, innerHeight) * .34;
+    if (visible !== openingMedia.visible) {
+      openingMedia.visible = visible;
+      syncPlayback(openingMedia);
+    }
+    if (!motionEnabled()) return;
+    const progress = Math.max(0, Math.min(1, 1 - bounds.top / opening.height));
+    openingSequence.style.setProperty('--opening-progress', progress.toFixed(4));
     if (bounds.top < innerHeight && bounds.bottom > 0) {
       const progress = (innerHeight - bounds.top) / (innerHeight + bounds.height);
       complex.style.setProperty('--complex-progress', progress.toFixed(4));
@@ -109,7 +115,7 @@
     document.documentElement.classList.toggle('vista-motion', motionEnabled());
     if (!motionEnabled()) {
       for (const item of scenes) item.preference = undefined;
-      stage.style.removeProperty('--opening-progress');
+      openingSequence.style.removeProperty('--opening-progress');
       complex.style.removeProperty('--complex-progress');
     }
     syncScenes();
@@ -141,7 +147,7 @@
         syncPlayback(item);
       }
     }, { threshold: .15 });
-    scenes.forEach(({ scene }) => mediaObserver.observe(scene));
+    scenes.filter(item => item !== openingMedia).forEach(({ scene }) => mediaObserver.observe(scene));
 
     const reveals = document.querySelectorAll('.garden-photo, .residence-heading, .place-heading');
     const revealObserver = new IntersectionObserver(entries => {
