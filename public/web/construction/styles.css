@@ -408,7 +408,7 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   background: #8a6742;
 }
 
-.production { padding-top: clamp(2.75rem, 6vw, 5.5rem); }
+.production { padding-top: clamp(1.5rem, 3.6vw, 3.25rem); }
 .case-gallery {
   margin-bottom: clamp(1.1rem, 3vw, 2.3rem);
   scroll-margin-top: 1rem;
@@ -418,7 +418,7 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   align-items: end;
   justify-content: space-between;
   gap: .95rem 2rem;
-  margin-bottom: clamp(1.3rem, 2.8vw, 2.6rem);
+  margin-bottom: clamp(.85rem, 1.8vw, 1.7rem);
 }
 .case-project .section-name { margin-bottom: .45rem; }
 .case-project h2 {
@@ -878,8 +878,8 @@ html:has(:is(.showroom-dialog, .booking-dialog)[open]) { overflow: hidden; }
   .contact-inner { grid-template-columns: minmax(0, 1fr); }
   .case-gallery.is-interactive .case-exhibits {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "exhibits" "stage";
-    gap: .35rem;
+    grid-template-areas: "stage" "exhibits";
+    gap: .75rem;
   }
   .case-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.4rem, 2vw, .9rem); }
   .case-thumb { aspect-ratio: 16 / 10; }
