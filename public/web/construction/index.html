@@ -123,45 +123,56 @@
               <p class="section-name">디지털 제작</p>
               <h2 id="case-title">문수로 비스타 더파크</h2>
             </div>
-            <a class="button button-solid" href="/munsuro-vista/">분양 홈페이지 체험 <span aria-hidden="true">↗</span></a>
+            <a class="section-link" href="/munsuro-vista/">분양 홈페이지 체험 <span aria-hidden="true">↗</span></a>
           </div>
+        </div>
+        <div class="wrap case-exhibits">
           <div class="case-controls" hidden>
             <div class="case-tabs" role="tablist" aria-label="문수로 제작 시안 둘러보기">
-              <button type="button" id="case-tab-film" role="tab" aria-controls="case-film" aria-selected="true">광고 영상</button>
-              <button type="button" id="case-tab-plan" role="tab" aria-controls="case-plan" aria-selected="false" tabindex="-1">평면 영상</button>
-              <button type="button" id="case-tab-showroom" role="tab" aria-controls="case-showroom" aria-selected="false" tabindex="-1">견본주택</button>
+              <button type="button" id="case-tab-film" role="tab" aria-controls="case-film" aria-selected="true">
+                <span class="case-thumb"><img src="case-film-thumb.webp" width="480" height="270" loading="lazy" decoding="async" alt="" draggable="false"></span>
+                <span class="case-tab-label">광고 영상</span>
+              </button>
+              <button type="button" id="case-tab-plan" role="tab" aria-controls="case-plan" aria-selected="false" tabindex="-1">
+                <span class="case-thumb"><img src="case-plan-thumb.webp" width="480" height="270" loading="lazy" decoding="async" alt="" draggable="false"></span>
+                <span class="case-tab-label">84A 평면 영상</span>
+              </button>
+              <button type="button" id="case-tab-showroom" role="tab" aria-controls="case-showroom" aria-selected="false" tabindex="-1">
+                <span class="case-thumb"><img src="case-showroom-thumb.webp" width="480" height="270" loading="lazy" decoding="async" alt="" draggable="false"></span>
+                <span class="case-tab-label">360° 견본주택</span>
+              </button>
             </div>
             <a class="case-share" href="#case-film">링크 복사 <span aria-hidden="true">↗</span></a>
             <p class="case-share-status" role="status"></p>
           </div>
-        </div>
-        <div class="case-stage swiper">
-          <div class="swiper-wrapper">
-            <figure class="case-panel case-film swiper-slide" id="case-film">
-              <video class="case-media" controls playsinline preload="none" width="1920" height="1080"
-                   data-poster="/munsuro-vista/assets/living.webp" aria-label="문수로 비스타 더파크 광고 영상 시안">
-                <source src="/munsuro-vista/munsuro-vista-vr-web.mp4" type="video/mp4">
-                <track kind="captions" src="/munsuro-vista/tour-film-ko.vtt" srclang="ko" label="한국어">
-              </video>
-              <figcaption class="case-caption">단지 · 중앙정원 · 84A 견본주택</figcaption>
-            </figure>
-            <figure class="case-panel case-plan swiper-slide" id="case-plan">
-              <video class="case-media" controls playsinline preload="none" width="1600" height="900"
-                     data-poster="munsuro-84a-plan-lift.webp" aria-label="문수로 84A 기본형 평면도에서 벽체가 올라오는 시안">
-                <source src="munsuro-84a-plan-lift.mp4" type="video/mp4">
-              </video>
-              <figcaption class="case-caption">
-                <span>84A 기본형 · 제공 평면도 기반 입체 연출</span>
-                <a class="section-link" href="/munsuro-vista/?plan=84a#floor-plans">전체 평면 비교 <span aria-hidden="true">↗</span></a>
-              </figcaption>
-            </figure>
-            <figure class="case-panel case-showroom swiper-slide" id="case-showroom">
-              <div class="case-media"><img src="/munsuro-vista/assets/living.webp" width="1200" height="744" loading="lazy" decoding="async" draggable="false" alt="창과 소파, 주방으로 이어지는 문수로 84A 견본주택 거실"></div>
-              <figcaption class="case-caption">
-                <span>84A 견본주택 거실 · 연출된 조망과 선택품목 포함</span>
-                <a class="section-link" href="/munsuro-vista/#showroom" data-showroom>360° 견본주택 보기 <span aria-hidden="true">↗</span></a>
-              </figcaption>
-            </figure>
+          <div class="case-stage swiper">
+            <div class="swiper-wrapper">
+              <figure class="case-panel case-film swiper-slide" id="case-film">
+                <video class="case-media" controls playsinline preload="none" width="1920" height="1080"
+                     data-poster="case-film-poster.webp" aria-label="문수로 비스타 더파크 광고 영상 시안">
+                  <source src="/munsuro-vista/munsuro-vista-vr-web.mp4" type="video/mp4">
+                  <track kind="captions" src="/munsuro-vista/tour-film-ko.vtt" srclang="ko" label="한국어">
+                </video>
+                <figcaption class="case-caption">단지 · 중앙정원 · 84A 견본주택</figcaption>
+              </figure>
+              <figure class="case-panel case-plan swiper-slide" id="case-plan">
+                <video class="case-media" controls playsinline preload="none" width="1600" height="900"
+                       data-poster="munsuro-84a-plan-lift.webp" aria-label="문수로 84A 기본형 평면도에서 벽체가 올라오는 시안">
+                  <source src="munsuro-84a-plan-lift.mp4" type="video/mp4">
+                </video>
+                <figcaption class="case-caption">
+                  <span>84A 기본형 · 제공 평면도 기반 입체 연출</span>
+                  <a class="section-link" href="/munsuro-vista/?plan=84a#floor-plans">전체 평면 비교 <span aria-hidden="true">↗</span></a>
+                </figcaption>
+              </figure>
+              <figure class="case-panel case-showroom swiper-slide" id="case-showroom">
+                <div class="case-media"><img src="/munsuro-vista/assets/living.webp" width="1200" height="744" loading="lazy" decoding="async" draggable="false" alt="창과 소파, 주방으로 이어지는 문수로 84A 견본주택 거실"></div>
+                <figcaption class="case-caption">
+                  <span>84A 견본주택 거실 · 연출된 조망과 선택품목 포함</span>
+                  <a class="section-link" href="/munsuro-vista/#showroom" data-showroom>360° 견본주택 보기 <span aria-hidden="true">↗</span></a>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </div>
