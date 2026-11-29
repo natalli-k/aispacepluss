@@ -112,9 +112,12 @@
     frame = 0;
     const opening = stage.getBoundingClientRect();
     const bounds = complex.getBoundingClientRect();
+    const gardenBounds = garden.getBoundingClientRect();
+    const navHeight = topbar.offsetHeight;
     const visibleHeight = Math.min(opening.bottom, bounds.top, innerHeight) - Math.max(0, opening.top);
     const visible = visibleHeight >= Math.min(opening.height, innerHeight) * .34;
     topbar.classList.toggle('is-over-opening', visible);
+    topbar.classList.toggle('is-over-aerial', !visible && bounds.top <= navHeight && gardenBounds.top > navHeight);
     if (visible !== openingMedia.visible) {
       openingMedia.visible = visible;
       syncPlayback(openingMedia);
@@ -123,7 +126,7 @@
     const progress = Math.max(0, Math.min(1, 1 - bounds.top / opening.height));
     openingSequence.style.setProperty('--opening-progress', progress.toFixed(4));
     setSceneProgress(complex, bounds);
-    setSceneProgress(garden, garden.getBoundingClientRect());
+    setSceneProgress(garden, gardenBounds);
   }
   function setSceneProgress(scene, bounds) {
     if (bounds.top >= innerHeight || bounds.bottom <= 0) return;
