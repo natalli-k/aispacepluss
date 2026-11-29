@@ -83,8 +83,16 @@
     reflectPlayback(scene);
   }
 
+  function loadReelPoster() {
+    if (!reel.video.hasAttribute('poster')) reel.video.poster = reel.video.dataset.poster;
+  }
+
+  function loadLinkedReelPoster() {
+    if (location.hash === '#project-preview') loadReelPoster();
+  }
+
   const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio >= .04 && !reel.video.poster) reel.video.poster = reel.video.dataset.poster;
+    if (entry.intersectionRatio >= .04) loadReelPoster();
     reel.visible = entry.isIntersecting && entry.intersectionRatio >= .28;
     syncPlayback();
   }, { threshold: [.04, .28] });
@@ -97,7 +105,9 @@
     syncPlayback();
   });
   document.addEventListener('visibilitychange', syncPlayback);
+  window.addEventListener('hashchange', loadLinkedReelPoster);
   menu.addEventListener('toggle', syncPlayback);
   new MutationObserver(syncPlayback).observe(showroom, { attributes: true, attributeFilter: ['open'] });
   measureOpening();
+  loadLinkedReelPoster();
 })();
