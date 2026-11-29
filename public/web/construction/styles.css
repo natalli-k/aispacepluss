@@ -459,7 +459,7 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   background: #e8e2d6;
 }
 .case-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.case-thumb-web img { object-position: center 78%; }
+.case-thumb-web img { object-position: center 16%; }
 .case-tab-label {
   display: flex;
   align-items: center;
@@ -529,7 +529,7 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   box-shadow: 0 0 0 1px #17241e65, 0 .8rem 1.7rem #17241e1f;
 }
 .case-web:not([aria-hidden="true"]):not([hidden]) .case-site-window {
-  background-image: url("/munsuro-vista/assets/vista-opening-poster-landscape.webp");
+  background-image: url("munsuro-opening-landscape.webp");
 }
 .case-web:not([aria-hidden="true"]):not([hidden]) [data-device="mobile"] .case-site-window {
   background-image: url("case-site-mobile.webp");
