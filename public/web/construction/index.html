@@ -85,15 +85,24 @@
     <section class="planning" id="planning" aria-labelledby="planning-title">
       <div class="wrap planning-stage">
         <div class="planning-heading">
-          <p class="section-name">사전 기획</p>
-          <h2 id="planning-title">도면에서 장면으로.</h2>
+          <div>
+            <p class="section-name">사전 기획</p>
+            <h2 id="planning-title">도면에서 장면으로.</h2>
+          </div>
+          <a class="section-link" href="/munsuro-vista/assets/layout.webp" target="_blank" rel="noopener">상세 배치도 <span aria-hidden="true">↗</span></a>
         </div>
         <div class="planning-media">
           <figure class="planning-figure plan-drawing">
             <div class="planning-frame">
-              <img src="/munsuro-vista/assets/layout.webp" loading="lazy" decoding="async" alt="문수로 비스타 더파크의 열 개 동과 중앙정원, 보행로가 표시된 단지 배치도">
+              <picture>
+                <source media="(max-width: 640px)" srcset="munsuro-site-plan-1100.webp" width="1100" height="656">
+                <img src="munsuro-site-plan-1100.webp"
+                     srcset="munsuro-site-plan-1100.webp 1100w, munsuro-site-plan-2189.webp 2189w"
+                     sizes="min(68vw, 1100px)" width="2189" height="1305" loading="lazy" decoding="async"
+                     alt="문수로 비스타 더파크의 열 개 동과 중앙정원, 보행로를 위에서 본 단지 배치">
+              </picture>
             </div>
-            <figcaption>단지 배치도</figcaption>
+            <figcaption>단지 배치 CG</figcaption>
           </figure>
           <figure class="planning-figure plan-render">
             <div class="planning-frame">
@@ -158,7 +167,10 @@
 
     <section class="marketing" id="marketing" aria-labelledby="marketing-title">
       <figure class="marketing-visual">
-        <img src="/munsuro-vista/assets/landscape.webp" loading="lazy" decoding="async" alt="문수로 비스타 더파크 중앙정원의 놀이터와 보행로">
+        <picture>
+          <source media="(max-width: 640px)" srcset="munsuro-garden-mobile.webp" width="514" height="609">
+          <img src="munsuro-garden-wide.webp" width="1222" height="609" loading="lazy" decoding="async" alt="문수로 분양 자료의 조경 CG. 나무 사이 보행로와 시설을 내려다본 장면">
+        </picture>
         <figcaption>문수로 비스타 더파크 조경 CG</figcaption>
       </figure>
       <div class="wrap">
