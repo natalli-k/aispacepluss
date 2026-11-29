@@ -171,16 +171,20 @@
   let galleryRequest = 0;
   let galleryTarget = 0;
   let galleryOverlay;
-  const galleryCount = document.querySelector('.gallery-count');
-  const printGalleryCount = index => {
-    galleryCount.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(galleryRooms.length).padStart(2, '0');
-  };
-  printGalleryCount(0);
 
   galleryRooms.forEach(([type, room, file], index) => {
     const button = document.createElement('button');
+    const preview = document.createElement('img');
+    const title = document.createElement('span');
     button.type = 'button';
-    button.textContent = type + ' ' + room;
+    preview.src = 'assets/showroom-thumb-' + file;
+    preview.width = 320;
+    preview.height = 180;
+    preview.loading = 'lazy';
+    preview.decoding = 'async';
+    preview.alt = '';
+    title.textContent = type + ' ' + room;
+    button.append(preview, title);
     button.setAttribute('aria-pressed', String(index === 0));
     button.addEventListener('click', async () => {
       galleryTarget = index;
@@ -202,10 +206,14 @@
         galleryChoices.querySelectorAll('button').forEach(item => {
           item.setAttribute('aria-pressed', String(item === button));
         });
-        printGalleryCount(index);
         galleryImage.src = nextImage.src;
         galleryImage.alt = type + ' 견본주택 ' + room;
         galleryCaption.textContent = type + ' 견본주택 ' + room + ' · 전시 연출 및 선택품목 포함';
+        const tile = button.getBoundingClientRect();
+        const rail = galleryChoices.getBoundingClientRect();
+        if (tile.left < rail.left || tile.right > rail.right) {
+          galleryChoices.scrollBy({ left: tile.left - rail.left, behavior: 'instant' });
+        }
       };
 
       galleryOverlay?.remove();
@@ -237,19 +245,24 @@
   document.querySelectorAll('[data-gallery-step]').forEach(button => {
     button.addEventListener('click', () => stepGallery(Number(button.dataset.galleryStep)));
   });
-  const galleryFigure = galleryImage.closest('figure');
+  const galleryStage = galleryImage.closest('.gallery-stage');
+  galleryStage.addEventListener('keydown', event => {
+    if (event.target !== galleryStage || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    stepGallery(event.key === 'ArrowRight' ? 1 : -1);
+  });
   let touchStart;
-  galleryFigure.addEventListener('pointerdown', event => {
+  galleryStage.addEventListener('pointerdown', event => {
     if (event.pointerType === 'touch' && event.isPrimary) touchStart = [event.clientX, event.clientY];
   });
-  galleryFigure.addEventListener('pointerup', event => {
+  galleryStage.addEventListener('pointerup', event => {
     if (!touchStart || event.pointerType !== 'touch' || !event.isPrimary) return;
     const x = event.clientX - touchStart[0];
     const y = event.clientY - touchStart[1];
     touchStart = undefined;
     if (Math.abs(x) > 48 && Math.abs(x) > Math.abs(y) * 1.35) stepGallery(x < 0 ? 1 : -1);
   });
-  galleryFigure.addEventListener('pointercancel', () => { touchStart = undefined; });
+  galleryStage.addEventListener('pointercancel', () => { touchStart = undefined; });
 
   const availability = document.querySelector('#availability-list');
   const availabilityFilters = document.querySelector('.availability-filters');
