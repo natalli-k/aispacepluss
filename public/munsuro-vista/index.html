@@ -8,6 +8,8 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="공간더하기의 분양 광고 제작 시안. 문수로 비스타 더파크 영상과 인터랙티브 분양 페이지를 확인하세요.">
   <title>문수로 비스타 더파크 | 공간더하기 분양 광고 제작 시안</title>
+  <link rel="preload" href="/web/construction/munsuro-opening-portrait.webp" as="image" media="(max-width: 700px)" fetchpriority="high">
+  <link rel="preload" href="/web/construction/munsuro-opening-landscape.webp" as="image" media="(min-width: 701px)" fetchpriority="high">
   <link rel="preload" href="assets/fonts/noto-serif-kr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -91,7 +93,11 @@
         </div>
         <figure class="film-visual complex-visual">
           <div class="complex-photo">
-            <img src="assets/aerial.webp" width="1150" height="670" loading="lazy" decoding="async" alt="문수로 비스타 더파크 단지와 주변 녹지 조감도">
+            <picture>
+              <source type="image/avif" media="(max-width: 700px)" srcset="assets/aerial-portrait.avif" width="810" height="472">
+              <source type="image/avif" srcset="assets/aerial-wide.avif" width="1150" height="670">
+              <img src="assets/aerial.webp" width="1150" height="670" loading="lazy" decoding="async" fetchpriority="low" alt="문수로 비스타 더파크 단지와 주변 녹지 조감도">
+            </picture>
           </div>
           <figcaption class="film-caption">단지 조감 CG</figcaption>
         </figure>
@@ -101,7 +107,7 @@
         <figure class="film-visual">
           <picture>
             <source media="(max-width: 700px)" srcset="assets/landscape-portrait.webp" width="360" height="384">
-            <img src="assets/landscape.webp" width="926" height="385" loading="lazy" decoding="async" alt="놀이터와 그 주위를 두른 산책길을 내려다본 조경 이미지">
+            <img src="assets/landscape.webp" width="926" height="385" loading="lazy" decoding="async" fetchpriority="low" alt="놀이터와 그 주위를 두른 산책길을 내려다본 조경 이미지">
           </picture>
           <figcaption class="film-caption">조경 이미지컷</figcaption>
         </figure>
