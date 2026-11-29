@@ -200,22 +200,34 @@ h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.036em;
 h1 { font-size: clamp(3.4rem, 6.146vw, 7.4rem); font-weight: 300; line-height: 1.1; letter-spacing: -.035em; }
 h2 { font-size: clamp(2.25rem, 3.333vw, 4rem); }
 h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1.42; letter-spacing: -.035em; }
+.hero-exhibits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: clamp(1.1rem, 3.6svh, 2.2rem);
+}
 .hero-case {
-  position: absolute;
-  right: 0;
-  bottom: 0;
   display: inline-flex;
-  min-height: 3rem;
+  min-height: 2.875rem;
   align-items: center;
-  gap: 1rem;
-  padding-inline: 1.15rem;
+  gap: .65rem;
+  padding-inline: clamp(.72rem, 2.6vw, 1rem);
+  border: 1px solid var(--paper);
   background: var(--paper);
   color: var(--ink);
-  font-size: .79rem;
+  font-size: .86rem;
   font-weight: 550;
   text-decoration: none;
+  white-space: nowrap;
+}
+.hero-case-film::before {
+  content: "";
+  border-block: .28rem solid transparent;
+  border-left: .43rem solid currentColor;
 }
 .hero-case:hover { background: var(--white); }
+.hero-case-plan { border-color: #fffdf8a8; background: #16201bd9; color: var(--white); }
+.hero-case-plan:hover { border-color: var(--white); color: var(--ink); }
 .hero-footer {
   position: absolute;
   inset: auto auto max(.3rem, env(safe-area-inset-bottom)) var(--gutter);
@@ -485,9 +497,11 @@ h3 { font-size: clamp(1.16rem, 2.1vw, 1.62rem); font-weight: 600; line-height: 1
   font-size: .8rem;
 }
 .case-stage { grid-area: stage; width: 100%; min-width: 0; }
+.case-stage.swiper-initialized { overflow: clip; }
 .case-stage:not(.swiper-initialized) .swiper-wrapper { display: block; }
 .case-stage:not(.swiper-initialized) { overflow: visible; }
 .case-stage .swiper-slide { height: auto; }
+.case-panel:focus-visible { outline-offset: -3px; }
 .case-media {
   display: block;
   width: 100%;
@@ -782,7 +796,6 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
   }
   h1 { font-size: clamp(2.6rem, 12.82vw, 3.125rem); line-height: 1.06; letter-spacing: -.018em; }
   h1 span { display: block; }
-  .hero-footer { bottom: max(3.45rem, env(safe-area-inset-bottom)); }
   .hero-credit { max-width: 12rem; font-size: .7rem; line-height: 1.5; }
   .showroom-dialog { width: calc(100% - .75rem); }
   .showroom-dialog iframe { height: min(76dvh, 42rem); }
@@ -819,10 +832,16 @@ html:has(.showroom-dialog[open]) { overflow: hidden; }
   .contact-options label { justify-content: flex-start; padding-inline: .8rem; }
   .header { gap: .72rem; }
   .hero-scenes img, .hero-scenes video { object-position: 50% 56%; }
-  .hero-case { font-size: .875rem; }
   .case-project { flex-direction: column; align-items: start; gap: .25rem; margin-bottom: .65rem; }
   .case-tabs button { font-size: .75rem; }
   .case-caption { display: block; min-height: 5.25rem; }
   .case-caption .section-link { margin-top: .25rem; }
   .production-services { gap: .35rem .85rem; font-size: .79rem; }
+}
+@media (max-width: 360px) {
+  .hero-case { gap: .45rem; padding-inline: .6rem; font-size: .8rem; }
+}
+@media (max-height: 39rem) {
+  .hero-stage { min-height: 100svh; }
+  .hero-inner { padding-block: calc(var(--header-height) + clamp(1.1rem, 4svh, 1.85rem)) 4.2rem; }
 }
