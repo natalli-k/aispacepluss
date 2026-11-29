@@ -524,6 +524,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
   border-bottom: 0;
 }
 .topbar.is-over-opening { background: transparent; }
+.topbar.is-over-aerial { background: var(--paper); color: var(--pine); }
 .topbar .top-visit, .topbar .menu-button {
   display: inline-flex;
   align-items: center;
@@ -535,6 +536,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
 }
 .top-visit span { margin-inline-start: .35rem; }
 .topbar .top-visit:hover, .topbar .menu-button:hover { color: #f3d9aa; }
+.topbar.is-over-aerial :is(.top-visit, .menu-button):hover { color: #6a5130; }
 
 .opening-sequence { --opening-progress: 0; --scene-overlap: clamp(3rem, 10svh, 6rem); isolation: isolate; }
 .opening-sequence .complex { position: relative; z-index: 1; }
@@ -565,17 +567,41 @@ html:has(.site-menu[open]) { overflow: hidden; }
   height: 100%;
 }
 .film-visual { z-index: -1; overflow: hidden; background: #26362d; }
-.opening-sequence .complex-scene { min-height: max(100svh, 30rem); }
+.opening-sequence .complex-scene {
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.95fr);
+  align-items: center;
+  align-content: center;
+  gap: clamp(1.5rem, 4vw, 5rem);
+  min-height: max(100svh, 30rem);
+  padding-block: calc(var(--nav-height) + 2rem) clamp(5rem, 10svh, 7rem);
+  background: var(--paper);
+  color: var(--pine);
+}
+.complex-scene .scene-copy h2 { color: inherit; }
+.complex-layout { min-height: 2.75rem; margin-top: clamp(.8rem, 2.5vw, 1.75rem); }
+.complex-layout span { margin-inline-start: .35rem; }
+.complex-visual { position: relative; inset: auto; height: auto; z-index: auto; background: transparent; }
+.complex-photo { position: relative; overflow: hidden; aspect-ratio: 1.46; background: #e1e4da; }
+.complex-visual .film-caption { position: static; max-width: none; margin-top: .55rem; color: var(--sage); }
 @supports (mask-image: linear-gradient(transparent, black)) {
   @media (min-height: 550px) {
     .vista-motion .opening-sequence .hero { position: sticky; top: 0; }
     .vista-motion .opening-sequence .complex-scene { background: transparent; }
-    .vista-motion .opening-sequence .complex-scene .film-visual {
+    .vista-motion .opening-sequence .complex-scene::before {
+      content: "";
       --feather: calc(max(0, 1 - 1.25 * var(--opening-progress)) * 18%);
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 calc(-1 * var(--scene-overlap));
+      background: var(--paper);
       mask-image: linear-gradient(to bottom, transparent, black var(--feather));
     }
-    .vista-motion .opening-sequence :is(.complex-scene, .garden-scene) .film-visual { height: calc(100% + var(--scene-overlap)); }
-    .vista-motion .opening-sequence :is(.complex-scene, .garden-scene) .film-caption { transform: translateY(calc(-1 * var(--scene-overlap))); }
+    .vista-motion .complex-photo {
+      --aperture: calc(1 - clamp(0, var(--scene-progress, .5) * 2, 1));
+      clip-path: inset(calc(16% * var(--aperture)) 0 0 calc(10% * var(--aperture)));
+    }
+    .vista-motion .opening-sequence .garden-scene .film-visual { height: calc(100% + var(--scene-overlap)); }
+    .vista-motion .opening-sequence .garden-scene .film-caption { transform: translateY(calc(-1 * var(--scene-overlap))); }
     .vista-motion .opening-sequence :is(.garden-scene, .residence-scene) { background: transparent; }
     .vista-motion .opening-sequence :is(.garden-scene, .residence-scene) .film-visual {
       mask-image: linear-gradient(to bottom, transparent, black var(--scene-overlap));
@@ -589,7 +615,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
 .film-visual img, .film-visual video { object-fit: cover; }
 .film-visual video { opacity: 0; transition: opacity .55s var(--opening-ease); }
 .film-scene[data-video="ready"] video { opacity: 1; }
-.film-visual::after {
+.film-visual:not(.complex-visual)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -785,6 +811,14 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .menu-shell { width: calc(100% - 2rem); }
   .chapter-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .film-scene { min-height: 66svh; }
+  .opening-sequence .complex-scene {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+    min-height: max(85svh, 34rem);
+    padding-block: calc(var(--nav-height) + 1.6rem) clamp(2.4rem, 6svh, 4.25rem);
+  }
+  .complex-visual { justify-self: end; width: min(86%, 35rem); }
+  .complex-photo { aspect-ratio: .98; }
   .opening-sequence .garden-scene { min-height: clamp(27rem, 68svh, 44rem); }
   .garden-scene img { object-position: 50% 51%; }
   .hero-stage { min-height: max(100svh, 31rem); }
