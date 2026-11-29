@@ -14,27 +14,65 @@
   const [opening, reel] = scenes;
   let openingCutoff;
 
+  function sourceFor(video) {
+    return (compact.matches && video.dataset.compact) || video.dataset.src;
+  }
+
+  function continueOpening(handoff) {
+    const { video, element } = opening;
+    if (handoff.source !== new URL(sourceFor(video), location.href).href) return;
+
+    const media = element.querySelector('.hero-scenes');
+    const { top, bottom, frame } = handoff;
+    const expand = () => {
+      if (reducedMotion.matches || !Number.isFinite(top) || !Number.isFinite(bottom) || top < 0 || bottom < 0 || top + bottom >= 1) return;
+      media.animate?.([
+        { clipPath: `inset(${top * 100}% 0 ${bottom * 100}% 0)` },
+        { clipPath: 'inset(0)' }
+      ], { duration: 460, easing: 'cubic-bezier(.22, .68, .28, 1)' });
+    };
+
+    video.addEventListener('loadedmetadata', () => {
+      if (video.currentSrc !== handoff.source) return;
+      video.currentTime = Math.min(handoff.time, Math.max(0, video.duration - .15));
+    }, { once: true });
+
+    if (typeof frame !== 'string' || frame.length > 160000 || !frame.startsWith('data:image/jpeg;base64,')) {
+      video.addEventListener('playing', expand, { once: true });
+      return;
+    }
+
+    const still = new Image();
+    still.alt = '';
+    still.className = 'film-handoff-frame';
+    const listeners = new AbortController();
+    const options = { once: true, signal: listeners.signal };
+    const timeout = setTimeout(removeStill, 3000);
+    function removeStill() {
+      clearTimeout(timeout);
+      listeners.abort();
+      still.remove();
+    }
+    still.addEventListener('load', expand, options);
+    still.addEventListener('error', removeStill, options);
+    video.addEventListener('error', removeStill, options);
+    reducedMotion.addEventListener('change', removeStill, options);
+    video.addEventListener('playing', () => {
+      if (video.currentSrc !== handoff.source) return removeStill();
+      const fade = still.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' });
+      if (fade) fade.finished.then(removeStill, removeStill);
+      else removeStill();
+    }, options);
+    media.append(still);
+    still.src = frame;
+  }
+
   try {
     const savedPosition = sessionStorage.getItem('construction-film-handoff');
     sessionStorage.removeItem('construction-film-handoff');
     const handoff = JSON.parse(savedPosition);
     const age = Date.now() - handoff?.savedAt;
-    if (!reducedMotion.matches && !location.hash && age >= 0 && age < 15000 && Number.isFinite(handoff.time) && handoff.time > 0) {
-      opening.video.addEventListener('loadedmetadata', () => {
-        if (opening.video.currentSrc !== handoff.source) return;
-        opening.video.currentTime = Math.min(handoff.time, Math.max(0, opening.video.duration - .15));
-      }, { once: true });
-      const { top, bottom } = handoff;
-      if (Number.isFinite(top) && Number.isFinite(bottom) && top >= 0 && bottom >= 0 && top + bottom < 1) {
-        opening.video.addEventListener('playing', () => {
-          if (opening.video.currentSrc !== handoff.source || reducedMotion.matches) return;
-          opening.element.querySelector('.hero-scenes').animate?.([
-            { clipPath: `inset(${top * 100}% 0 ${bottom * 100}% 0)` },
-            { clipPath: 'inset(0)' }
-          ], { duration: 460, easing: 'cubic-bezier(.22, .68, .28, 1)' });
-        }, { once: true });
-      }
-    }
+    if (!reducedMotion.matches && !navigator.connection?.saveData && !location.hash && age >= 0 && age < 15000 && Number.isFinite(handoff.time) && handoff.time > 0) continueOpening(handoff);
   } catch {
     // A direct visit can use the opening without a stored position.
   }
@@ -64,7 +102,7 @@
         continue;
       }
 
-      const source = (compact.matches && video.dataset.compact) || video.dataset.src;
+      const source = sourceFor(video);
       if (scene.failedSource === source) continue;
       if (video.getAttribute('src') !== source) {
         element.classList.remove('is-video-ready');
