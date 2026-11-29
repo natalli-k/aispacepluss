@@ -2,6 +2,21 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 640px)');
   const visibilityThreshold = .48;
+
+  function captureFilmFrame(video) {
+    const scale = Math.min(1, 768 / Math.max(video.videoWidth, video.videoHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(video.videoWidth * scale);
+    canvas.height = Math.round(video.videoHeight * scale);
+    try {
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      const frame = canvas.toDataURL('image/jpeg', .84);
+      return frame.length <= 160000 && frame.startsWith('data:image/jpeg;base64,') ? frame : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
   for (const feature of document.querySelectorAll('[data-feature-film]')) {
     const video = feature.querySelector('video');
     const toggle = feature.querySelector('.feature-film__toggle');
@@ -43,14 +58,19 @@
       if (video.paused || video.readyState < 2 || video.currentTime <= 0) return;
       const bounds = feature.getBoundingClientRect();
       const viewport = window.innerHeight;
+      const time = video.currentTime;
+      const frame = captureFilmFrame(video);
       try {
-        sessionStorage.setItem('construction-film-handoff', JSON.stringify({
+        const handoff = {
           source: video.currentSrc,
-          time: video.currentTime,
+          time,
           savedAt: Date.now(),
           top: Math.max(0, bounds.top / viewport),
           bottom: Math.max(0, 1 - bounds.bottom / viewport)
-        }));
+        };
+        const key = 'construction-film-handoff';
+        sessionStorage.setItem(key, JSON.stringify(handoff));
+        if (frame) sessionStorage.setItem(key, JSON.stringify({ ...handoff, frame }));
       } catch {
         // The native link remains available when storage is restricted.
       }

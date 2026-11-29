@@ -182,6 +182,7 @@ html:has(.service-menu[open]) { overflow: hidden; }
 .hero-stage.is-video-ready video { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-scenes video { transition: opacity .28s ease; }
+  .hero-scenes:has(.film-handoff-frame) video { transition: none; }
 }
 .hero-stage::before {
   content: "";
