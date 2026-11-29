@@ -66,10 +66,6 @@ h4 { font-size: 1.06rem; line-height: 1.4; font-weight: 550; }
 .button-outline { color: var(--white); border: 1px solid var(--bright-line); }
 .button-outline:hover { background: #30473b; }
 .play-icon { width: 0; height: 0; border-top: .3rem solid transparent; border-bottom: .3rem solid transparent; border-left: .48rem solid currentColor; }
-.image-credit {
-  position: absolute; z-index: 1; right: 1rem; bottom: .95rem; font-size: .8125rem;
-  background: #14241ce0; color: var(--white); padding: .18rem .56rem;
-}
 .facts { border-bottom: 1px solid var(--line); }
 .fact-grid { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 1.8rem; }
 .fact-grid > div { padding: .1rem clamp(1rem, 3vw, 3.5rem); border-left: 1px solid var(--line); display: grid; gap: .32rem; }
@@ -78,7 +74,7 @@ h4 { font-size: 1.06rem; line-height: 1.4; font-weight: 550; }
 .fact-grid span { font-size: .875rem; color: var(--sage); }
 .fact-grid .unit { font-size: .55em; padding-left: .19em; }
 
-.interior-figure, .options > figure { position: relative; overflow: hidden; }
+.interior-figure { position: relative; overflow: hidden; }
 .text-link {
   color: inherit; background: none; display: inline-block; padding: .18rem 0;
   border: 0; border-bottom: 1px solid currentColor; text-decoration: none;
@@ -154,15 +150,6 @@ h4 { font-size: 1.06rem; line-height: 1.4; font-weight: 550; }
 .plan-stats dt { color: var(--sage); font-size: .875rem; }
 .plan-stats dd { font-size: 1.05rem; font-weight: 550; }
 .plan-fine { margin-top: .8rem; }
-.options { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.8rem, 6vw, 6rem); align-items: center; }
-.options > figure img { aspect-ratio: 1.05; width: 100%; object-fit: cover; background: #cfccba; }
-.options h2 { margin-top: .8rem; }
-.options-copy > p:not(.eyebrow) { margin-top: 1rem; color: var(--sage); }
-.options-lists { border-bottom: 1px solid var(--line); margin-top: 1.4rem; }
-.options-lists details { border-top: 1px solid var(--line); }
-.options-lists summary { cursor: pointer; padding: .65rem 0; font-weight: 550; }
-.options-lists p { color: var(--sage); padding: 0 0 .85rem .85rem; }
-.options-copy .text-link { margin-top: 1.15rem; }
 
 .place { background: var(--pine); color: var(--white); }
 .place .eyebrow, .place .fine, .place-heading > p { color: var(--light-sage); }
@@ -178,7 +165,14 @@ h4 { font-size: 1.06rem; line-height: 1.4; font-weight: 550; }
 }
 .map-filters button:hover { border-color: var(--white); }
 .map-filters button[aria-pressed="true"] { background: var(--paper); color: var(--pine); border-color: var(--paper); font-weight: 650; }
-.map-art { position: relative; }
+.map-art { overflow: hidden; }
+.map-layer {
+  position: relative;
+  transform: scale(var(--map-scale, 1));
+  transform-origin: var(--map-origin, center);
+}
+.place-map[data-focus="transport"] { --map-scale: 1.4; --map-origin: 0% 5%; }
+.place-map[data-focus="education"] { --map-scale: 1.26; --map-origin: 30% 53%; }
 .map-figure img { width: 100%; height: auto; background: #e1e5dd; }
 .map-marks { position: absolute; inset: 0; pointer-events: none; }
 .map-mark {
@@ -196,6 +190,7 @@ h4 { font-size: 1.06rem; line-height: 1.4; font-weight: 550; }
 .map-junction { width: 11.7%; }
 .map-river { width: 11.5%; aspect-ratio: 2.35; border-radius: .35rem; }
 @media (prefers-reduced-motion: no-preference) {
+  .map-layer { transition: transform .42s var(--opening-ease), transform-origin .42s var(--opening-ease); }
   .map-mark { animation: map-mark-in .33s var(--opening-ease) both; }
   @keyframes map-mark-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.8); } }
 }
@@ -293,8 +288,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .top-visit { padding: .35rem .5rem; font-size: .84rem; }
   .facts .fact-grid { grid-template-columns: repeat(2, 1fr); gap: .85rem 0; padding-block: 1.1rem; }
   .fact-grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
-  .complex-feature, .residence-heading, .place-heading, .plan-panel, .options, .place-grid, .sale-grid, .visit-inner, .footer-inner { grid-template-columns: minmax(0, 1fr); }
-  .options > figure img { aspect-ratio: 1.33; }
+  .complex-feature, .residence-heading, .place-heading, .plan-panel, .place-grid, .sale-grid, .visit-inner, .footer-inner { grid-template-columns: minmax(0, 1fr); }
   .development-grid { grid-template-columns: 1fr; }
   .development-grid > div { border-left: 0; border-top: 1px solid #58675a; padding: .75rem 0; }
   .development-grid > div:first-child { border-top: 0; }
@@ -408,7 +402,6 @@ h2 { font-size: clamp(2.2rem, 4.1vw, 4.15rem); }
   font-variant-numeric: lining-nums tabular-nums;
   font-weight: 500;
 }
-.image-credit { background: #202d27e5; }
 .residences { border-top: 1px solid var(--line); }
 .plan-stats, .availability-row { font-variant-numeric: tabular-nums; }
 .project-home { display: inline-block; margin-top: .5rem; }
@@ -798,6 +791,26 @@ html:has(.site-menu[open]) { overflow: hidden; }
 .gallery-tours .text-link { color: var(--white); border-bottom-color: var(--bright-line); }
 .gallery-tours .text-link:hover { border-color: var(--white); }
 .gallery-footer .fine { margin-top: .45rem; }
+.gallery-finishes { margin-top: 1.15rem; border-block: 1px solid #92a3996e; }
+.gallery-finishes summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding-block: .6rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 550;
+}
+.gallery-finishes summary::-webkit-details-marker { display: none; }
+.gallery-finishes summary span { color: #e2c591; font-size: 1.2rem; line-height: 1; }
+.gallery-finishes[open] summary span { transform: rotate(45deg); }
+.gallery-finish-content { padding-block: .55rem 1.2rem; }
+.gallery-finish-content dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .85rem 2rem; }
+.gallery-finish-content dt { font-weight: 600; }
+.gallery-finish-content dd { margin-top: .3rem; color: var(--light-sage); font-size: .9rem; }
+.gallery-finish-content .text-link { margin-top: .85rem; color: var(--white); }
 .room-picker { width: min(32rem, calc(100% - 1.8rem)); }
 .room-types { display: flex; gap: .5rem; margin-bottom: .9rem; }
 .room-types button {

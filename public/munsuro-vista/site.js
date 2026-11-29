@@ -4,6 +4,12 @@
     link.href = sources[link.dataset.source];
   });
 
+  function openLinkedFinishes() {
+    if (location.hash === '#options-title') document.getElementById('options-title').open = true;
+  }
+  openLinkedFinishes();
+  window.addEventListener('hashchange', openLinkedFinishes);
+
   const locationMap = document.querySelector('.place-map');
   const mapFilters = locationMap.querySelector('.map-filters');
   const mapSummary = locationMap.querySelector('.map-summary');
@@ -12,6 +18,7 @@
   const mapMarkers = [...mapHighlights.querySelectorAll('[data-map-mark]')];
 
   function showMapView(choice) {
+    locationMap.dataset.focus = choice.dataset.mapView;
     for (const button of mapChoices) button.setAttribute('aria-pressed', String(button === choice));
     for (const marker of mapMarkers) marker.hidden = marker.dataset.mapMark !== choice.dataset.mapView;
     mapSummary.textContent = choice.dataset.mapLabel;
