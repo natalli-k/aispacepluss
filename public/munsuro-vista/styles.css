@@ -77,7 +77,7 @@ h4 { font-size: 1.06rem; line-height: 1.4; font-weight: 550; }
 .fact-grid span { font-size: .875rem; color: var(--sage); }
 .fact-grid .unit { font-size: .55em; padding-left: .19em; }
 
-.interior-figure, .options > figure, .map-figure { position: relative; overflow: hidden; }
+.interior-figure, .options > figure { position: relative; overflow: hidden; }
 .text-link {
   color: inherit; background: none; display: inline-block; padding: .18rem 0;
   border: 0; border-bottom: 1px solid currentColor; text-decoration: none;
@@ -165,8 +165,41 @@ h4 { font-size: 1.06rem; line-height: 1.4; font-weight: 550; }
 
 .place { background: var(--pine); color: var(--white); }
 .place .eyebrow, .place .fine, .place-heading > p { color: var(--light-sage); }
-.place-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(1.4rem, 4.5vw, 4rem); align-items: center; }
+.place-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(1.4rem, 4.5vw, 4rem); align-items: start; }
+.map-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; margin-bottom: .75rem; }
+.map-filters button {
+  min-height: 2.75rem;
+  padding: .25rem;
+  border: 1px solid #a4b2a583;
+  background: transparent;
+  color: var(--white);
+  font-size: clamp(.8rem, 1.2vw, .98rem);
+}
+.map-filters button:hover { border-color: var(--white); }
+.map-filters button[aria-pressed="true"] { background: var(--paper); color: var(--pine); border-color: var(--paper); font-weight: 650; }
+.map-art { position: relative; }
 .map-figure img { width: 100%; height: auto; background: #e1e5dd; }
+.map-marks { position: absolute; inset: 0; pointer-events: none; }
+.map-mark {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 4.75%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid #273b2e;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff8df;
+}
+.map-site { width: 7.65%; border-color: #85234d; }
+.map-junction { width: 11.7%; }
+.map-river { width: 11.5%; aspect-ratio: 2.35; border-radius: .35rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .map-mark { animation: map-mark-in .33s var(--opening-ease) both; }
+  @keyframes map-mark-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.8); } }
+}
+.map-caption { margin-top: .35rem; color: var(--light-sage); font-size: .75rem; text-align: right; }
+.map-summary { min-height: 2.6rem; padding-top: .42rem; color: var(--paper); font-size: .9rem; }
 .place-facts dl > div { border-color: #58675a; }
 .place-facts dd { color: var(--light-sage); }
 .place-facts .fine { margin-top: .7rem; }

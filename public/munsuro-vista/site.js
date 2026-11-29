@@ -4,6 +4,28 @@
     link.href = sources[link.dataset.source];
   });
 
+  const locationMap = document.querySelector('.place-map');
+  const mapFilters = locationMap.querySelector('.map-filters');
+  const mapSummary = locationMap.querySelector('.map-summary');
+  const mapHighlights = locationMap.querySelector('.map-marks');
+  const mapChoices = [...mapFilters.querySelectorAll('[data-map-view]')];
+  const mapMarkers = [...mapHighlights.querySelectorAll('[data-map-mark]')];
+
+  function showMapView(choice) {
+    for (const button of mapChoices) button.setAttribute('aria-pressed', String(button === choice));
+    for (const marker of mapMarkers) marker.hidden = marker.dataset.mapMark !== choice.dataset.mapView;
+    mapSummary.textContent = choice.dataset.mapLabel;
+  }
+
+  mapFilters.addEventListener('click', event => {
+    const choice = event.target.closest('[data-map-view]');
+    if (choice) showMapView(choice);
+  });
+  showMapView(mapChoices[0]);
+  mapFilters.hidden = false;
+  mapSummary.hidden = false;
+  mapHighlights.hidden = false;
+
   const tabs = document.querySelector('.plan-tabs');
   const panel = document.querySelector('#plan-panel');
   const planImage = document.querySelector('#plan-image');

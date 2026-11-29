@@ -251,10 +251,32 @@
           <p>울산광역시 남구 무거동 1615-1번지 일원<br>무거삼호지구 11BL</p>
         </div>
         <div class="place-grid">
-          <figure class="map-figure">
-            <img src="assets/location.webp" loading="lazy" alt="무거동 사업지와 울산 남구 주변 생활권 위치 안내도">
-            <figcaption class="image-credit">공식 입지 안내 이미지</figcaption>
-          </figure>
+          <div class="place-map">
+            <div class="map-filters" role="group" aria-label="약도에서 볼 곳" hidden>
+              <button type="button" data-map-view="site" data-map-label="사업지 · 무거삼호지구 11BL" aria-pressed="true">현장</button>
+              <button type="button" data-map-view="transport" data-map-label="신복교차로 · 신복시외버스정류장 · 울산IC" aria-pressed="false">교통</button>
+              <button type="button" data-map-view="education" data-map-label="삼호중 · 울산제일고 · 울산대학교" aria-pressed="false">교육</button>
+              <button type="button" data-map-view="leisure" data-map-label="태화강 · 문수월드컵경기장" aria-pressed="false">여가</button>
+            </div>
+            <figure class="map-figure">
+              <div class="map-art">
+                <img src="assets/location.webp" width="620" height="420" loading="lazy" decoding="async" alt="무거동 사업지와 울산 남구 주변 생활권 위치 안내도">
+                <div class="map-marks" aria-hidden="true" hidden>
+                  <span class="map-mark map-site" data-map-mark="site" style="--x:72.4%; --y:57.8%"></span>
+                  <span class="map-mark map-junction" data-map-mark="transport" style="--x:40.8%; --y:36%" hidden></span>
+                  <span class="map-mark" data-map-mark="transport" style="--x:36.9%; --y:28%" hidden></span>
+                  <span class="map-mark" data-map-mark="transport" style="--x:28%; --y:36.2%" hidden></span>
+                  <span class="map-mark" data-map-mark="education" style="--x:54.7%; --y:44%" hidden></span>
+                  <span class="map-mark" data-map-mark="education" style="--x:63.9%; --y:66.4%" hidden></span>
+                  <span class="map-mark" data-map-mark="education" style="--x:28.1%; --y:64.8%" hidden></span>
+                  <span class="map-mark map-river" data-map-mark="leisure" style="--x:54%; --y:8.9%" hidden></span>
+                  <span class="map-mark" data-map-mark="leisure" style="--x:39.8%; --y:89.8%" hidden></span>
+                </div>
+              </div>
+              <figcaption class="map-caption">공식 입지 안내 이미지</figcaption>
+            </figure>
+            <p class="map-summary" role="status" hidden></p>
+          </div>
           <div class="place-facts">
             <h3>주변 환경</h3>
             <dl>
