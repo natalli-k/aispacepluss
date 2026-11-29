@@ -113,6 +113,23 @@ h4 { font-size: 1.06rem; line-height: 1.4; font-weight: 550; }
 .plan-figure figcaption { margin-top: .55rem; color: var(--sage); font-size: .875rem; }
 .plan-figure.plan-unavailable { min-height: 14rem; padding: 2.3rem; display: grid; place-items: center; background: #eeefe8; }
 .plan-figure.plan-unavailable figcaption { font-size: 1rem; max-width: 16em; }
+.plan-build { margin: 0; }
+.plan-build-art {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #eeebdf;
+}
+.plan-build-art img, .plan-build-art video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.plan-build-art video { opacity: 0; }
+.plan-build-art .is-frame-ready { opacity: 1; }
+.plan-build-control { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .8rem; align-items: center; margin-top: .55rem; }
+.plan-build-control span { color: var(--sage); font-size: .8rem; }
+.plan-build-range { width: 100%; min-height: 2.75rem; margin: 0; accent-color: var(--pine); cursor: ew-resize; }
+.plan-build-range:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+.plan-build figcaption { color: var(--sage); font-size: .83rem; line-height: 1.5; }
+.plan-build figcaption a { margin-left: .45rem; }
+@media (max-width: 650px) { .plan-build-art { aspect-ratio: 6 / 5; } }
 .plan-detail h3 { margin-top: .7rem; }
 .plan-detail > p:not(.eyebrow) { color: var(--sage); margin-top: .8rem; }
 .plan-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.4rem 0; border-block: 1px solid var(--line); }

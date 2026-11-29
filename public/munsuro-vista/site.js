@@ -7,8 +7,13 @@
   const tabs = document.querySelector('.plan-tabs');
   const panel = document.querySelector('#plan-panel');
   const planImage = document.querySelector('#plan-image');
+  const planFigure = planImage.closest('figure');
   const planCaption = document.querySelector('#plan-caption');
   const planViews = document.querySelector('.plan-views');
+  const buildChoice = planViews.querySelector('[data-view="build"]');
+  const planBuild = document.querySelector('.plan-build');
+  const buildRange = planBuild.querySelector('.plan-build-range');
+  const buildPlayer = window.createPlanFramePlayer?.(planBuild.querySelector('video'));
   const planOptions = document.querySelector('.plan-options');
   const planSheet = document.querySelector('#plan-sheet');
   const planTour = document.querySelector('.plan-tour');
@@ -20,11 +25,16 @@
   function renderPlanImage() {
     const hasPlan = Boolean(selectedPlan.asset);
     const isFlat = hasPlan && preferredView === 'flat';
+    const hasBuild = Boolean(buildPlayer && selectedPlan.id === '84a');
+    const isBuild = hasBuild && preferredView === 'build';
     planImage.hidden = !hasPlan;
+    planFigure.hidden = isBuild;
+    planBuild.hidden = !isBuild;
+    buildChoice.hidden = !hasBuild;
     planViews.hidden = !hasPlan;
     planOptions.hidden = !isFlat;
     planSheet.hidden = !hasPlan;
-    panel.querySelector('.plan-figure').classList.toggle('plan-unavailable', !hasPlan);
+    planFigure.classList.toggle('plan-unavailable', !hasPlan);
     for (const button of planViews.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.view === preferredView));
     }
@@ -35,6 +45,11 @@
 
     const label = selectedPlan.id === '68a' ? '68㎡ 공통 대표형' : selectedPlan.name;
     planSheet.href = 'assets/plan-' + selectedPlan.optionStem + '-sheet.webp';
+    if (isBuild) {
+      buildPlayer.seek(Number(buildRange.value) / 100);
+      buildPlayer.load();
+      return;
+    }
     if (isFlat) {
       planImage.src = 'assets/plan-' + selectedPlan.optionStem + '-option-' + optionIndex + '.webp';
       planImage.alt = label + ' ' + optionLabels[optionIndex] + ' 평면도';
@@ -50,8 +65,12 @@
     const button = event.target.closest('button[data-view]');
     if (!button) return;
     preferredView = button.dataset.view;
+    if (preferredView === 'build' || new URLSearchParams(location.search).get('view') === 'build') {
+      history.replaceState(history.state, '', planUrl(selectedPlan.id));
+    }
     renderPlanImage();
   });
+  buildRange.addEventListener('input', () => buildPlayer?.seek(Number(buildRange.value) / 100));
 
   function resetPlanOptions() {
     planOptions.replaceChildren();
@@ -85,12 +104,15 @@
   function planUrl(id) {
     const url = new URL(window.location.href);
     url.searchParams.set('plan', id);
+    if (id === '84a' && preferredView === 'build') url.searchParams.set('view', 'build');
+    else if (url.searchParams.get('view') === 'build') url.searchParams.delete('view');
     return url;
   }
 
   function selectPlan(id, { updateUrl = false } = {}) {
     const plan = plans.find(item => item.id === id) ?? plans.find(item => item.id === '84a');
     id = plan.id;
+    if (preferredView === 'build' && (id !== '84a' || !buildPlayer)) preferredView = 'iso';
     if (updateUrl) history.replaceState(history.state, '', planUrl(id));
     selectedPlan = plan;
     planTour.hidden = !tours[plan.name];
@@ -128,7 +150,10 @@
     buttons[next].focus();
   });
   function selectPlanFromLocation() {
-    selectPlan(new URLSearchParams(window.location.search).get('plan'));
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view') === 'build') preferredView = 'build';
+    else if (preferredView === 'build') preferredView = 'iso';
+    selectPlan(params.get('plan'));
   }
   selectPlanFromLocation();
   window.addEventListener('popstate', selectPlanFromLocation);
