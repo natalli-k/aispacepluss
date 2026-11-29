@@ -627,7 +627,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
 .film-visual img, .film-visual video { object-fit: cover; }
 .film-visual video { opacity: 0; transition: opacity .55s var(--opening-ease); }
 .film-scene[data-video="ready"] video { opacity: 1; }
-.film-visual:not(.complex-visual)::after {
+.film-visual::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -635,6 +635,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
   background: linear-gradient(0deg, #0b1611f2 0, #0b16114a 33%, transparent 68%),
               linear-gradient(86deg, #0b161139, transparent 66%);
 }
+.complex-visual::after { content: none; }
 .hero-visual::after {
   background: radial-gradient(ellipse 56rem 32rem at 0 0, #111911c7, #151c145e 60%, transparent 100%),
               linear-gradient(0deg, #101913a6, transparent 28%);

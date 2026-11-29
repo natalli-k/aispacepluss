@@ -21,16 +21,16 @@
       "id": "bunyang",
       "label": "건설·분양",
       "title": "문수로 비스타 더파크 분양 시안",
-      "text": "제공된 도면을 바탕으로 분양 웹, 광고 영상, 견본주택 체험을 구성한 작업입니다.",
+      "text": "단지 영상과 스크롤에 따라 입체로 바뀌는 84A 평면을 한 페이지에 담았습니다.",
       "image": "/web/construction/munsuro-opening-landscape.webp",
-      "alt": "문수로 84B 견본주택의 거실에서 정원과 단지 전경으로 이어지는 분양 제작 시안",
+      "alt": "문수로 비스타 더파크 84B 견본주택의 낮 거실",
       "video": {
         "src": "/web/construction/munsuro-opening-landscape.mp4",
         "mobile": "/web/construction/munsuro-opening-portrait.mp4",
         "mobileImage": "/web/construction/munsuro-opening-portrait.webp"
       },
-      "url": "/web/construction/",
-      "cta": "문수로 분양 시안 보기"
+      "url": "/munsuro-vista/",
+      "cta": "문수로 분양 페이지 보기"
     }
   ],
   "services": [
