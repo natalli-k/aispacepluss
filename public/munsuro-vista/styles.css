@@ -525,9 +525,10 @@ html:has(.site-menu[open]) { overflow: hidden; }
 .topbar .top-visit, .topbar .menu-button { color: inherit; border-color: #f3f0e66b; }
 .topbar .top-visit:hover, .topbar .menu-button:hover { background: #ffffff18; }
 
-.opening-sequence { --opening-progress: 0; isolation: isolate; }
+.opening-sequence { --opening-progress: 0; --scene-overlap: clamp(3rem, 10svh, 6rem); isolation: isolate; }
 .opening-sequence .complex { position: relative; z-index: 1; }
-.complex-detail { display: flow-root; background: var(--paper); }
+.residence-intro { position: relative; z-index: 2; }
+.complex-detail { display: flow-root; border-top: 1px solid var(--line); background: var(--paper); }
 .hero { overflow: clip; scroll-margin-top: 0; }
 .hero, .film-scene { color: var(--white); background: #161e1a; }
 .film-scene {
@@ -559,11 +560,12 @@ html:has(.site-menu[open]) { overflow: hidden; }
       --feather: calc(max(0, 1 - 1.25 * var(--opening-progress)) * 18%);
       mask-image: linear-gradient(to bottom, transparent, black var(--feather));
     }
-    .vista-motion .opening-sequence .complex { --garden-overlap: clamp(3rem, 10svh, 6rem); }
-    .vista-motion .complex-scene .film-visual { height: calc(100% + var(--garden-overlap)); }
-    .vista-motion .complex-scene .film-caption { transform: translateY(calc(-1 * var(--garden-overlap))); }
-    .vista-motion .opening-sequence .garden-scene { background: transparent; }
-    .vista-motion .garden-scene .film-visual { mask-image: linear-gradient(to bottom, transparent, black var(--garden-overlap)); }
+    .vista-motion .opening-sequence :is(.complex-scene, .garden-scene) .film-visual { height: calc(100% + var(--scene-overlap)); }
+    .vista-motion .opening-sequence :is(.complex-scene, .garden-scene) .film-caption { transform: translateY(calc(-1 * var(--scene-overlap))); }
+    .vista-motion .opening-sequence :is(.garden-scene, .residence-scene) { background: transparent; }
+    .vista-motion .opening-sequence :is(.garden-scene, .residence-scene) .film-visual {
+      mask-image: linear-gradient(to bottom, transparent, black var(--scene-overlap));
+    }
     .vista-motion .hero-visual picture,
     .vista-motion .hero-visual video { transform: scale(calc(1 + .045 * var(--opening-progress))); }
     .vista-motion .hero-copy { transform: translateY(calc(-1.1rem * var(--opening-progress))); opacity: calc(1 - .65 * var(--opening-progress)); }
@@ -653,10 +655,12 @@ html:has(.site-menu[open]) { overflow: hidden; }
 .complex-scene img { object-position: 50% 56%; }
 .opening-sequence .garden-scene { min-height: clamp(29rem, 78svh, 53rem); }
 .garden-scene img { object-position: 58% 48%; }
+.garden-info { margin-top: .75rem; }
 .vista-motion :is(.complex-scene, .garden-scene) img {
   transform: translateY(calc((var(--scene-progress, .5) - .5) * 9%)) scale(1.1);
 }
 .complex-detail .amenities { padding-block: clamp(2.3rem, 5.6vw, 5rem); }
+.complex-detail h2 { font-size: clamp(1.65rem, 3vw, 2.75rem); }
 @media (min-width: 761px) {
   .complex-detail .amenities dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
   .complex-detail .amenities dl > div { grid-template-columns: 1fr; gap: .38rem; }
