@@ -65,21 +65,10 @@
     const video = planning.querySelector('.plan-scroll-video');
     const events = new AbortController();
     const { signal } = events;
-    const frameInterval = 1 / 24;
-    let progress = 0;
-
-    function renderFrame() {
-      if (video.readyState < 2 || video.seeking) return;
-      const time = Math.max(0, video.duration - frameInterval) * progress;
-      if (Math.abs(video.currentTime - time) >= frameInterval) video.currentTime = time;
-      else video.classList.add('is-frame-ready');
-    }
-
-    function loadFrames() {
-      if (video.hasAttribute('src')) return;
-      video.preload = 'auto';
-      video.src = video.dataset.src;
-    }
+    const player = window.createPlanFramePlayer(video, () => {
+      dispose();
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    });
 
     planning.classList.add('has-scroll-sequence');
     const sequence = ScrollTrigger.create({
@@ -87,21 +76,20 @@
       trigger: planning,
       start: () => `top+=${parseFloat(getComputedStyle(planning).paddingTop) - header.offsetHeight} top`,
       end: () => '+=' + parseFloat(getComputedStyle(planning, '::after').height),
-      onUpdate(self) {
-        progress = self.progress;
+      onUpdate({ progress }) {
         planning.style.setProperty('--plan-progress', progress);
-        renderFrame();
+        player.seek(progress);
       }
     });
 
     const nearPlan = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
-      loadFrames();
+      player.load();
       nearPlan.disconnect();
     }, { rootMargin: '380px 0px' });
     nearPlan.observe(planning);
     function loadLinkedPlan() {
-      if (location.hash === '#planning') loadFrames();
+      if (location.hash === '#planning') player.load();
     }
 
     function dispose() {
@@ -110,19 +98,9 @@
       sequence.kill();
       planning.classList.remove('has-scroll-sequence');
       planning.style.removeProperty('--plan-progress');
-      video.classList.remove('is-frame-ready');
-      if (!video.hasAttribute('src')) return;
-      video.removeAttribute('src');
-      video.preload = 'none';
-      video.load();
+      player.dispose();
     }
 
-    video.addEventListener('loadeddata', renderFrame, { signal });
-    video.addEventListener('seeked', renderFrame, { signal });
-    video.addEventListener('error', () => {
-      dispose();
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-    }, { signal });
     window.addEventListener('hashchange', loadLinkedPlan, { signal });
     loadLinkedPlan();
     return dispose;
@@ -158,7 +136,7 @@
       }, .6);
     }
 
-    const disposePlan = conditions.tallViewport && !navigator.connection?.saveData
+    const disposePlan = conditions.tallViewport && !navigator.connection?.saveData && window.createPlanFramePlayer
       ? enablePlanSequence(planning) : undefined;
 
     gsap.from(marketing.querySelector('.marketing-visual img'), {

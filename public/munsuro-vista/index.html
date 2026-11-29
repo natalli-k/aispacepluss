@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <script defer src="project.js"></script>
+  <script defer src="/web/construction/plan-frame-player.js"></script>
   <script defer src="site.js"></script>
   <script defer src="motion.js"></script>
 </head>
@@ -128,10 +129,23 @@
             <div class="plan-views" role="group" aria-label="평면 보기 방식">
               <button type="button" data-view="iso" aria-pressed="true">입체도</button>
               <button type="button" data-view="flat" aria-pressed="false">평면 옵션</button>
+              <button type="button" data-view="build" aria-pressed="false" hidden>입체로 올리기</button>
             </div>
             <figure class="plan-figure">
               <img id="plan-image" src="assets/plan-84a.webp" alt="84A 확장형 입체도">
               <figcaption id="plan-caption" aria-live="polite">84A · 확장형 참고 이미지</figcaption>
+            </figure>
+            <figure class="plan-build" hidden>
+              <div class="plan-build-art">
+                <img src="/web/construction/munsuro-84a-plan-lift.webp" width="1600" height="900" loading="lazy" decoding="async" alt="문수로 84A 기본형 평면">
+                <video muted playsinline preload="none" data-src="/web/construction/munsuro-84a-plan-scroll.mp4" aria-hidden="true"></video>
+              </div>
+              <div class="plan-build-control">
+                <span aria-hidden="true">평면</span>
+                <input class="plan-build-range" type="range" min="0" max="100" value="0" aria-label="평면에서 입체까지 조절">
+                <span aria-hidden="true">입체</span>
+              </div>
+              <figcaption>84A 기본형 · 제공 평면도 기반 입체 시각화 <a class="text-link" href="/web/construction/munsuro-84a-plan-lift.mp4">전체 영상</a></figcaption>
             </figure>
             <div class="plan-options" role="group" aria-label="확장 옵션" hidden></div>
           </div>
