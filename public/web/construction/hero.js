@@ -12,11 +12,19 @@
   ];
   const { gsap, ScrollTrigger } = window;
   const menu = document.querySelector('.mobile-menu');
+  const header = document.querySelector('.header');
   let current = 0;
   let rotation;
   let motionEnabled = false;
   let playing = true;
   let heroVisible = true;
+
+  function syncHeaderTone() {
+    header.classList.toggle('is-over-hero', window.scrollY < hero.offsetHeight - header.offsetHeight);
+  }
+  window.addEventListener('scroll', syncHeaderTone, { passive: true });
+  window.addEventListener('resize', syncHeaderTone, { passive: true });
+  syncHeaderTone();
 
   menu.addEventListener('click', event => {
     if (event.target.closest('a')) menu.open = false;
@@ -79,7 +87,6 @@
   gsap.registerPlugin(ScrollTrigger);
   document.addEventListener('visibilitychange', syncRotation);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const header = document.querySelector('.header');
     const planning = document.querySelector('.planning-media');
     const production = document.querySelector('#production');
     const flow = document.querySelector('.flow-graphic');

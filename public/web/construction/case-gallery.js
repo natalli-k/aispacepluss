@@ -69,4 +69,36 @@
   reflectSelection(0);
   tabList.hidden = false;
   gallery.classList.add('is-interactive');
+
+  const showroom = document.querySelector('.showroom-dialog');
+  const showroomLink = gallery.querySelector('[data-showroom]');
+  const tours = window.project?.tours;
+  if (typeof showroom?.showModal !== 'function' || !tours?.['84A'] || !tours?.['84B']) return;
+
+  const showroomFrame = showroom.querySelector('iframe');
+  const externalTour = showroom.querySelector('.showroom-external');
+  const tourChoices = [...showroom.querySelectorAll('[data-showroom-type]')];
+
+  function selectTour(type) {
+    showroomFrame.title = `문수로 ${type} 360° 견본주택`;
+    if (showroomFrame.getAttribute('src') !== tours[type]) showroomFrame.src = tours[type];
+    externalTour.href = tours[type];
+    for (const choice of tourChoices) {
+      choice.setAttribute('aria-pressed', String(choice.dataset.showroomType === type));
+    }
+  }
+
+  showroomLink.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showroom.showModal();
+    selectTour('84A');
+  });
+  for (const choice of tourChoices) {
+    choice.addEventListener('click', () => selectTour(choice.dataset.showroomType));
+  }
+  showroom.addEventListener('close', () => {
+    showroomFrame.removeAttribute('src');
+    showroomLink.focus({ preventScroll: true });
+  });
 })();
