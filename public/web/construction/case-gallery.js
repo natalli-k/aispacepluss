@@ -10,6 +10,10 @@
   const speed = () => reducedMotion.matches ? 0 : 300;
   let carousel;
 
+  function refreshScroll() {
+    requestAnimationFrame(() => window.ScrollTrigger?.refresh());
+  }
+
   function reflectSelection(index) {
     if (panels[index] !== filmPanel) film.pause();
     for (const [position, tab] of tabs.entries()) {
@@ -30,7 +34,7 @@
   function showPanel(index) {
     if (carousel) carousel.slideTo(index, speed());
     reflectSelection(index);
-    if (!carousel) window.ScrollTrigger?.refresh(true);
+    if (!carousel) refreshScroll();
   }
 
   for (const [index, tab] of tabs.entries()) {
@@ -65,7 +69,7 @@
       a11y: { enabled: false }
     });
     carousel.on('slideChange', () => reflectSelection(carousel.activeIndex));
-    carousel.on('slideChangeTransitionEnd', () => window.ScrollTrigger?.refresh(true));
+    carousel.on('slideChangeTransitionEnd', refreshScroll);
     reducedMotion.addEventListener('change', () => { carousel.params.speed = speed(); });
   }
   reflectSelection(0);
@@ -102,6 +106,6 @@
   showroom.addEventListener('close', () => {
     showroomFrame.removeAttribute('src');
     showroomLink.focus({ preventScroll: true });
-    window.ScrollTrigger?.refresh(true);
+    refreshScroll();
   });
 })();
