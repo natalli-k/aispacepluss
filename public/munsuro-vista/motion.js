@@ -114,6 +114,7 @@
     const bounds = complex.getBoundingClientRect();
     const visibleHeight = Math.min(opening.bottom, bounds.top, innerHeight) - Math.max(0, opening.top);
     const visible = visibleHeight >= Math.min(opening.height, innerHeight) * .34;
+    topbar.classList.toggle('is-over-opening', visible);
     if (visible !== openingMedia.visible) {
       openingMedia.visible = visible;
       syncPlayback(openingMedia);
