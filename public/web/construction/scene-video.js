@@ -14,6 +14,31 @@
   const [opening, reel] = scenes;
   let openingCutoff;
 
+  try {
+    const savedPosition = sessionStorage.getItem('construction-film-handoff');
+    sessionStorage.removeItem('construction-film-handoff');
+    const handoff = JSON.parse(savedPosition);
+    const age = Date.now() - handoff?.savedAt;
+    if (!reducedMotion.matches && !location.hash && age >= 0 && age < 15000 && Number.isFinite(handoff.time) && handoff.time > 0) {
+      opening.video.addEventListener('loadedmetadata', () => {
+        if (opening.video.currentSrc !== handoff.source) return;
+        opening.video.currentTime = Math.min(handoff.time, Math.max(0, opening.video.duration - .15));
+      }, { once: true });
+      const { top, bottom } = handoff;
+      if (Number.isFinite(top) && Number.isFinite(bottom) && top >= 0 && bottom >= 0 && top + bottom < 1) {
+        opening.video.addEventListener('playing', () => {
+          if (opening.video.currentSrc !== handoff.source || reducedMotion.matches) return;
+          opening.element.querySelector('.hero-scenes').animate?.([
+            { clipPath: `inset(${top * 100}% 0 ${bottom * 100}% 0)` },
+            { clipPath: 'inset(0)' }
+          ], { duration: 460, easing: 'cubic-bezier(.22, .68, .28, 1)' });
+        }, { once: true });
+      }
+    }
+  } catch {
+    // A direct visit can use the opening without a stored position.
+  }
+
   const posterObserver = new IntersectionObserver((entries, observer) => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;
