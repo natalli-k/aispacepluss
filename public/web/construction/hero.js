@@ -1,82 +1,124 @@
 (() => {
   const hero = document.querySelector('.hero');
-  const stage = hero.querySelector('.hero-stage');
   const controls = hero.querySelector('.scene-controls');
   const slides = [...hero.querySelectorAll('.hero-shot')];
   const choices = [...controls.querySelectorAll('[data-scene]')];
+  const play = controls.querySelector('.scene-play');
   const credit = hero.querySelector('.hero-credit');
   const credits = [
     '문수로 비스타 더파크 단지 CG',
     '문수로 비스타 더파크 조경 이미지',
     '문수로 비스타 더파크 84A 견본주택'
   ];
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const { gsap, ScrollTrigger } = window;
   let current = 0;
-  let frame = 0;
-  let previousProgress = -1;
-  const clamp = value => Math.min(1, Math.max(0, value));
-  const fade = value => {
-    const progress = clamp(value);
-    return progress * progress * (3 - 2 * progress);
-  };
+  let rotation;
+  let motionEnabled = false;
+  let playing = true;
+  let heroVisible = true;
 
-  function select(index) {
+  function select(index, animate) {
     if (index === current) return;
-    slides[current].classList.remove('is-current');
+    const previous = slides[current];
+    const next = slides[index];
+    previous.classList.remove('is-current');
     choices[current].setAttribute('aria-pressed', 'false');
     current = index;
-    slides[current].classList.add('is-current');
+    next.classList.add('is-current');
     choices[current].setAttribute('aria-pressed', 'true');
     credit.textContent = credits[current];
-  }
 
-  function scrollDistance() {
-    return hero.offsetHeight - stage.offsetHeight;
-  }
-
-  function renderScroll() {
-    frame = 0;
-    if (reducedMotion.matches) return;
-    const distance = scrollDistance();
-    if (distance <= 0) return;
-    const progress = clamp(-hero.getBoundingClientRect().top / distance);
-    if (progress === previousProgress) return;
-    previousProgress = progress;
-    stage.style.setProperty('--story-progress', progress.toFixed(4));
-    stage.style.setProperty('--story-position', (progress * 100).toFixed(2) + '%');
-    slides[1].style.setProperty('--shot-opacity', fade(progress / .48).toFixed(4));
-    slides[2].style.setProperty('--shot-opacity', fade((progress - .5) / .48).toFixed(4));
-    select(Math.round(progress * (slides.length - 1)));
-  }
-
-  function queueRender() {
-    if (!frame && !reducedMotion.matches) frame = requestAnimationFrame(renderScroll);
-  }
-
-  function applyMotionPreference() {
-    hero.classList.toggle('has-scroll-story', !reducedMotion.matches);
-    previousProgress = -1;
-    queueRender();
-  }
-
-  for (const button of choices) {
-    button.addEventListener('click', () => {
-      const index = Number(button.dataset.scene);
-      if (reducedMotion.matches) {
-        select(index);
-        return;
-      }
-      const start = window.scrollY + hero.getBoundingClientRect().top;
-      window.scrollTo({
-        top: start + scrollDistance() * index / (slides.length - 1),
-        behavior: 'instant'
-      });
-      queueRender();
+    if (!animate) return;
+    gsap.killTweensOf(slides);
+    gsap.set(slides, { opacity: 0, zIndex: 0 });
+    gsap.set(previous, { opacity: 1, zIndex: 1 });
+    gsap.set(next, { zIndex: 2 });
+    gsap.to(next, {
+      opacity: 1,
+      duration: .85,
+      ease: 'power2.inOut',
+      onComplete: () => gsap.set(previous, { opacity: 0 })
     });
   }
-  window.addEventListener('scroll', queueRender, { passive: true });
-  window.addEventListener('resize', queueRender, { passive: true });
-  reducedMotion.addEventListener('change', applyMotionPreference);
+
+  function syncRotation() {
+    rotation?.kill();
+    play.dataset.playing = String(playing);
+    play.setAttribute('aria-label', playing ? '장면 자동 전환 정지' : '장면 자동 전환 시작');
+    if (!motionEnabled || !playing || !heroVisible || document.hidden) return;
+    rotation = gsap.delayedCall(5.6, () => {
+      select((current + 1) % slides.length, true);
+      syncRotation();
+    });
+  }
+
+  for (const [index, choice] of choices.entries()) {
+    choice.addEventListener('click', () => {
+      playing = false;
+      select(index, motionEnabled);
+      syncRotation();
+    });
+  }
+  play.addEventListener('click', () => {
+    playing = !playing;
+    syncRotation();
+  });
   controls.hidden = false;
-  applyMotionPreference();
+  if (!gsap || !ScrollTrigger) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+  document.addEventListener('visibilitychange', syncRotation);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const header = document.querySelector('.header');
+    const planning = document.querySelector('.planning-figure');
+    const production = document.querySelector('#production');
+    hero.classList.add('is-presentation');
+    motionEnabled = true;
+    play.hidden = false;
+    heroVisible = window.scrollY < hero.offsetHeight * .86;
+    syncRotation();
+    gsap.timeline({
+      scrollTrigger: {
+        id: 'construction-opening',
+        trigger: hero,
+        start: 0,
+        end: () => hero.offsetHeight,
+        scrub: true,
+        invalidateOnRefresh: true,
+        onUpdate: ({ progress }) => {
+          const visible = progress < .86;
+          if (visible === heroVisible) return;
+          heroVisible = visible;
+          syncRotation();
+        }
+      }
+    })
+      .to('.hero-scenes', { scale: 1.05, opacity: .78, ease: 'none' }, 0)
+      .to('.hero-inner', { yPercent: -6, opacity: .26, ease: 'none' }, 0);
+
+    gsap.from(planning, {
+      y: 24,
+      opacity: .76,
+      ease: 'none',
+      scrollTrigger: { trigger: planning, start: 'top 96%', end: 'top 54%', scrub: true }
+    });
+
+    ScrollTrigger.create({
+      start: 0,
+      end: 'max',
+      onUpdate: trigger => {
+        header.classList.toggle('is-scrolled-away', trigger.direction > 0 && window.scrollY >= production.offsetTop);
+      }
+    });
+
+    return () => {
+      motionEnabled = false;
+      play.hidden = true;
+      syncRotation();
+      gsap.killTweensOf(slides);
+      gsap.set(slides, { clearProps: 'opacity,zIndex' });
+      hero.classList.remove('is-presentation');
+      header.classList.remove('is-scrolled-away');
+    };
+  });
 })();

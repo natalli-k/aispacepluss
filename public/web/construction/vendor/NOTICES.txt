@@ -1,0 +1,7 @@
+GSAP and ScrollTrigger 3.14.1
+Upstream package: https://www.npmjs.com/package/gsap/v/3.14.1
+Standard license: https://gsap.com/standard-license/
+
+Swiper 12.1.0
+Upstream package: https://www.npmjs.com/package/swiper/v/12.1.0
+MIT license: LICENSE-Swiper.txt
