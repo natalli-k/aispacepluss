@@ -9,6 +9,7 @@
   <title>제조 AX | 공간더하기</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/ax/style.css">
+  <script src="/ax/film-playback.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#core">본문 바로가기</a>
@@ -57,6 +58,31 @@
         </ol>
       </section>
     </div>
+
+    <section id="ax-videos" class="section wrap film-grid" aria-label="제조 AX 영상">
+      <figure class="ax-film">
+        <video id="service-film" controls playsinline preload="none" poster="/ax/service-film.webp" width="854" height="480" aria-labelledby="service-film-caption">
+          <source src="/ax/service-film.mp4" type="video/mp4">
+          <track kind="captions" src="/ax/service-film.ko.vtt" srclang="ko" label="한국어">
+          <a href="/ax/service-film.mp4">제조 AX 서비스 소개 영상 열기</a>
+        </video>
+        <figcaption class="film-caption">
+          <span id="service-film-caption">제조 AX 서비스 소개 · 23초 · AI 배우로 연출한 예시</span>
+          <button type="button" aria-controls="service-film" aria-describedby="service-film-caption" hidden>소리 켜고 재생</button>
+        </figcaption>
+      </figure>
+      <figure class="ax-film" id="ax-process">
+        <video id="process-film" controls playsinline preload="none" poster="/ax/process-film.webp" width="1920" height="1080" aria-labelledby="process-film-caption">
+          <source src="/ax/process-film.mp4" type="video/mp4">
+          <track kind="captions" src="/ax/process-film.ko.vtt" srclang="ko" label="한국어">
+          <a href="/ax/process-film.mp4">제조 AX 도입 절차 영상 열기</a>
+        </video>
+        <figcaption class="film-caption">
+          <span id="process-film-caption">제조 AX 도입 절차 · 17초 · 생산일보 예시</span>
+          <button type="button" aria-controls="process-film" aria-describedby="process-film-caption" hidden>소리 켜고 재생</button>
+        </figcaption>
+      </figure>
+    </section>
 
     <section id="history" class="section wrap demo-grid" aria-labelledby="demo-title">
       <div class="section-heading">
