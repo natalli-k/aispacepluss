@@ -24,6 +24,11 @@
       "slug": "local",
       "title": "동네 가게 마케팅",
       "github": null
+    },
+    {
+      "slug": "ax",
+      "title": "제조 AX",
+      "github": "droid37"
     }
   ]
 }
