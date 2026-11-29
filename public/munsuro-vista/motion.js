@@ -6,6 +6,7 @@
   const stage = hero.querySelector('.hero-stage');
   const video = hero.querySelector('.hero-video');
   const play = hero.querySelector('.hero-playback');
+  const timeline = hero.querySelector('.hero-timeline');
   const film = document.querySelector('#film-dialog');
   const topbar = document.querySelector('.topbar');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -59,6 +60,11 @@
   });
   ['play', 'pause'].forEach(name => video.addEventListener(name, reflectVideoState));
   video.addEventListener('playing', () => { stage.dataset.video = 'ready'; });
+  video.addEventListener('timeupdate', () => {
+    if (Number.isFinite(video.duration) && video.duration > 0) {
+      timeline.style.setProperty('--film-progress', String(video.currentTime / video.duration));
+    }
+  });
   video.addEventListener('error', () => {
     delete stage.dataset.video;
     video.removeAttribute('src');
