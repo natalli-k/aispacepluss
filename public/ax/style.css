@@ -33,7 +33,7 @@ nav a:hover, .footer a:hover { text-decoration: underline; }
 .hero-grid { display: grid; grid-template-columns: 1fr minmax(0, .8fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3.5rem, 8vw, 7.5rem); }
 .eyebrow { color: #a9c8b6; font-size: .9rem; font-weight: 750; letter-spacing: .08em; }
 h1, h2, h3, dt, strong { line-height: 1.27; letter-spacing: -.04em; word-break: keep-all; }
-h1 { margin-block: .9rem 1.4rem; font-size: clamp(2.7rem, 5.7vw, 5.4rem); font-weight: 710; line-height: 1.13; }
+h1 { margin-block: .9rem 1.4rem; font-size: clamp(2.7rem, 4.9vw, 4.4rem); font-weight: 710; line-height: 1.13; }
 .intro { max-width: 28rem; color: var(--on-dark); font-size: clamp(1rem, 1.45vw, 1.2rem); word-break: keep-all; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.35rem; margin-top: 1.8rem; }
 .button { display: inline-flex; min-height: 2.9rem; align-items: center; justify-content: center; padding: .7rem 1.15rem; font-size: .94rem; font-weight: 750; text-decoration: none; white-space: nowrap; }
