@@ -4,8 +4,21 @@
   "title": "영상제작",
   "symbol": "▶",
   "tagline": "제품 사용 데모, 브랜드·공간 영상, 채널별 숏폼을 제작합니다.",
-  "points": ["제품·서비스 데모", "브랜드·공간 영상", "숏폼 편집"],
-  "cases": [],
+  "points": [
+    "제품·서비스 데모",
+    "브랜드·공간 영상",
+    "숏폼 편집"
+  ],
+  "cases": [
+    {
+      "label": "문수로 비스타 더파크 영상 시안",
+      "url": "/web/construction/#case-film"
+    },
+    {
+      "label": "DIZITAL KIDZ 〈너의 숨결〉",
+      "url": "/video/#your-breath"
+    }
+  ],
   "services": [
     {
       "name": "제품 데모 영상",
