@@ -1,15 +1,19 @@
 {
   "slug": "web",
-  "published": false,
+  "published": true,
   "order": 2,
   "title": "웹·분양 페이지",
   "symbol": "⊞",
-  "tagline": "홈페이지와 업무 공간을 함께 기획하고 다듬으며, 팀이 지속적으로 사용할 수 있는 형태를 찾아갑니다.",
-  "points": [],
+  "tagline": "도면과 현장 자료를 바탕으로 분양 웹과 3D 견본주택을 제작합니다.",
+  "points": [
+    "스크롤에 따라 입체로 바뀌는 평면",
+    "360도 견본주택과 단지 영상",
+    "현장별 분양 안내 페이지"
+  ],
   "cases": [
     {
-      "label": "건설·분양 서비스",
-      "url": "/web/construction/"
+      "label": "문수로 비스타 더파크 제작 시안",
+      "url": "/munsuro-vista/"
     },
     {
       "label": "Tindica · KIKAE",
@@ -35,16 +39,14 @@
   ],
   "services": [
     {
-      "name": "",
-      "detail": ""
-    }
-  ],
-  "history": [
+      "name": "분양 웹",
+      "detail": "단지 영상과 평면, 공급 안내를 한 페이지에 구성합니다."
+    },
     {
-      "period": "",
-      "title": "",
-      "detail": ""
+      "name": "3D 견본주택",
+      "detail": "평면과 공간을 웹에서 살펴볼 수 있도록 제작합니다."
     }
   ],
-  "direction": ""
+  "history": [],
+  "direction": "도면과 보유 자료를 확인해 먼저 보여줄 공간과 웹 제작 범위를 정합니다."
 }
