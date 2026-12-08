@@ -1,4 +1,5 @@
-import { filmDialog } from './film-player.js?v=2';
+import { localize } from './locale.js?v=1';
+import { filmDialog } from './film-player.js?v=3';
 
 const gallery = document.querySelector('[data-showcase]');
 
@@ -43,7 +44,7 @@ function setupShowcase(gallery) {
 
   function updatePlayButton() {
     playback.toggleAttribute('data-active', motionEnabled);
-    playback.setAttribute('aria-label', motionEnabled ? '영상 일시정지' : '영상 재생');
+    playback.setAttribute('aria-label', localize(motionEnabled ? '영상 일시정지' : '영상 재생'));
   }
 
   function syncPlayback() {
@@ -164,7 +165,7 @@ function setupShowcase(gallery) {
     gallery.removeAttribute('data-video-ready');
     selected = index;
     image.src = next.src;
-    caption.textContent = slides[index].title;
+    caption.textContent = localize(slides[index].title);
     caption.href = slides[index].href;
     if (slides[index].captions) caption.dataset.filmCaptions = slides[index].captions;
     else delete caption.dataset.filmCaptions;

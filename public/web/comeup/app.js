@@ -1,3 +1,5 @@
+import { localize } from './locale.js?v=1';
+
 // Page behaviour: process demo state machine (View Transitions) and track deep links.
 // Everything here is progressive: the HTML already shows the finished step of the
 // first example, real links and final numbers.
@@ -133,9 +135,9 @@ function initDemo(stage) {
       const row = document.createElement('div');
       row.style.setProperty('--f', String(i));
       const dt = document.createElement('dt');
-      dt.textContent = k;
+      dt.textContent = localize(k);
       const dd = document.createElement('dd');
-      dd.textContent = v;
+      dd.textContent = localize(v);
       row.append(dt, dd);
       frag.append(row);
     });
@@ -150,13 +152,13 @@ function initDemo(stage) {
     stage.style.setProperty('--step-dur', `${STEP_MS[step]}ms`);
     const t = textsFor(example, step);
     for (const key in slots) {
-      if (key in t) slots[key].forEach((el) => { el.textContent = t[key]; });
+      if (key in t) slots[key].forEach((el) => { el.textContent = localize(t[key]); });
     }
     drawFields(example);
     if (linkEl) {
       const [href, label, arrow] = EXAMPLES[example].link;
       linkEl.href = href;
-      linkEl.textContent = arrow ? `${label} ` : label;
+      linkEl.textContent = localize(label) + (arrow ? ' ' : '');
       const a = document.createElement('span');
       a.setAttribute('aria-hidden', 'true');
       a.textContent = arrow;
@@ -185,7 +187,9 @@ function initDemo(stage) {
     }
     if (announce && live) {
       const t = textsFor(nextExample, nextStep);
-      live.textContent = `${nextStep + 1}단계. ${t[`s${nextStep}`]}. ${t.checkWho} ${t.checkState}.`;
+      const number = nextStep + 1;
+      const stepLabel = document.documentElement.lang === 'ko' ? number + '단계' : localize('단계') + ' ' + number;
+      live.textContent = [stepLabel, localize(t['s' + nextStep]), localize(t.checkWho) + ' ' + localize(t.checkState)].join('. ') + '.';
     }
   }
 
@@ -211,7 +215,7 @@ function initDemo(stage) {
     userPaused = p;
     if (playBtn) {
       playBtn.setAttribute('aria-pressed', String(!p));
-      if (playLabel) playLabel.textContent = p ? '자동 재생' : '일시정지';
+      if (playLabel) playLabel.textContent = localize(p ? '자동 재생' : '일시정지');
     }
     schedule();
   }
