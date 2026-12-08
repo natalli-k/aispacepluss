@@ -346,9 +346,7 @@ JUNO studio 포트폴리오§JUNO Studio Portfolio§JUNO Studio 作品集§JUNO 
 울산시티 〈보르조이의 하루〉§Ulsan City · A Day with a Borzoi§蔚山城市 ·《猎狼犬的一天》§उल्सान सिटी · बोर्ज़ोई का एक दिन
 가상 울산시티를 배경으로 한 30초 영상§A 30-second film set in a fictional Ulsan City§以虚构的蔚山城市为背景的30秒短片§काल्पनिक उल्सान सिटी पर आधारित 30 सेकंड का वीडियो
 조말론 Blackberry & Bay§Jo Malone Blackberry & Bay§祖·玛珑 Blackberry & Bay§Jo Malone Blackberry & Bay
-향수 시범 영상 · 음악 A§Fragrance concept film · Music A§香氛样片 · 音乐 A§परफ़्यूम कॉन्सेप्ट वीडियो · संगीत A
-향수 시범 영상 · 음악 B§Fragrance concept film · Music B§香氛样片 · 音乐 B§परफ़्यूम कॉन्सेप्ट वीडियो · संगीत B
-조말론 Blackberry & Bay 시범 영상 · 음악 A§Jo Malone Blackberry & Bay concept film · Music A§祖·玛珑 Blackberry & Bay 香氛样片 · 音乐 A§Jo Malone Blackberry & Bay कॉन्सेप्ट वीडियो · संगीत A
-조말론 Blackberry & Bay 시범 영상 · 음악 B§Jo Malone Blackberry & Bay concept film · Music B§祖·玛珑 Blackberry & Bay 香氛样片 · 音乐 B§Jo Malone Blackberry & Bay कॉन्सेप्ट वीडियो · संगीत B
+향수 시범 영상§Fragrance concept film§香氛样片§परफ़्यूम कॉन्सेप्ट वीडियो
+조말론 Blackberry & Bay 시범 영상§Jo Malone Blackberry & Bay concept film§祖·玛珑 Blackberry & Bay 香氛样片§Jo Malone Blackberry & Bay कॉन्सेप्ट वीडियो
 주노 영상 보기§Watch JUNO’s films§观看 JUNO 的作品§JUNO के वीडियो देखें
 `;

@@ -1,5 +1,5 @@
-import { localize } from './locale.js?v=3';
-import { filmDialog } from './film-player.js?v=5';
+import { localize } from './locale.js?v=4';
+import { filmDialog } from './film-player.js?v=6';
 
 const gallery = document.querySelector('[data-showcase]');
 
