@@ -1,3 +1,5 @@
+import { filmDialog } from './film-player.js';
+
 const gallery = document.querySelector('[data-showcase]');
 
 if (gallery) setupShowcase(gallery);
@@ -14,9 +16,9 @@ function setupShowcase(gallery) {
   const asset = (name) => new URL(name, import.meta.url).href;
   const slides = [
     { id: 'fire', src: image.src, title: caption.textContent, href: caption.href },
-    { id: 'puregram', src: asset('./puregram-m5.webp'), title: '퓨어그램 K-뷰티 광고 시안', href: '#puregram' },
-    { id: 'doqme', src: asset('./doqme-pay-v15-ko.webp'), title: '오르빅 DoQme Pay 설명 영상', href: '#orbiq-explainer' },
-    { id: 'ax', src: asset('./showcase-ax.webp'), title: '제조 AX 컨설팅 소개 영상', href: '#ax' },
+    { id: 'puregram', src: asset('./puregram-m5.webp'), title: '퓨어그램 K-뷰티 광고 시안', href: asset('./puregram-m5.mp4') },
+    { id: 'doqme', src: asset('./doqme-pay-v15-ko.webp'), title: '오르빅 DoQme Pay 설명 영상', href: asset('./doqme-pay-v15-ko.mp4') },
+    { id: 'ax', src: asset('./showcase-ax.webp'), title: '제조 AX 컨설팅 소개 영상', href: '/ax/service-film.mp4', captions: '/ax/service-film.ko.vtt' },
   ];
   const loaded = new Map();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -29,7 +31,7 @@ function setupShowcase(gallery) {
   let rotationTimer;
   let playRequest;
   let swipe;
-  const showing = () => inView && !document.hidden;
+  const showing = () => inView && !document.hidden && !filmDialog?.open;
   let selected = 0;
   let requested = selected;
   let sequence = 0;
@@ -164,6 +166,8 @@ function setupShowcase(gallery) {
     image.src = next.src;
     caption.textContent = slides[index].title;
     caption.href = slides[index].href;
+    if (slides[index].captions) caption.dataset.filmCaptions = slides[index].captions;
+    else delete caption.dataset.filmCaptions;
     gallery.dataset.work = slides[index].id;
     previewLinks.forEach((link) => {
       link.toggleAttribute('data-selected', link.dataset.preview === slides[index].id ||
@@ -216,6 +220,8 @@ function setupShowcase(gallery) {
 
   surface.addEventListener('pointercancel', () => { swipe = undefined; }, { passive: true });
 
+  filmDialog?.addEventListener('filmopen', syncPlayback);
+  filmDialog?.addEventListener('close', syncPlayback);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) cancelAnimation();
     syncPlayback();
