@@ -12,7 +12,7 @@ let dictionary = new Map();
 
 if (current !== 'ko') {
   try {
-    const { rows } = await import('./locale-copy.js?v=2');
+    const { rows } = await import('./locale-copy.js?v=3');
     const { column, lang } = languages[current];
     dictionary = new Map(rows.trim().split(/\r?\n/).map((row) => {
       const [source, ...translations] = row.split('§');
@@ -70,9 +70,9 @@ if (current !== 'ko') {
 
   for (const link of document.querySelectorAll('a[href^="mailto:"]')) {
     const url = new URL(link.href);
-    if (url.searchParams.has('subject')) {
-      url.searchParams.set('subject', localize(url.searchParams.get('subject')));
-      link.href = url.href.replace(/\+/g, '%20');
+    for (const field of ['subject', 'body']) {
+      if (url.searchParams.has(field)) url.searchParams.set(field, localize(url.searchParams.get(field)));
     }
+    link.href = url.href.replace(/\+/g, '%20');
   }
 }
