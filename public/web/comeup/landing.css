@@ -15,13 +15,13 @@
 /* Body: Spoqa Han Sans Neo (SIL OFL 1.1), subset to this page's characters. */
 @font-face {
   font-family: "Comeup Text";
-  src: url("./text-400.woff?v=11") format("woff");
+  src: url("./text-400.woff?v=12") format("woff");
   font-weight: 100 500;
   font-display: swap;
 }
 @font-face {
   font-family: "Comeup Text";
-  src: url("./text-700.woff?v=11") format("woff");
+  src: url("./text-700.woff?v=12") format("woff");
   font-weight: 501 900;
   font-display: swap;
 }
@@ -1581,8 +1581,7 @@ html.posting::view-transition-new(root) { animation: none; }
   font-size: clamp(36px, 5.1vw, 78px);
 }
 @media (min-width: 900px) {
-  #small-business .shop-services { grid-column: span 7; }
-  #software .sector-text-card { grid-column: 1 / -1; }
+  #software .sector-text-card { grid-column: span 7; }
 }
 #forwarding .track-media video { display: block; width: 100%; height: 100%; object-fit: contain; background: #151a26; }
 
@@ -1672,18 +1671,21 @@ html.posting::view-transition-new(root) { animation: none; }
 .manufacturing-example p { margin: 0; color: var(--fg-2); line-height: 1.65; }
 
 
-.shop-service-options {
+#small-business { display: block; scroll-margin-top: calc(var(--bar-h) + 16px); }
+.marketing-lede { margin-top: 14px; }
+.marketing-services {
   display: grid;
-  gap: 0 24px;
-  margin-top: 24px;
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: clamp(26px, 4vw, 42px);
 }
-.shop-service { min-width: 0; padding-top: 16px; }
-.shop-service h4 { margin: 0 0 6px; font-size: 16px; }
-.shop-service p { margin: 0 0 12px; color: var(--fg-2); }
-.shop-service .text-link + .text-link { margin-left: 12px; }
-@media (min-width: 620px) {
-  .shop-service-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.marketing-services div { border-top: 1px solid var(--line-2); padding-top: 14px; }
+.marketing-services dt { font-weight: 700; margin-bottom: 6px; }
+.marketing-services dd { color: var(--fg-2); margin: 0; }
+.marketing-contact { margin-block: 26px; }
+#marketing:has(> .landing-detail[open]) { padding-bottom: 0; }
+@media (max-width: 700px) {
+  .marketing-services { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
 
 /* COMEUP masthead and featured work */
@@ -1929,9 +1931,13 @@ html.posting::view-transition-new(root) { animation: none; }
 .team-grid h3 span { margin-left: 4px; color: var(--fg-2); font-size: 12px; }
 .team-grid p { margin-bottom: 12px; color: var(--fg-2); font-size: 14px; }
 .team-grid .team-role { font-weight: 700; }
-.team-grid .text-link { margin-top: auto; font-size: 13px; }
+.team-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: auto; }
+.team-links .text-link { font-size: 13px; }
 @media (max-width: 880px) {
   .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 560px) {
+  .team-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 .company-services { padding-block: 8px 40px; }
