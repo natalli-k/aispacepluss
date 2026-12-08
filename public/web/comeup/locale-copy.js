@@ -349,4 +349,6 @@ JUNO studio 포트폴리오§JUNO Studio Portfolio§JUNO Studio 作品集§JUNO 
 향수 시범 영상§Fragrance concept film§香氛样片§परफ़्यूम कॉन्सेप्ट वीडियो
 조말론 Blackberry & Bay 시범 영상§Jo Malone Blackberry & Bay concept film§祖·玛珑 Blackberry & Bay 香氛样片§Jo Malone Blackberry & Bay कॉन्सेप्ट वीडियो
 주노 영상 보기§Watch JUNO’s films§观看 JUNO 的作品§JUNO के वीडियो देखें
+35.5초 · 분양 광고 시안§35.5 sec · Real estate concept film§35.5秒 · 房产销售广告样片§35.5 सेकंड · प्रॉपर्टी विज्ञापन का प्रारूप
+분양 사례 자세히 보기§Explore the real estate case study§查看房地产制作案例详情§रियल एस्टेट का उदाहरण देखें
 `;

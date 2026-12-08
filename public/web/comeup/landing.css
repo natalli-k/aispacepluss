@@ -1876,7 +1876,7 @@ html.posting::view-transition-new(root) { animation: none; }
 .work-heading { margin-block: clamp(26px, 5vw, 52px) 16px; }
 .work-gallery, .media-categories { --work-gap: 18px; }
 .work-gallery, .media-category { min-width: 0; }
-.work-gallery + .work-gallery { margin-top: clamp(28px, 5vw, 52px); }
+.work-gallery + .work-gallery, .media-categories + .work-gallery { margin-top: clamp(28px, 5vw, 52px); }
 .work-gallery > h4, .media-category > h4 {
   margin-bottom: 12px;
   font-size: clamp(16px, 1.8vw, 20px);
