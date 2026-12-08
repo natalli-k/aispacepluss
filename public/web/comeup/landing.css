@@ -15,13 +15,13 @@
 /* Body: Spoqa Han Sans Neo (SIL OFL 1.1), subset to this page's characters. */
 @font-face {
   font-family: "Comeup Text";
-  src: url("./text-400.woff?v=10") format("woff");
+  src: url("./text-400.woff?v=11") format("woff");
   font-weight: 100 500;
   font-display: swap;
 }
 @font-face {
   font-family: "Comeup Text";
-  src: url("./text-700.woff?v=10") format("woff");
+  src: url("./text-700.woff?v=11") format("woff");
   font-weight: 501 900;
   font-display: swap;
 }
@@ -1948,12 +1948,25 @@ a.work-card:hover strong { color: var(--act); text-decoration: underline; text-u
 }
 .media-category { padding-top: 14px; border-top: 1px solid var(--line-2); }
 .media-category > h4 { margin-bottom: 13px; }
+.media-category .work-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row;
+  gap: 14px;
+}
+.media-credits { margin-top: 10px; font-size: 13px; }
+.media-credits summary { cursor: pointer; width: fit-content; }
+.media-credits p { margin-top: 6px; }
 .media-category p { color: var(--fg-2); font-size: 14px; }
 .media-category > .text-link { display: inline-block; margin-top: 10px; }
 .work-card h5 { margin: 0; font: inherit; font-weight: 700; }
 .work-gallery h4 { margin-bottom: 12px; }
 @media (max-width: 700px) {
   .media-categories { grid-template-columns: 1fr; gap: 22px; }
+  .media-category .work-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82%, 280px);
+  }
 }
 
 .film-poster {
@@ -2001,6 +2014,10 @@ a.work-card:hover strong { color: var(--act); text-decoration: underline; text-u
   background: #112019;
   color: #fbfaf1;
 }
+.film-dialog[data-portrait] {
+  width: min(100% - 24px, calc((100dvh - 152px) * 9 / 16 + 24px));
+}
+.film-dialog[data-portrait] .film-dialog-media { aspect-ratio: 9 / 16; }
 .film-dialog::backdrop { background: rgb(6 12 10 / .88); }
 .film-dialog-header {
   display: flex;

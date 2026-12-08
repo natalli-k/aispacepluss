@@ -1,4 +1,4 @@
-import { filmDialog } from './film-player.js';
+import { filmDialog } from './film-player.js?v=2';
 
 const gallery = document.querySelector('[data-showcase]');
 

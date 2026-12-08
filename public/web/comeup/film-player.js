@@ -20,6 +20,7 @@ if (typeof filmDialog?.showModal === 'function') {
     opener = link;
     title.textContent = link.dataset.film || link.textContent.trim();
     original.href = url.href;
+    filmDialog.toggleAttribute('data-portrait', isVideo && link.hasAttribute('data-film-portrait'));
     filmDialog.showModal();
     filmDialog.dispatchEvent(new Event('filmopen'));
 
