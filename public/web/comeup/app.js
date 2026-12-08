@@ -1,4 +1,4 @@
-import { localize } from './locale.js?v=2';
+import { localize } from './locale.js?v=3';
 
 // Page behaviour: process demo state machine (View Transitions) and track deep links.
 // Everything here is progressive: the HTML already shows the finished step of the

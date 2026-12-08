@@ -7,7 +7,7 @@
 
 @font-face {
   font-family: "Comeup Display";
-  src: url("./display.woff?v=11") format("woff");
+  src: url("./display.woff?v=12") format("woff");
   font-weight: 200 900;
   font-display: swap;
 }
@@ -15,13 +15,13 @@
 /* Body: Spoqa Han Sans Neo (SIL OFL 1.1), subset to this page's characters. */
 @font-face {
   font-family: "Comeup Text";
-  src: url("./text-400.woff?v=13") format("woff");
+  src: url("./text-400.woff?v=14") format("woff");
   font-weight: 100 500;
   font-display: swap;
 }
 @font-face {
   font-family: "Comeup Text";
-  src: url("./text-700.woff?v=13") format("woff");
+  src: url("./text-700.woff?v=14") format("woff");
   font-weight: 501 900;
   font-display: swap;
 }
@@ -1876,6 +1876,7 @@ html.posting::view-transition-new(root) { animation: none; }
 .work-heading { margin-block: clamp(26px, 5vw, 52px) 16px; }
 .work-gallery, .media-categories { --work-gap: 18px; }
 .work-gallery, .media-category { min-width: 0; }
+.work-gallery + .work-gallery { margin-top: clamp(28px, 5vw, 52px); }
 .work-gallery > h4, .media-category > h4 {
   margin-bottom: 12px;
   font-size: clamp(16px, 1.8vw, 20px);

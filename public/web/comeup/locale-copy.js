@@ -335,4 +335,20 @@ K-뷰티, 병·의원, 법률사무소에 맞춰 광고 소재와 문의·구매
 마케팅 · 브랜딩 다시 보기§Back to marketing and branding§返回营销与品牌介绍§मार्केटिंग और ब्रांडिंग पर वापस जाएँ
 매장 운영 OS 사례 보기§See the Store Operations OS case study§查看门店运营 OS 案例§स्टोर संचालन OS का उदाहरण देखें
 [마케팅] 비즈니스 성장 전략 문의§[Marketing] Business growth strategy inquiry§[营销] 业务增长策略咨询§[मार्केटिंग] व्यवसाय बढ़ाने की रणनीति पर पूछताछ
+공간더하기 대표 · 사업 전략 및 마케팅 총괄§CEO, AI SPACE PLUSS · Business Strategy and Marketing Lead§AI SPACE PLUSS 代表 · 统筹商业战略与营销§AI SPACE PLUSS की प्रमुख · व्यवसाय रणनीति और मार्केटिंग का नेतृत्व
+15년 이상의 사업 경험을 바탕으로 시장 분석, 기업·개인 브랜딩, 통합 마케팅을 총괄합니다. AI 기반 업무 자동화와 글로벌 마케팅을 통해 기업의 경쟁력을 높이고 새로운 사업 기회를 발굴합니다.§Draws on more than 15 years of business experience to lead market analysis, corporate and personal branding, and integrated marketing. Uses AI workflow automation and global marketing to build competitiveness and identify new business opportunities.§凭借超过15年的商业经验，统筹市场分析、企业及个人品牌打造与整合营销。运用 AI 工作自动化与全球营销提升企业竞争力，并发掘新的商业机会。§15 साल से अधिक के कारोबारी अनुभव के साथ बाज़ार विश्लेषण, कंपनी व व्यक्तिगत ब्रांडिंग और एकीकृत मार्केटिंग का नेतृत्व करती हैं। AI आधारित कार्य स्वचालन और वैश्विक मार्केटिंग से कंपनियों की प्रतिस्पर्धा क्षमता बढ़ाती हैं और नए अवसर खोजती हैं।
+마케팅·브랜딩 사례 보기§See marketing and branding case studies§查看营销与品牌案例§मार्केटिंग और ब्रांडिंग के उदाहरण देखें
+마케팅 · 브랜딩§Marketing · Branding§营销 · 品牌§मार्केटिंग · ब्रांडिंग
+브랜드 성장 및 마케팅 상담§Discuss brand growth and marketing§咨询品牌增长与营销§ब्रांड वृद्धि और मार्केटिंग पर परामर्श
+[마케팅·브랜딩] 브랜드 성장 및 마케팅 상담§[Marketing and branding] Brand growth consultation§[营销与品牌] 品牌增长与营销咨询§[मार्केटिंग और ब्रांडिंग] ब्रांड वृद्धि पर परामर्श
+문의 분야: 네이버 플레이스 세팅 / 당근 / SNS 광고 / 퍼스널 브랜딩 / 종합 마케팅§Services of interest: Naver Place setup / Karrot / social media ads / personal branding / integrated marketing§咨询项目：Naver Place 设置 / Karrot / 社交媒体广告 / 个人品牌 / 整合营销§पूछताछ का विषय: Naver Place सेटअप / Karrot / सोशल मीडिया विज्ञापन / व्यक्तिगत ब्रांडिंग / एकीकृत मार्केटिंग
+JUNO studio 포트폴리오§JUNO Studio Portfolio§JUNO Studio 作品集§JUNO Studio पोर्टफ़ोलियो
+울산시티 〈보르조이의 하루〉§Ulsan City · A Day with a Borzoi§蔚山城市 ·《猎狼犬的一天》§उल्सान सिटी · बोर्ज़ोई का एक दिन
+가상 울산시티를 배경으로 한 30초 영상§A 30-second film set in a fictional Ulsan City§以虚构的蔚山城市为背景的30秒短片§काल्पनिक उल्सान सिटी पर आधारित 30 सेकंड का वीडियो
+조말론 Blackberry & Bay§Jo Malone Blackberry & Bay§祖·玛珑 Blackberry & Bay§Jo Malone Blackberry & Bay
+향수 시범 영상 · 음악 A§Fragrance concept film · Music A§香氛样片 · 音乐 A§परफ़्यूम कॉन्सेप्ट वीडियो · संगीत A
+향수 시범 영상 · 음악 B§Fragrance concept film · Music B§香氛样片 · 音乐 B§परफ़्यूम कॉन्सेप्ट वीडियो · संगीत B
+조말론 Blackberry & Bay 시범 영상 · 음악 A§Jo Malone Blackberry & Bay concept film · Music A§祖·玛珑 Blackberry & Bay 香氛样片 · 音乐 A§Jo Malone Blackberry & Bay कॉन्सेप्ट वीडियो · संगीत A
+조말론 Blackberry & Bay 시범 영상 · 음악 B§Jo Malone Blackberry & Bay concept film · Music B§祖·玛珑 Blackberry & Bay 香氛样片 · 音乐 B§Jo Malone Blackberry & Bay कॉन्सेप्ट वीडियो · संगीत B
+주노 영상 보기§Watch JUNO’s films§观看 JUNO 的作品§JUNO के वीडियो देखें
 `;
