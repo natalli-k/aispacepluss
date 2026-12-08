@@ -7,7 +7,7 @@
 
 @font-face {
   font-family: "Comeup Display";
-  src: url("./display.woff?v=6") format("woff");
+  src: url("./display.woff?v=10") format("woff");
   font-weight: 200 900;
   font-display: swap;
 }
@@ -15,13 +15,13 @@
 /* Body: Spoqa Han Sans Neo (SIL OFL 1.1), subset to this page's characters. */
 @font-face {
   font-family: "Comeup Text";
-  src: url("./text-400.woff?v=6") format("woff");
+  src: url("./text-400.woff?v=10") format("woff");
   font-weight: 100 500;
   font-display: swap;
 }
 @font-face {
   font-family: "Comeup Text";
-  src: url("./text-700.woff?v=6") format("woff");
+  src: url("./text-700.woff?v=10") format("woff");
   font-weight: 501 900;
   font-display: swap;
 }
@@ -1825,7 +1825,7 @@ html.posting::view-transition-new(root) { animation: none; }
 
 .work-heading { margin-block: clamp(26px, 5vw, 52px) 16px; }
 .work-gallery { min-width: 0; }
-.work-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .work-card { display: grid; gap: 5px; align-content: start; height: 100%; text-decoration: none; }
 .work-card :is(img, video) {
   display: block;
@@ -1835,7 +1835,6 @@ html.posting::view-transition-new(root) { animation: none; }
   object-fit: cover;
   margin-bottom: 6px;
 }
-.work-ad video { object-fit: contain; background: var(--fg); }
 .work-card :is(strong, h4) { font-size: clamp(16px, 1.5vw, 20px); }
 .work-card span { font-size: 14px; color: var(--fg-2); }
 a.work-card:hover strong { color: var(--act); text-decoration: underline; text-underline-offset: .2em; }
@@ -1941,3 +1940,96 @@ a.work-card:hover strong { color: var(--act); text-decoration: underline; text-u
 .company-services-grid article { border-top: 1px solid var(--line); padding-block: 12px; }
 .company-services .feature { display: grid; gap: 18px; margin-top: 24px; }
 .company-services .feature img { width: min(100%, 480px); height: auto; }
+.media-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 4vw, 40px);
+  margin-bottom: clamp(28px, 5vw, 52px);
+}
+.media-category { padding-top: 14px; border-top: 1px solid var(--line-2); }
+.media-category > h4 { margin-bottom: 13px; }
+.media-category p { color: var(--fg-2); font-size: 14px; }
+.media-category > .text-link { display: inline-block; margin-top: 10px; }
+.work-card h5 { margin: 0; font: inherit; font-weight: 700; }
+.work-gallery h4 { margin-bottom: 12px; }
+@media (max-width: 700px) {
+  .media-categories { grid-template-columns: 1fr; gap: 22px; }
+}
+
+.film-poster {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--fg);
+}
+.film-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 0;
+}
+.track-media > .film-poster { height: 100%; }
+.film-play-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / .58);
+  border-radius: 50%;
+  background: rgb(15 21 18 / .69);
+}
+.film-play-mark::after {
+  content: "";
+  margin-left: 3px;
+  border-block: 7px solid transparent;
+  border-left: 11px solid #fff;
+}
+
+.film-dialog {
+  width: min(70rem, calc(100% - 24px), calc((100dvh - 118px) * 16 / 9));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: clamp(10px, 2vw, 18px);
+  border: 1px solid #666b66;
+  border-radius: 4px;
+  background: #112019;
+  color: #fbfaf1;
+}
+.film-dialog::backdrop { background: rgb(6 12 10 / .88); }
+.film-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.film-dialog-header h2 { font-size: clamp(15px, 2.5vw, 22px); text-align: start; }
+.film-dialog-header button {
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid #8a958e;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.film-dialog :focus-visible { outline-color: #dcf2d0; }
+.film-dialog-media {
+  aspect-ratio: 16 / 9;
+  background: #090e0b;
+}
+.film-dialog-media :is(video, iframe) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.film-original { display: inline-block; padding-top: 9px; font-size: 13px; }
+body:has(.film-dialog[open]) { overflow: hidden; }
+.motion .film-dialog[open] { animation: film-open .22s ease-out both; }
+@keyframes film-open { from { opacity: 0; scale: .96; } }
