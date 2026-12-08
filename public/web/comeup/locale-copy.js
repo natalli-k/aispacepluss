@@ -97,13 +97,7 @@ K-푸드§K-Food§韩国美食§के-फ़ूड
 K-푸드 영상 제작 문의§Ask about K-food video production§咨询韩国食品视频制作§के-फ़ूड वीडियो निर्माण के बारे में पूछें
 문수로 비스타 더파크 분양 시안§Munsuro Vista The Park · real estate concept§Munsuro Vista The Park 房产销售样片§Munsuro Vista The Park · प्रॉपर्टी फ़िल्म का प्रारूप
 업무 방식에 맞춰 웹 서비스와 PC 자동화 도구를 설계하고 제작합니다.§We build web services and PC automation around the way you work.§我们根据您的工作方式设计和开发网页服务及 PC 自动化工具。§हम आपके काम करने के तरीके के मुताबिक वेब सेवाएँ और PC स्वचालन उपकरण बनाते हैं।
-행사장 동문 지금 열려 있어요?§Is the venue’s east entrance open now?§会场东门现在开着吗？§क्या आयोजन स्थल का पूर्वी प्रवेशद्वार अभी खुला है?
 현장 확인§Checked on site§现场确认§मौके पर पुष्टि
-질문을 받기로 한 사람이 확인합니다§Someone who opted in checks your question.§由自愿接收此类问题的人确认。§जिसने सवाल लेने की सहमति दी है, वह पुष्टि करता है।
-지금 열려 있어요. 방금 동문에서 확인했어요.§Yes. I just checked at the east entrance.§开着。我刚在东门确认过。§हाँ। मैंने अभी पूर्वी प्रवेशद्वार पर जाँच की।
-iPhone 앱 출시 준비 중§iPhone app in development§iPhone 应用正在筹备上线§iPhone ऐप लॉन्च की तैयारी में है
-지금 현장에 있거나 직접 겪어본 사람에게 질문하고, 그 사람의 답을 받는 앱입니다. 한 줄로 물으면 주제와 필요한 시간에 맞춰 질문을 받을 사람에게 전달합니다.§Ask someone on the ground or with firsthand experience. Tindica routes a short question to someone who can answer within your timeframe.§向身在现场或有亲身经验的人提问。用一句话提出问题，Tindica 会根据主题和所需时间转给能够回答的人。§मौके पर मौजूद या प्रत्यक्ष अनुभव रखने वाले व्यक्ति से पूछें। Tindica आपका छोटा सवाल ऐसे व्यक्ति तक पहुँचाता है जो आपके समय के भीतर जवाब दे सके।
-개인은 현장에 있는 사람에게 행사장 동문을, 팀은 동료에게 출고 준비 상태를 물을 수 있습니다. 답할 사람은 받을 분야를 고르고 아는 질문에 답합니다.§Ask someone at a venue about its east entrance, or ask a teammate whether a shipment is ready. Responders choose their topics and answer what they know.§您可以向现场的人询问东门是否开放，也可以问同事发货准备是否就绪。回答者选择自己熟悉的领域，只回复有把握的问题。§आयोजन स्थल के पूर्वी द्वार के बारे में मौके पर मौजूद व्यक्ति से पूछें, या सहकर्मी से पूछें कि शिपमेंट तैयार है या नहीं। जवाब देने वाले अपने विषय चुनते हैं और उन्हीं सवालों का जवाब देते हैं जिन्हें वे जानते हैं।
 픽시§Fixy§Fixy§Fixy
 “Claude Code랑 Codex, 지금 얼마나 남았어?” 쓰던 AI에서 물으면 픽시가 Windows PC의 사용량과 한도 초기화 시각을 찾아줍니다.§“How much Claude Code and Codex usage do I have left?” Ask in your usual AI tool. Fixy checks usage and reset times on your Windows PC.§“Claude Code 和 Codex 还剩多少额度？”在常用的 AI 工具里提问，Fixy 会查询 Windows PC 上的用量和额度重置时间。§“Claude Code और Codex का कितना कोटा बचा है?” अपने सामान्य AI टूल में पूछें। Fixy आपके Windows PC पर उपयोग और कोटा रीसेट का समय देखता है।
 AI 사용량§AI usage§AI 用量§AI का उपयोग
@@ -351,4 +345,18 @@ JUNO studio 포트폴리오§JUNO Studio Portfolio§JUNO Studio 作品集§JUNO 
 주노 영상 보기§Watch JUNO’s films§观看 JUNO 的作品§JUNO के वीडियो देखें
 35.5초 · 분양 광고 시안§35.5 sec · Real estate concept film§35.5秒 · 房产销售广告样片§35.5 सेकंड · प्रॉपर्टी विज्ञापन का प्रारूप
 분양 사례 자세히 보기§Explore the real estate case study§查看房地产制作案例详情§रियल एस्टेट का उदाहरण देखें
+가상 답변 예시§Simulated answer§模拟回答示例§काल्पनिक उत्तर का उदाहरण
+지금 동네 빵집에 소금빵 남아 있어요?§Does the neighborhood bakery still have any salt rolls?§街坊面包店现在还有盐面包吗？§क्या मोहल्ले की बेकरी में अभी नमकीन ब्रेड रोल बचे हैं?
+직접 관찰§Seen in person§现场亲眼确认§मौके पर देखा गया
+진열대에 세 개 남아 있어요.§There are three left on the shelf.§货架上还剩三个。§शेल्फ़ पर तीन बचे हैं।
+동네 빵집 · 14:20 확인§Neighborhood bakery · checked at 14:20§街坊面包店 · 14:20 确认§मोहल्ले की बेकरी · 14:20 पर पुष्टि
+iOS·Android 공개 출시 준비 중§Preparing for iOS and Android release§正在筹备 iOS 和 Android 公开发布§iOS और Android के सार्वजनिक लॉन्च की तैयारी
+지금 거기 있는 사람에게 물어보세요.§Ask someone who’s there right now.§问问此刻就在现场的人。§अभी वहाँ मौजूद किसी व्यक्ति से पूछें।
+앱이나 쓰던 AI 비서에서 한 줄로 질문하면, 확인이 필요한 내용을 현장에 있는 사람에게 묻습니다. 답과 함께 어디서 언제 직접 봤는지 알 수 있습니다.§Ask in one line in the app or your usual AI assistant. Tindica takes what needs checking to someone on site and brings back their answer with where and when they saw it.§在应用或常用 AI 助手里用一句话提问。Tindica 会把需要核实的问题交给现场的人，并带回答案以及观察的地点和时间。§ऐप या अपने सामान्य AI असिस्टेंट में एक पंक्ति में पूछें। Tindica ज़रूरी बात की पुष्टि मौके पर मौजूद व्यक्ति से कराता है और उत्तर के साथ जगह और देखने का समय बताता है।
+공식 안내와 최근 현장 답변을 먼저 찾습니다. 새 확인이 필요하면 질문과 공유 범위를 검토한 뒤 보냅니다.§Start with official information and recent observations. If a fresh check is needed, review the question and who can see it before sending.§先查找官方信息和近期现场答复。如需重新核实，先确认问题及共享范围再发送。§पहले आधिकारिक जानकारी और हाल की मौके की रिपोर्ट खोजी जाती हैं। नई जाँच चाहिए तो भेजने से पहले सवाल और उसे कौन देख सकेगा, इसकी समीक्षा करें।
+답변에는 직접 관찰, 사람의 의견, 권한 있는 담당자의 보증이 구분되어 표시됩니다.§Answers are labeled as firsthand observations, personal opinions, or assurances from an authorized person.§回答会标明是现场观察、个人意见，还是授权负责人的保证。§उत्तर पर साफ़ लिखा होता है कि वह प्रत्यक्ष अवलोकन है, किसी की राय है या अधिकृत व्यक्ति का आश्वासन।
+기업 활용§For teams§企业应用§टीमों के लिए
+시설관리팀이 출동 전에 현장 상태를 확인하는 용도부터 검증합니다.§The first use case to test with facilities teams is checking site conditions before dispatch.§将先与设施管理团队验证出勤前核实现场状况的用途。§पहला परीक्षण सुविधा प्रबंधन टीमों के साथ होगा, ताकि टीम भेजने से पहले मौके की स्थिति की पुष्टि की जा सके।
+AI 비서 연동 검증 중§AI assistant integration in testing§AI 助手接入验证中§AI असिस्टेंट इंटीग्रेशन का परीक्षण जारी
+틴디카 협업 문의§Talk to us about Tindica§咨询 Tindica 合作§Tindica में सहयोग के लिए संपर्क करें
 `;

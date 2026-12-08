@@ -15,13 +15,13 @@
 /* Body: Spoqa Han Sans Neo (SIL OFL 1.1), subset to this page's characters. */
 @font-face {
   font-family: "Comeup Text";
-  src: url("./text-400.woff?v=14") format("woff");
+  src: url("./text-400.woff?v=15") format("woff");
   font-weight: 100 500;
   font-display: swap;
 }
 @font-face {
   font-family: "Comeup Text";
-  src: url("./text-700.woff?v=14") format("woff");
+  src: url("./text-700.woff?v=15") format("woff");
   font-weight: 501 900;
   font-display: swap;
 }
@@ -1172,6 +1172,7 @@ html.posting::view-transition-new(root) { animation: none; }
 .track-en { font-family: var(--sans); font-size: .5em; font-weight: 700; letter-spacing: .02em; color: var(--fg-3); vertical-align: .18em; margin-left: .2em; }
 .track-ask {
   display: grid;
+  aspect-ratio: auto;
   align-content: center;
   gap: 16px;
   padding: clamp(24px, 3.4vw, 44px);
@@ -1193,23 +1194,25 @@ html.posting::view-transition-new(root) { animation: none; }
 }
 .ask-me { justify-self: end; border-color: var(--act); background: var(--act); color: #fdfdfb; border-bottom-right-radius: 4px; }
 .ask-back { justify-self: start; border-bottom-left-radius: 4px; }
-.ask-check { margin: 0; justify-self: center; display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--fg-2); }
-.ask-seal {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 2.5px solid var(--stamp);
-  color: var(--stamp);
-  font-size: 11px;
+.ask-example { color: var(--fg-2); font-size: 13px; font-weight: 700; }
+.ask-proof { margin-bottom: 4px; color: var(--act); font-size: 12px; font-weight: 700; }
+.ask-context { margin-top: 7px; color: var(--fg-2); font-size: 12px; }
+.track-tindica .track-body > .tindica-lede {
+  color: var(--fg);
+  font-size: clamp(20px, 2.3vw, 31px);
+  line-height: 1.35;
   font-weight: 800;
-  rotate: -9deg;
+  text-wrap: balance;
 }
+.tindica-workplace {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.tindica-workplace strong { display: block; color: var(--fg); }
+.track-tindica .track-links { align-items: center; }
+.tindica-integration { color: var(--fg-2); font-size: 13px; }
 @media (min-width: 900px) {
   .track-tindica { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .track-tindica .track-media { aspect-ratio: auto; }
 }
 
 /* the card a member linked to (#ax, #forwarding, ...) */
