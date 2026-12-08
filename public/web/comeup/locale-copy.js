@@ -43,7 +43,7 @@ AI 영상 · K-뷰티 · K-푸드§AI video · K-beauty · K-food§AI 视频 · 
 AI 마케팅 자동화§AI marketing automation§AI 营销自动化§AI मार्केटिंग स्वचालन
 콘텐츠 제작, 리뷰 관리, 순위 모니터링 등 반복적인 마케팅 업무를 시스템화합니다.§Systematize recurring work such as content creation, review management and rank monitoring.§把内容制作、评价管理和排名监测等重复工作纳入自动化流程。§सामग्री निर्माण, समीक्षाओं के प्रबंधन और रैंकिंग की निगरानी जैसे बार-बार होने वाले काम व्यवस्थित करें।
 우리 사업장 무료 마케팅 진단§Request a free marketing audit§申请免费营销诊断§मुफ़्त मार्केटिंग समीक्षा का अनुरोध करें
-실제 운영 사례 보기§See a real store case study§查看实际运营案例§वास्तविक स्टोर का उदाहरण देखें
+실제 운영 사례 보기§See marketing case studies§查看实际营销案例§मार्केटिंग के वास्तविक उदाहरण देखें
 매장 운영 OS · 식당 한 곳에서 매일 운영 중§Store Operations OS · Used daily in one restaurant§门店运营 OS · 一家餐厅每天使用§स्टोर संचालन OS · एक रेस्तराँ में रोज़ इस्तेमाल
 가게는§Keep§保持门店§अपना स्टोर
 하던 대로 둡니다.§running as usual.§照常营业。§पहले की तरह चलाएँ।
@@ -309,4 +309,30 @@ K-뷰티, 병·의원, 법률사무소에 맞춰 광고 소재와 문의·구매
 울산 공장에 직접 방문해 담당자와 반복 업무 한 건을 살펴봅니다.§We visit Ulsan factories and review one recurring task with the people who do it.§走访蔚山工厂，与经办人一起梳理一项重复性工作。§हम उल्सान के कारखानों में जाकर कर्मचारियों के साथ एक दोहराए जाने वाले काम की समीक्षा करते हैं।
 제조 AX 서비스 보기 →§Industrial AI services →§查看制造业 AI 服务 →§औद्योगिक AI सेवाएँ देखें →
 제품 사용 데모, 브랜드·공간 영상, 채널별 숏폼을 제작합니다.§We produce product demos, brand and space films, and short videos tailored to each channel.§制作产品演示、品牌与空间视频，以及适合各渠道的短视频。§हम उत्पाद डेमो, ब्रांड और जगहों के वीडियो तथा अलग-अलग चैनलों के लिए छोटे वीडियो बनाते हैं।
+실제 운영 사례§Marketing case studies§实际运营案例§मार्केटिंग के वास्तविक उदाहरण
+맡은 매장, 숫자로 봅니다§Results from the businesses we work with§用数据看我们服务的商家§जिन व्यवसायों के साथ काम किया, उनके नतीजे
+공간더하기가 마케팅을 맡은 매장의 실제 측정값입니다. 매장 이름은 쓰지 않습니다.§Measured results for businesses that worked with AI SPACE PLUSS on marketing. Business names are anonymized.§这是由 AI SPACE PLUSS 负责营销的商家实测数据，商家名称已做匿名处理。§ये उन व्यवसायों के मापे गए नतीजे हैं जिनकी मार्केटिंग AI SPACE PLUSS ने संभाली। व्यवसायों के नाम गुप्त रखे गए हैं।
+외식업 신규 매장 A§New restaurant A§餐饮新店 A§नया रेस्तराँ A
+외식업 신규 매장 B§New restaurant B§餐饮新店 B§नया रेस्तराँ B
+장비 임대 업체§Equipment rental business§设备租赁商家§उपकरण किराये पर देने वाला व्यवसाय
+42위§42nd§第42名§42वाँ
+7위§7th§第7名§7वाँ
+하루 65§65/day§每天65次§65 प्रतिदिन
+29위§29th§第29名§29वाँ
+3위§3rd§第3名§3रा
+안 보임§Not listed§未显示§सूची में नहीं
+1위§1st§第1名§पहला
+‘뼈해장국’ 지역 검색 순위§Local search rank for “pork bone soup”§“猪骨醒酒汤”本地搜索排名§“पोर्क बोन सूप” की स्थानीय खोज रैंकिंग
+플레이스 하루 조회§Daily Naver Place views§Naver Place 每日浏览次数§Naver Place पर रोज़ के व्यू
+‘고기집’ 매장 근처 검색 순위§Nearby search rank for “Korean BBQ restaurant”§到店附近搜索“烤肉店”的排名§आसपास “कोरियाई बारबेक्यू रेस्तराँ” की खोज रैंकिंग
+대표 검색어 매장 근처 순위§Nearby search rank for the business’s main keyword§商家主关键词在附近搜索中的排名§व्यवसाय के मुख्य शब्द की आसपास की खोज रैंकिंग
+2026년 9월 24일 → 11월 9일§Sep 24 → Nov 9, 2026§2026年9月24日 → 11月9日§24 सितंबर → 9 नवंबर 2026
+오픈 첫 주 → 지난주 (12월 7일 기준)§Opening week → previous week (as of Dec 7)§开业首周 → 上一周（截至12月7日）§खुलने का पहला हफ़्ता → पिछला हफ़्ता (7 दिसंबर तक)
+2026년 11월 12일 → 12월 7일§Nov 12 → Dec 7, 2026§2026年11月12日 → 12月7日§12 नवंबर → 7 दिसंबर 2026
+2026년 11월 18일 → 12월 7일§Nov 18 → Dec 7, 2026§2026年11月18日 → 12月7日§18 नवंबर → 7 दिसंबर 2026
+조회는 네이버 플레이스 화면을 본 횟수입니다. 순위는 광고 칸을 빼고 셌습니다.§Views count how many times a Naver Place listing was viewed. Rankings exclude ads.§浏览量按 Naver Place 页面被浏览的次数统计。排名不含广告位。§व्यू बताते हैं कि Naver Place की लिस्टिंग कितनी बार देखी गई। रैंकिंग में विज्ञापन शामिल नहीं हैं।
+비즈니스 성장 전략 문의§Discuss a business growth strategy§咨询业务增长策略§व्यवसाय बढ़ाने की रणनीति पर बात करें
+마케팅 · 브랜딩 다시 보기§Back to marketing and branding§返回营销与品牌介绍§मार्केटिंग और ब्रांडिंग पर वापस जाएँ
+매장 운영 OS 사례 보기§See the Store Operations OS case study§查看门店运营 OS 案例§स्टोर संचालन OS का उदाहरण देखें
+[마케팅] 비즈니스 성장 전략 문의§[Marketing] Business growth strategy inquiry§[营销] 业务增长策略咨询§[मार्केटिंग] व्यवसाय बढ़ाने की रणनीति पर पूछताछ
 `;

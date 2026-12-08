@@ -7,7 +7,7 @@
 
 @font-face {
   font-family: "Comeup Display";
-  src: url("./display.woff?v=10") format("woff");
+  src: url("./display.woff?v=11") format("woff");
   font-weight: 200 900;
   font-display: swap;
 }
@@ -15,13 +15,13 @@
 /* Body: Spoqa Han Sans Neo (SIL OFL 1.1), subset to this page's characters. */
 @font-face {
   font-family: "Comeup Text";
-  src: url("./text-400.woff?v=12") format("woff");
+  src: url("./text-400.woff?v=13") format("woff");
   font-weight: 100 500;
   font-display: swap;
 }
 @font-face {
   font-family: "Comeup Text";
-  src: url("./text-700.woff?v=12") format("woff");
+  src: url("./text-700.woff?v=13") format("woff");
   font-weight: 501 900;
   font-display: swap;
 }
@@ -1700,7 +1700,38 @@ html.posting::view-transition-new(root) { animation: none; }
 .marketing-services dt { font-weight: 700; margin-bottom: 6px; }
 .marketing-services dd { color: var(--fg-2); margin: 0; }
 .marketing-contact { margin-block: 26px; }
-#marketing:has(> .landing-detail[open]) { padding-bottom: 0; }
+
+.marketing-results { background: var(--paper-2); padding-block: clamp(28px, 6vw, 70px); }
+.marketing-results-lede { color: var(--fg-2); margin-top: 12px; }
+.marketing-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px clamp(18px, 4vw, 44px);
+  margin-block: clamp(24px, 5vw, 46px) 18px;
+}
+.marketing-result-grid li { border-top: 1px solid var(--line-2); padding-top: 14px; }
+.marketing-result-grid h4 { text-wrap: wrap; font-size: 16px; }
+.marketing-metric {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .25em;
+  margin-block: 5px 4px;
+  font-size: clamp(29px, 3.7vw, 53px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.marketing-metric strong { color: var(--act); }
+.marketing-metric .metric-arrow { color: var(--fg-3); font-size: .68em; }
+.marketing-dates, .marketing-measurement { color: var(--fg-2); font-size: 14px; }
+.marketing-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 24px; }
+@media (max-width: 660px) {
+  .marketing-result-grid { grid-template-columns: 1fr; }
+}
+
+#marketing:has(> .store-detail[open]) { padding-bottom: 0; }
 @media (max-width: 700px) {
   .marketing-services { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
