@@ -1,4 +1,4 @@
-import { localize } from './locale.js?v=5';
+import { localize } from './locale.js?v=6';
 
 export const filmDialog = document.querySelector('[data-film-dialog]');
 
