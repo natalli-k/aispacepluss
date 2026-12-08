@@ -1,3 +1,5 @@
+import { localize } from './locale.js?v=1';
+
 export const filmDialog = document.querySelector('[data-film-dialog]');
 
 if (typeof filmDialog?.showModal === 'function') {
@@ -43,7 +45,7 @@ if (typeof filmDialog?.showModal === 'function') {
       const track = document.createElement('track');
       track.kind = 'captions';
       track.srclang = 'ko';
-      track.label = '한국어';
+      track.label = localize('한국어');
       track.src = link.dataset.filmCaptions;
       video.append(track);
     }
