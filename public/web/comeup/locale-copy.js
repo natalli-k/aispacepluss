@@ -91,7 +91,6 @@ K-뷰티§K-Beauty§韩国美妆§के-ब्यूटी
 랩핑 마스크를 바르고 떼어내는 순간을 담은 19초 영상입니다.§A 19-second film showing a wrapping mask being applied and peeled off.§一段19秒的视频，展示涂抹和揭下撕拉面膜的瞬间。§रैपिंग मास्क लगाने और उतारने के पल दिखाने वाला 19 सेकंड का वीडियो।
 K-푸드§K-Food§韩国美食§के-फ़ूड
 소미약과 〈소미의 하루〉§Somi Yakgwa · A Day with Somi§Somi 韩式蜜饼 ·《Somi 的一天》§Somi याकग्वा · सोमी का एक दिन
-양남돈까스 광고§Yangnam Tonkatsu ad§Yangnam 炸猪排广告§Yangnam टोंकात्सु विज्ञापन
 소미약과 광고 음원 출처§Audio credits for the Somi Yakgwa ad§Somi 蜜饼广告音频来源§Somi याकग्वा विज्ञापन के ऑडियो स्रोत
 . 교실 소리를 발췌해 편집했습니다.§. Classroom ambience was excerpted and edited.§。教室环境声经节选与剪辑。§। कक्षा की आवाज़ के अंशों का संपादन किया गया है।
 K-푸드 영상 제작 문의§Ask about K-food video production§咨询韩国食品视频制作§के-फ़ूड वीडियो निर्माण के बारे में पूछें
