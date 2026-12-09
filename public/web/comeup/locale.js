@@ -12,7 +12,7 @@ let dictionary = new Map();
 
 if (current !== 'ko') {
   try {
-    const { rows } = await import('./locale-copy.js?v=7');
+    const { rows } = await import('./locale-copy.js?v=8');
     const { column, lang } = languages[current];
     dictionary = new Map(rows.trim().split(/\r?\n/).map((row) => {
       const [source, ...translations] = row.split('§');
