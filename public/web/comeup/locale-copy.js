@@ -337,6 +337,8 @@ K-뷰티, 병·의원, 법률사무소에 맞춰 광고 소재와 문의·구매
 [마케팅·브랜딩] 브랜드 성장 및 마케팅 상담§[Marketing and branding] Brand growth consultation§[营销与品牌] 品牌增长与营销咨询§[मार्केटिंग और ब्रांडिंग] ब्रांड वृद्धि पर परामर्श
 문의 분야: 네이버 플레이스 세팅 / 당근 / SNS 광고 / 퍼스널 브랜딩 / 종합 마케팅§Services of interest: Naver Place setup / Karrot / social media ads / personal branding / integrated marketing§咨询项目：Naver Place 设置 / Karrot / 社交媒体广告 / 个人品牌 / 整合营销§पूछताछ का विषय: Naver Place सेटअप / Karrot / सोशल मीडिया विज्ञापन / व्यक्तिगत ब्रांडिंग / एकीकृत मार्केटिंग
 JUNO studio 포트폴리오§JUNO Studio Portfolio§JUNO Studio 作品集§JUNO Studio पोर्टफ़ोलियो
+〈광명에서 유라시아까지〉§From Gwangmyeong to Eurasia§《从光明到欧亚大陆》§ग्वांगम्योंग से यूरेशिया तक
+KTX 광명역 미래 비전 AI 영상 공모전 출품작 · 1분 35초§AI film competition entry imagining the future of KTX Gwangmyeong Station · 1 min 35 sec§KTX 光明站未来愿景 AI 影片竞赛参赛作品 · 1 分 35 秒§KTX ग्वांगम्योंग स्टेशन के भविष्य पर AI फ़िल्म प्रतियोगिता की प्रविष्टि · 1 मिनट 35 सेकंड
 울산시티 〈보르조이의 하루〉§Ulsan City · A Day with a Borzoi§蔚山城市 ·《猎狼犬的一天》§उल्सान सिटी · बोर्ज़ोई का एक दिन
 가상 울산시티를 배경으로 한 30초 영상§A 30-second film set in a fictional Ulsan City§以虚构的蔚山城市为背景的30秒短片§काल्पनिक उल्सान सिटी पर आधारित 30 सेकंड का वीडियो
 조말론 Blackberry & Bay§Jo Malone Blackberry & Bay§祖·玛珑 Blackberry & Bay§Jo Malone Blackberry & Bay
