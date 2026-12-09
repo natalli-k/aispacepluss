@@ -1,0 +1,40 @@
+{
+  "case": "불일치 사례 — 데빗노트 합계가 항목 합과 다르고, 컨테이너 번호가 송장과 다름",
+  "partner": {
+    "name": "PACIFIC AGENT CO., LTD.",
+    "wallet": "DLKWd2UbcuYXNyQ8diUDuAV9wKnpZcJyK7e12T1PHVJL"
+  },
+  "bl": {
+    "blNo": "KMTU1234567",
+    "bookingNo": "BK20261120",
+    "containerNo": "TGHU7654321",
+    "containerCount": 1,
+    "grossWeightKg": 18240,
+    "vessel": "MSC ARIES / 24W",
+    "portOfLoading": "KRPUS",
+    "portOfDischarge": "USLAX",
+    "signedDate": "2026-11-18"
+  },
+  "invoice": {
+    "invoiceNo": "CI-2026-1202",
+    "currency": "USD",
+    "freight": 2450.0,
+    "incoterms": "CIF",
+    "blNo": "KMTU1234567",
+    "containerNo": "TGHU7654321"
+  },
+  "debitNote": {
+    "dnNo": "DN-2026-1202",
+    "currency": "USD",
+    "blNo": "KMTU1234567",
+    "containerNo": "TGHU9999999",
+    "lines": [
+      { "code": "THC", "desc": "Terminal Handling Charge", "unitPrice": 285.0, "qty": 1 },
+      { "code": "CFS", "desc": "CFS Charge", "unitPrice": 95.0, "qty": 1 },
+      { "code": "DOC", "desc": "Document Fee", "unitPrice": 65.0, "qty": 1 },
+      { "code": "DOC", "desc": "Document Fee (중복 청구)", "unitPrice": 65.0, "qty": 1 },
+      { "code": "DO", "desc": "Delivery Order Fee", "unitPrice": 110.0, "qty": 1 }
+    ],
+    "total": 685.0
+  }
+}
