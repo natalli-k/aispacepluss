@@ -142,18 +142,18 @@ AI 적용과 검증§Deploy and validate AI§AI 应用与验证§AI लागू
 공공·민간 사업 협력과 AI 업무 자동화 도입을 총괄합니다. K-뷰티·K-푸드 브랜드의 다국어 광고와 해외 입점·유통을 연결합니다.§Leads public and private partnerships and AI adoption. Connects K-beauty and K-food brands with multilingual ads and international distribution.§统筹公共和私营合作及 AI 工作自动化落地，帮助韩国美妆和食品品牌对接多语言广告、海外入驻与经销。§सार्वजनिक और निजी साझेदारियों तथा AI अपनाने का नेतृत्व करती हैं। के-ब्यूटी और के-फ़ूड ब्रांडों को बहुभाषी विज्ञापनों और विदेशी वितरण से जोड़ती हैं।
 마케팅 보기§See marketing services§查看营销服务§मार्केटिंग सेवाएँ देखें
 최원주§Choi Won-ju§Choi Won-ju§चोई वोन-जू
-원자마트 대표§Owner, AtomicMart§AtomicMart 负责人§AtomicMart के संचालक
+원자마트 대표 · 기획 · 미디어 프로듀서 · AI 컨설턴트§Owner, AtomicMart · Planning · Media producer · AI consultant§AtomicMart 负责人 · 策划 · 媒体制作人 · AI 顾问§AtomicMart के संचालक · योजना · मीडिया निर्माता · AI सलाहकार
 원자마트는 하이엔드 실내재배 제품 전문점입니다. AC Infinity, Spider Farmer, Mars Hydro의 생장등·재배 텐트·환기 장비를 구매대행합니다. 국내 제조사의 배지와 상토를 판매하고 실내재배 가이드도 제공합니다.§AtomicMart specializes in high-end indoor growing equipment. It sources grow lights, grow tents, and ventilation equipment from AC Infinity, Spider Farmer, and Mars Hydro. It also sells growing media and potting mixes from Korean manufacturers and publishes indoor growing guides.§AtomicMart 是一家高端室内栽培产品专营店，提供 AC Infinity、Spider Farmer 和 Mars Hydro 的植物生长灯、栽培帐篷和通风设备代购，销售韩国厂家生产的栽培基质和营养土，并发布室内栽培指南。§AtomicMart प्रीमियम इनडोर खेती के उत्पादों का विशेषज्ञ स्टोर है। यह AC Infinity, Spider Farmer और Mars Hydro की ग्रो लाइट, ग्रो टेंट और वेंटिलेशन उपकरण मँगाता है। यह कोरियाई निर्माताओं के ग्रोइंग मीडिया और पॉटिंग मिक्स बेचता है और इनडोर खेती पर गाइड भी प्रकाशित करता है।
 원자마트 공식 사이트§AtomicMart official site§AtomicMart 官网§AtomicMart की आधिकारिक वेबसाइट
 1999년부터 영화와 광고의 사운드를 제작해 왔습니다. DIZITAL KIDZ의 AI 뮤직비디오를 만들고, 틴디카와 AI 세션·PC 상태 관리 도구인 픽시를 직접 개발합니다.§Has produced sound for film and advertising since 1999. Makes DIZITAL KIDZ AI music videos and develops Tindica and Fixy, a tool for AI sessions and PC status.§自1999年起制作电影和广告声音，创作 DIZITAL KIDZ AI 音乐视频，并开发 Tindica 和 AI 会话及 PC 状态管理工具 Fixy。§1999 से फ़िल्मों और विज्ञापनों के लिए साउंड बनाते हैं। DIZITAL KIDZ के AI संगीत वीडियो बनाते हैं और Tindica व Fixy विकसित करते हैं।
 뮤직비디오 보기§Watch music videos§观看音乐视频§संगीत वीडियो देखें
 픽시 데모 보기§See the Fixy demo§查看 Fixy 演示§Fixy डेमो देखें
 김준호§Kim Joonho§Kim Joonho§किम जून-हो
-JUNO 커머스 대표§CEO, JUNO Commerce§JUNO Commerce 代表§JUNO Commerce के प्रमुख
+JUNO 커머스 대표 · AI 영상 제작 · AX·DX 기획 · AI 실무 교육§CEO, JUNO Commerce · AI video production · AX/DX planning · Practical AI training§JUNO Commerce 代表 · AI 视频制作 · AX/DX 策划 · AI 实操培训§JUNO Commerce के प्रमुख · AI वीडियो निर्माण · AX/DX योजना · व्यावहारिक AI प्रशिक्षण
 JUNO studio에서 스토리보드부터 AI 생성과 편집까지 브랜드 영상 제작을 맡습니다. 울산 AI 작업실을 운영하며 기업 AX·DX 기획과 AI 실무 교육을 진행합니다.§Leads brand film production at JUNO Studio, from storyboards to AI generation and editing. Runs Ulsan AI Workshop and provides enterprise AI and digital transformation planning and training.§在 JUNO Studio 负责品牌视频制作，从分镜到 AI 生成与剪辑。运营蔚山 AI 工作室，提供企业 AI 与数字化转型策划及实操培训。§JUNO Studio में स्टोरीबोर्ड से AI निर्माण और संपादन तक ब्रांड वीडियो का नेतृत्व करते हैं। उल्सान AI वर्कशॉप चलाते हैं और कंपनियों के लिए AI व डिजिटल बदलाव की योजना और प्रशिक्षण देते हैं।
 JUNO 웹 명함 보기§View JUNO’s digital business card§查看 JUNO 电子名片§JUNO का डिजिटल परिचय देखें
 최영진§Choi Young-jin§Choi Young-jin§चोई यंग-जिन
-오르빅(ORBIQ) 대표§CEO, ORBIQ§ORBIQ 代表§ORBIQ के प्रमुख
+오르빅(ORBIQ) 대표 · 포워딩 업무 자동화 · 다큐미 개발§CEO, ORBIQ · Freight forwarding automation · DoQme development§ORBIQ 代表 · 货代业务自动化 · DoQme 开发§ORBIQ के प्रमुख · फ़्रेट फ़ॉरवर्डिंग ऑटोमेशन · DoQme विकास
 해운·포워딩 6년과 외식업 매장 운영 경험을 바탕으로, 선적 서류를 읽어 기존 ERP 입력을 돕는 로컬 AI 다큐미를 개발합니다.§Draws on six years in shipping and forwarding and experience in restaurant operations to build DoQme, a local AI that reads shipping documents and helps enter them into existing ERP systems.§基于六年海运与货代经验及餐饮运营经验，开发本地 AI 工具 DoQme，读取运输单据并辅助录入现有 ERP。§शिपिंग और फ़ॉरवर्डिंग के छह साल तथा रेस्तराँ संचालन के अनुभव से DoQme बनाते हैं। यह लोकल AI शिपिंग दस्तावेज़ पढ़कर मौजूदा ERP में डेटा दर्ज करने में मदद करता है।
 다큐미 시연 보기§Watch the DoQme demo§观看 DoQme 演示§DoQme डेमो देखें
 나눈 이야기,§Let’s pick up§继续§आइए आगे बढ़ाएँ
