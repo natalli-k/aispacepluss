@@ -92,3 +92,4 @@ gh pr create --fill --base main          # 또는 GitHub 화면에서 PR 만들�
 
 - 의존성 없는 정적 사이트입니다. `npm install` 이 필요한 도구(프레임워크·번들러)를 들여오지 마세요. HTML·CSS·JS 파일을 그대로 올립니다.
 - 메인 화면의 검색 설정(제목, 설명, canonical, 구글·네이버 소유 확인 태그), `robots.txt`, `sitemap.xml` 은 보존합니다.
+- 방문 분석(Vercel Web Analytics)은 `scripts/analytics.mjs` 가 빌드할 때 모든 페이지 `<head>` 에 한 번에 넣습니다. 페이지에 스크립트를 직접 넣지 마세요(두 번 들어가면 방문이 두 번 집계됩니다). Vercel 대시보드에서 Web Analytics 를 켜야 숫자가 쌓입니다.
