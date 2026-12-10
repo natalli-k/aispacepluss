@@ -1,7 +1,9 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { START_MARK, END_MARK, FEATURED_MARK, NAV_MARK, readMembersConfig, readCategories } from './team.mjs';
+import { MARK as ANALYTICS_MARK, analyticsScriptSrc, analyticsSnippet, addAnalytics } from './analytics.mjs';
 
 // 1) 메인 화면과 검색용 파일
 const html = fs.readFileSync('public/index.html', 'utf8');
@@ -99,4 +101,34 @@ for (const c of readCategories()) {
   }
 }
 
-console.log('PASS: public content, search metadata, assets, category folders, independent static build.');
+// 4) 방문 분석(Vercel Web Analytics) — 빌드가 dist 의 모든 페이지 머리에 넣는다
+assert.equal(analyticsScriptSrc({}), '/_vercel/insights/script.js', '고유 경로가 없으면 기본 경로를 써야 합니다.');
+assert.equal(
+  analyticsScriptSrc({ VERCEL_OBSERVABILITY_CLIENT_CONFIG: '{"analytics":{"scriptSrc":"64af96b86432b6ec/script.js"}}' }),
+  '/64af96b86432b6ec/script.js',
+  'Vercel 이 앞 슬래시 없이 준 고유 경로에는 / 를 붙여야 합니다(하위 페이지 상대 경로 404).',
+);
+assert.equal(analyticsScriptSrc({ VERCEL_OBSERVABILITY_CLIENT_CONFIG: '{"analytics":{"scriptSrc":"/abc/script.js"}}' }), '/abc/script.js');
+assert.equal(analyticsScriptSrc({ VERCEL_OBSERVABILITY_CLIENT_CONFIG: '깨진 값' }), '/_vercel/insights/script.js', '설정 값이 깨져도 기본 경로로 동작해야 합니다.');
+assert.ok(analyticsSnippet({}).includes('window.va') && analyticsSnippet({}).includes('src="/_vercel/insights/script.js"'));
+
+// 공개 페이지에 분석 스크립트를 손으로 넣지 않는다(빌드가 넣는다. 두 번 들어가면 방문이 두 번 집계된다).
+for (const file of walk('public').filter((f) => f.endsWith('.html'))) {
+  assert.ok(!fs.readFileSync(file, 'utf8').includes('/_vercel/insights/'), `${file}: 방문 분석 스크립트는 빌드가 넣습니다. 페이지에 직접 넣지 마세요.`);
+}
+
+// 빌드 결과(dist)처럼: 모든 페이지 </head> 앞에 한 번만, Vercel 배포에서만
+const sample = '<!doctype html>\n<html lang="ko"><head><title>t</title></head><body></body></html>';
+const site = fs.mkdtempSync(path.join(os.tmpdir(), 'aispacepluss-check-'));
+fs.mkdirSync(path.join(site, 'web'), { recursive: true });
+fs.writeFileSync(path.join(site, 'index.html'), sample);
+fs.writeFileSync(path.join(site, 'web', 'index.html'), sample);
+assert.equal(addAnalytics(site, {}), 0, 'Vercel 배포가 아니면 스크립트를 넣지 않아야 합니다.');
+assert.equal(addAnalytics(site, { VERCEL: '1' }), 2, '모든 페이지에 넣어야 합니다.');
+assert.equal(addAnalytics(site, { VERCEL: '1' }), 0, '같은 페이지에 두 번 넣지 않아야 합니다.');
+const page = fs.readFileSync(path.join(site, 'web', 'index.html'), 'utf8');
+assert.equal(page.split(ANALYTICS_MARK).length - 1, 1, '분석 표시가 한 번만 있어야 합니다.');
+assert.ok(page.indexOf(ANALYTICS_MARK) < page.indexOf('</head>'), '분석 스크립트는 </head> 앞에 넣어야 합니다.');
+fs.rmSync(site, { recursive: true, force: true });
+
+console.log('PASS: public content, search metadata, assets, category folders, Vercel Web Analytics, independent static build.');
