@@ -9,6 +9,11 @@ import path from 'node:path';
 export const MARK = '<!--VERCEL-WEB-ANALYTICS-->';
 
 // Vercel 이 프로젝트 고유 경로를 넘겨주지 않을 때 쓰는 기본 경로. 항상 동작한다.
+// 문의 버튼 클릭 이벤트 이름(Vercel 분석 > 이벤트 칸에 이 이름으로 나온다).
+export const CONTACT_EVENT = '문의 클릭';
+// 검색엔진에서 들어온 방문의 검색어 이벤트 이름.
+export const SEARCH_EVENT = '검색 유입';
+
 export const DEFAULT_SCRIPT_SRC = '/_vercel/insights/script.js';
 
 // Vercel 은 빌드할 때 VERCEL_OBSERVABILITY_CLIENT_CONFIG(JSON)로 프로젝트 고유 경로를 넘긴다.
@@ -35,6 +40,24 @@ export function analyticsSnippet(env = process.env) {
     `  ${MARK}`,
     '  <script>',
     '    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };',
+    // 문의 버튼(메일 링크)을 누르면 '문의 클릭' 이벤트를 남긴다. Vercel 분석 > 이벤트에서 페이지·제목별로 본다.
+    `    document.addEventListener('click', function (e) {`,
+    `      var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;`,
+    `      if (!a) return;`,
+    `      var subject = '';`,
+    `      try { subject = decodeURIComponent(((a.getAttribute('href') || '').split('subject=')[1] || '').split('&')[0]); } catch (err) {}`,
+    `      window.va('event', { name: '${CONTACT_EVENT}', data: { page: location.pathname, subject: subject.slice(0, 100) } });`,
+    `    }, true);`,
+    // 네이버·다음·구글 검색에서 들어오면 친 검색어를 '검색 유입' 이벤트로 남긴다(검색엔진이 주소에 검색어를 실어 줄 때만).
+    `    (function () {`,
+    `      try {`,
+    `        var r = new URL(document.referrer);`,
+    `        var engine = /naver\\.com$/.test(r.hostname) ? 'naver' : /daum\\.net$/.test(r.hostname) ? 'daum' : /(^|\\.)google\\./.test(r.hostname) ? 'google' : '';`,
+    `        if (!engine || r.hostname === location.hostname) return;`,
+    `        var q = r.searchParams.get('query') || r.searchParams.get('q') || '';`,
+    `        window.va('event', { name: '${SEARCH_EVENT}', data: { engine: engine, query: q ? q.slice(0, 100) : '(검색어 안 넘어옴)', page: location.pathname } });`,
+    `      } catch (err) {}`,
+    `    })();`,
     '  </script>',
     `  <script defer src="${analyticsScriptSrc(env)}"></script>`,
   ].join('\n');
