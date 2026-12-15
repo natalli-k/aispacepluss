@@ -9,8 +9,13 @@
 - [광고대행](https://aispacepluss.com/advertising/): K-뷰티, 병·의원, 법률사무소에 맞춰 광고 소재와 문의·구매 동선을 구성합니다.
 - [매장 마케팅](https://aispacepluss.com/local/): 당근·네이버 플레이스의 가게 정보를 정리하고, 손님에게 전할 소식을 꾸준히 만듭니다.
 - [건설·분양](https://aispacepluss.com/web/construction/): 도면 기반 사전 기획, 분양 광고 영상·홈페이지 제작, 미분양 마케팅을 지원합니다.
+- [AI 업무 자동화](https://aispacepluss.com/ai/): 반복되는 정보 정리와 운영 업무를 살펴보고, 팀의 업무 흐름에 맞는 자동화 방법을 설계합니다.
+- [매장 운영 OS](https://aispacepluss.com/store/): 오픈 준비, 예약 변경, 영업정보를 매장에서 쓰던 흐름에 맞춰 챙깁니다.
+- [디지털 콘텐츠](https://aispacepluss.com/content/): 전하고 싶은 이야기를 정리하고, 브랜드와 서비스가 이해하기 쉬운 콘텐츠로 함께 만듭니다.
+- [웹·분양 페이지](https://aispacepluss.com/web/): 홈페이지와 업무 공간을 함께 기획하고 다듬습니다.
 
 ## 소개
 
+- [Tindica](https://aispacepluss.com/web/tindica/): 평소 말로 시작해 내 AI에 쓸 요청과 도구를 찾는 웹 프로젝트입니다.
 - [COMEUP 2026 소개](https://aispacepluss.com/web/comeup/): AI 마케팅과 매장 운영, AI 영상 제작, 맞춤 소프트웨어를 소개합니다.
 - [분양 광고 제작 시안: 문수로 비스타 더파크](https://aispacepluss.com/munsuro-vista/): 분양 영상과 인터랙티브 분양 페이지 시안입니다. 실제 분양 정보는 공식 공고를 확인하세요.
