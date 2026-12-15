@@ -1,0 +1,16 @@
+# 공간더하기 AI SPACE PLUSS
+
+> 울산에서 시작한 AI 크리에이팅팀. 제품을 보여주는 영상을 만들고, 현장의 반복 업무를 줄이는 AI를 설계합니다. 회사명: 공간더하기 주식회사. 문의: contact@aispacepluss.com
+
+## 서비스
+
+- [제조 AX](https://aispacepluss.com/ax/): 울산 공장에 직접 방문해 담당자와 반복 업무 한 건을 살펴보고, 줄일 방법을 설계합니다.
+- [영상제작](https://aispacepluss.com/video/): 제품 사용 데모, 브랜드·공간 영상, 채널별 숏폼을 제작합니다.
+- [광고대행](https://aispacepluss.com/advertising/): K-뷰티, 병·의원, 법률사무소에 맞춰 광고 소재와 문의·구매 동선을 구성합니다.
+- [매장 마케팅](https://aispacepluss.com/local/): 당근·네이버 플레이스의 가게 정보를 정리하고, 손님에게 전할 소식을 꾸준히 만듭니다.
+- [건설·분양](https://aispacepluss.com/web/construction/): 도면 기반 사전 기획, 분양 광고 영상·홈페이지 제작, 미분양 마케팅을 지원합니다.
+
+## 소개
+
+- [COMEUP 2026 소개](https://aispacepluss.com/web/comeup/): AI 마케팅과 매장 운영, AI 영상 제작, 맞춤 소프트웨어를 소개합니다.
+- [분양 광고 제작 시안: 문수로 비스타 더파크](https://aispacepluss.com/munsuro-vista/): 분양 영상과 인터랙티브 분양 페이지 시안입니다. 실제 분양 정보는 공식 공고를 확인하세요.
