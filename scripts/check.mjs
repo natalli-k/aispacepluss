@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { START_MARK, END_MARK, FEATURED_MARK, NAV_MARK, readMembersConfig, readCategories } from './team.mjs';
-import { MARK as ANALYTICS_MARK, analyticsScriptSrc, analyticsSnippet, addAnalytics } from './analytics.mjs';
+import { MARK as ANALYTICS_MARK, CONTACT_EVENT, SEARCH_EVENT, analyticsScriptSrc, analyticsSnippet, addAnalytics } from './analytics.mjs';
 
 // 1) 메인 화면과 검색용 파일
 const html = fs.readFileSync('public/index.html', 'utf8');
@@ -111,6 +111,8 @@ assert.equal(
 assert.equal(analyticsScriptSrc({ VERCEL_OBSERVABILITY_CLIENT_CONFIG: '{"analytics":{"scriptSrc":"/abc/script.js"}}' }), '/abc/script.js');
 assert.equal(analyticsScriptSrc({ VERCEL_OBSERVABILITY_CLIENT_CONFIG: '깨진 값' }), '/_vercel/insights/script.js', '설정 값이 깨져도 기본 경로로 동작해야 합니다.');
 assert.ok(analyticsSnippet({}).includes('window.va') && analyticsSnippet({}).includes('src="/_vercel/insights/script.js"'));
+assert.ok(analyticsSnippet({}).includes('a[href^="mailto:"]') && analyticsSnippet({}).includes(`name: '${CONTACT_EVENT}'`), '문의 버튼(메일 링크) 클릭을 이벤트로 남겨야 합니다.');
+assert.ok(analyticsSnippet({}).includes(`name: '${SEARCH_EVENT}'`) && analyticsSnippet({}).includes('document.referrer'), '검색엔진에서 들어온 검색어를 이벤트로 남겨야 합니다.');
 
 // 공개 페이지에 분석 스크립트를 손으로 넣지 않는다(빌드가 넣는다. 두 번 들어가면 방문이 두 번 집계된다).
 for (const file of walk('public').filter((f) => f.endsWith('.html'))) {
