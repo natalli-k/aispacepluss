@@ -10,7 +10,7 @@
 - [매장 마케팅](https://aispacepluss.com/local/): 당근·네이버 플레이스의 가게 정보를 정리하고, 손님에게 전할 소식을 꾸준히 만듭니다.
 - [건설·분양](https://aispacepluss.com/web/construction/): 도면 기반 사전 기획, 분양 광고 영상·홈페이지 제작, 미분양 마케팅을 지원합니다.
 - [AI 업무 자동화](https://aispacepluss.com/ai/): 반복되는 정보 정리와 운영 업무를 살펴보고, 팀의 업무 흐름에 맞는 자동화 방법을 설계합니다.
-- [매장 운영 OS](https://aispacepluss.com/store/): 오픈 준비, 예약 변경, 영업정보를 매장에서 쓰던 흐름에 맞춰 챙깁니다.
+- [매장 운영 OS](https://aispacepluss.com/#store): 오픈 준비, 예약 변경, 영업정보를 매장에서 쓰던 흐름에 맞춰 챙깁니다.
 - [디지털 콘텐츠](https://aispacepluss.com/content/): 전하고 싶은 이야기를 정리하고, 브랜드와 서비스가 이해하기 쉬운 콘텐츠로 함께 만듭니다.
 - [웹·분양 페이지](https://aispacepluss.com/web/): 홈페이지와 업무 공간을 함께 기획하고 다듬습니다.
 
