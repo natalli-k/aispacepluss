@@ -1,5 +1,5 @@
 export const rows = `
-AI SPACE PLUSS | 공간더하기§AI SPACE PLUSS | COMEUP 2026§AI SPACE PLUSS | COMEUP 2026§AI SPACE PLUSS | COMEUP 2026
+AI SPACE PLUSS | 공간더하기§AI SPACE PLUSS§AI SPACE PLUSS§AI SPACE PLUSS
 공간더하기 AI SPACE PLUSS. 반복되는 일을 줄이고, 팀의 아이디어를 실행으로 연결합니다. AI 업무 자동화와 디지털 콘텐츠를 함께 설계합니다.§AI SPACE PLUSS designs workflow automation and digital content to help teams put ideas to work.§AI SPACE PLUSS 提供 AI 工作流程自动化和数字内容制作，帮助团队把想法付诸实践。§AI SPACE PLUSS कार्यप्रवाह के लिए AI स्वचालन और डिजिटल सामग्री बनाता है, ताकि टीमें अपने विचारों को अमल में ला सकें।
 사람의 가능성에 AI를 더합니다.§AI tools and creative production that help people do more.§用 AI 工具和创意制作拓展人的能力。§AI उपकरण और क्रिएटिव निर्माण, जो लोगों की क्षमता बढ़ाएँ।
 본문 바로가기§Skip to content§跳转到正文§मुख्य सामग्री पर जाएँ
@@ -53,7 +53,7 @@ AI 마케팅 자동화§AI marketing automation§AI 营销自动化§AI मा�
 아침 한 통 예시 보기§See a morning briefing§查看晨间简报示例§सुबह की सूचना का उदाहरण देखें
 매장 운영 문의§Ask about store operations§咨询门店运营§स्टोर संचालन के बारे में पूछें
 작업방§Team chat§工作群§टीम चैट
-오픈 전 · 12월 10일 수요일§Before opening · Wed, Dec 10§开门前 · 12月10日，星期三§खुलने से पहले · बुधवार, 10 दिसंबर
+오픈 전 · 12월 10일 목요일§Before opening · Thu, Dec 10§开门前 · 12月10日，星期四§खुलने से पहले · गुरुवार, 10 दिसंबर
 예약 2건 — 12:30 4명 / 18:00 6명§2 bookings — 12:30 for 4 / 18:00 for 6§2笔预订 — 12:30 四位 / 18:00 六位§2 बुकिंग — 12:30 पर 4 / 18:00 पर 6 लोग
 원두 남은 양 이틀 치§Coffee beans: two days left§咖啡豆还够用两天§कॉफ़ी बीन्स दो दिन के लिए बची हैं
 우유 2팩 유통기한 내일§2 cartons of milk expire tomorrow§两盒牛奶明天到期§दूध के 2 पैक कल समाप्त होंगे
@@ -362,4 +362,15 @@ iOS·Android 공개 출시 준비 중§Preparing for iOS and Android release§�
 시설관리팀이 출동 전에 현장 상태를 확인하는 용도부터 검증합니다.§The first use case to test with facilities teams is checking site conditions before dispatch.§将先与设施管理团队验证出勤前核实现场状况的用途。§पहला परीक्षण सुविधा प्रबंधन टीमों के साथ होगा, ताकि टीम भेजने से पहले मौके की स्थिति की पुष्टि की जा सके।
 AI 비서 연동 검증 중§AI assistant integration in testing§AI 助手接入验证中§AI असिस्टेंट इंटीग्रेशन का परीक्षण जारी
 틴디카 협업 문의§Talk to us about Tindica§咨询 Tindica 合作§Tindica में सहयोग के लिए संपर्क करें
+필요한 일을§Tell us§请告诉我们§हमें बताइए
+알려 주세요.§what you need.§您的需求。§आपको क्या चाहिए।
+메일 제목에 분야를 넣어 두었습니다. 하고 싶은 일을 한 줄만 적어 주세요.§Choose a topic and tell us in one line what you want to do. The email subject is already filled in.§选择一个领域，用一句话写下您想做的事即可。邮件主题已预填。§विषय चुनें और एक पंक्ति में लिखें कि आप क्या करना चाहते हैं। ईमेल का विषय पहले से भरा है।
+[매장 운영] 문의§[Store operations] Inquiry§[门店运营] 咨询§[स्टोर संचालन] पूछताछ
+[포워딩 서류] 문의§[Forwarding documents] Inquiry§[货代单据] 咨询§[फ़ॉरवर्डिंग दस्तावेज़] पूछताछ
+[분양·영상·광고] 문의§[Real estate, film and ads] Inquiry§[房地产、视频与广告] 咨询§[रियल एस्टेट, वीडियो और विज्ञापन] पूछताछ
+[틴디카] 문의§[Tindica] Inquiry§[Tindica] 咨询§[Tindica] पूछताछ
+[투자·제휴] 문의§[Investment and partnerships] Inquiry§[投资与合作] 咨询§[निवेश और साझेदारी] पूछताछ
+대표 김가현§CEO Kim Gahyun§代表 Kim Gahyun§CEO Kim Gahyun
+사업자등록번호 150-88-02510§Business registration no. 150-88-02510§营业执照号 150-88-02510§व्यवसाय पंजीकरण संख्या 150-88-02510
+울산광역시 남구§Nam-gu, Ulsan, South Korea§韩国蔚山广域市南区§नाम-गु, उल्सान, दक्षिण कोरिया
 `;
