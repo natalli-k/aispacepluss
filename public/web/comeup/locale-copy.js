@@ -372,5 +372,5 @@ AI 비서 연동 검증 중§AI assistant integration in testing§AI 助手接�
 [투자·제휴] 문의§[Investment and partnerships] Inquiry§[投资与合作] 咨询§[निवेश और साझेदारी] पूछताछ
 대표 김가현§CEO Kim Gahyun§代表 Kim Gahyun§CEO Kim Gahyun
 사업자등록번호 150-88-02510§Business registration no. 150-88-02510§营业执照号 150-88-02510§व्यवसाय पंजीकरण संख्या 150-88-02510
-울산광역시 북구§Buk-gu, Ulsan, South Korea§韩国蔚山广域市北区§बुक-गु, उल्सान, दक्षिण कोरिया
+울산광역시 남구§Nam-gu, Ulsan, South Korea§韩国蔚山广域市南区§नाम-गु, उल्सान, दक्षिण कोरिया
 `;
