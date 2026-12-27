@@ -13,6 +13,8 @@ export const MARK = '<!--VERCEL-WEB-ANALYTICS-->';
 export const CONTACT_EVENT = '문의 클릭';
 // 검색엔진에서 들어온 방문의 검색어 이벤트 이름.
 export const SEARCH_EVENT = '검색 유입';
+// 한 번 들어와서 두 번째 화면을 열었을 때 한 번 남긴다. 관리자 화면의 '바로 나감'을 이걸로 센다.
+export const DEEPER_EVENT = '두 화면째';
 
 export const DEFAULT_SCRIPT_SRC = '/_vercel/insights/script.js';
 
@@ -56,6 +58,16 @@ export function analyticsSnippet(env = process.env) {
     `        if (!engine || r.hostname === location.hostname) return;`,
     `        var q = r.searchParams.get('query') || r.searchParams.get('q') || '';`,
     `        window.va('event', { name: '${SEARCH_EVENT}', data: { engine: engine, query: q ? q.slice(0, 100) : '(검색어 안 넘어옴)', page: location.pathname } });`,
+    `      } catch (err) {}`,
+    `    })();`,
+    // 처음 연 화면은 창을 닫으면 지워지는 sessionStorage 에만 적는다. 새로고침은 세지 않는다.
+    `    (function () {`,
+    `      try {`,
+    `        var first = sessionStorage.getItem('first-page');`,
+    `        if (!first) { sessionStorage.setItem('first-page', location.pathname); return; }`,
+    `        if (first === location.pathname || sessionStorage.getItem('second-page')) return;`,
+    `        sessionStorage.setItem('second-page', '1');`,
+    `        window.va('event', { name: '${DEEPER_EVENT}', data: { page: location.pathname } });`,
     `      } catch (err) {}`,
     `    })();`,
     '  </script>',
