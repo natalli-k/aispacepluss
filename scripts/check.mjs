@@ -2,8 +2,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { GET as adminGet, POST as adminPost } from '../api/admin.mjs';
+import { isSignedIn, sessionCookie } from '../admin/auth.mjs';
+import { periods, bars, ranked, pageName, loadDashboard } from '../admin/data.mjs';
+import { dashboardPage } from '../admin/view.mjs';
 import { START_MARK, END_MARK, FEATURED_MARK, NAV_MARK, readMembersConfig, readCategories } from './team.mjs';
-import { MARK as ANALYTICS_MARK, CONTACT_EVENT, SEARCH_EVENT, analyticsScriptSrc, analyticsSnippet, addAnalytics } from './analytics.mjs';
+import { MARK as ANALYTICS_MARK, CONTACT_EVENT, SEARCH_EVENT, DEEPER_EVENT, analyticsScriptSrc, analyticsSnippet, addAnalytics } from './analytics.mjs';
 
 // 1) 메인 화면과 검색용 파일
 const html = fs.readFileSync('public/index.html', 'utf8');
@@ -133,4 +137,53 @@ assert.equal(page.split(ANALYTICS_MARK).length - 1, 1, '분석 표시가 한 번
 assert.ok(page.indexOf(ANALYTICS_MARK) < page.indexOf('</head>'), '분석 스크립트는 </head> 앞에 넣어야 합니다.');
 fs.rmSync(site, { recursive: true, force: true });
 
-console.log('PASS: public content, search metadata, assets, category folders, Vercel Web Analytics, independent static build.');
+// 5) 관리자 화면(/admin) — 비밀번호 없이는 숫자가 안 보여야 한다
+{
+  const saved = { ...process.env };
+  const url = 'https://aispacepluss.com/admin';
+  const secret = 'check-only-' + Math.random().toString(36).slice(2).padEnd(10, 'x');
+  const post = (fields, headers = {}) => adminPost(new Request(url, { method: 'POST', headers: { host: 'aispacepluss.com', origin: 'https://aispacepluss.com', 'x-forwarded-for': '203.0.113.1', ...headers }, body: new URLSearchParams(fields) }));
+  delete process.env.ADMIN_VERCEL_TOKEN;
+
+  for (const weak of [undefined, '', 'short']) {
+    if (weak === undefined) delete process.env.ADMIN_PASSWORD; else process.env.ADMIN_PASSWORD = weak;
+    assert.equal((await adminGet(new Request(url))).status, 503, '비밀번호가 없거나 짧으면 관리자 화면을 열지 않아야 합니다.');
+    assert.equal((await post({ password: weak ?? '' })).status, 503, '비밀번호가 없거나 짧으면 로그인도 막아야 합니다.');
+  }
+  process.env.ADMIN_PASSWORD = secret;
+
+  const out = await adminGet(new Request(url));
+  assert.ok((await out.text()).includes('type="password"'), '로그인 전에는 비밀번호 칸이 나와야 합니다.');
+  assert.match(out.headers.get('cache-control'), /no-store/);
+  assert.match(out.headers.get('x-robots-tag'), /noindex/);
+
+  assert.equal((await post({ password: secret }, { origin: 'https://example.com' })).status, 403, '다른 사이트에서 보낸 로그인은 막아야 합니다.');
+  const ok = await post({ password: secret });
+  assert.equal(ok.status, 303);
+  const setCookie = ok.headers.get('set-cookie');
+  for (const flag of ['HttpOnly', 'Secure', 'SameSite=Strict']) assert.ok(setCookie.includes(flag), `로그인 쿠키에 ${flag} 가 필요합니다.`);
+  const cookie = setCookie.split(';')[0];
+  assert.ok((await (await adminGet(new Request(url, { headers: { cookie } }))).text()).includes('열쇠를 아직 안 넣었어요'));
+  assert.ok(!isSignedIn(cookie.slice(0, -2) + (cookie.endsWith('AA') ? 'BB' : 'AA'), secret), '고친 쿠키는 막아야 합니다.');
+  assert.ok(!isSignedIn(cookie, secret + '2'), '비밀번호를 바꾸면 전에 로그인한 것은 풀려야 합니다.');
+  assert.ok(!isSignedIn(sessionCookie(secret, Date.now() - 31 * 86_400_000), secret), '30일이 지나면 풀려야 합니다.');
+  for (let i = 0; i < 5; i += 1) assert.equal((await post({ password: 'wrong' })).status, 401);
+  assert.equal((await post({ password: secret })).status, 429, '여러 번 틀리면 잠깐 막아야 합니다.');
+  for (const key of ['ADMIN_PASSWORD', 'ADMIN_VERCEL_TOKEN']) if (saved[key] === undefined) delete process.env[key]; else process.env[key] = saved[key];
+
+  const now = Date.parse('2026-12-28T01:00:00Z');
+  const p = periods(7, now);
+  assert.equal(new Date(p.from).toISOString(), '2026-12-22T00:00:00.000Z');
+  assert.equal(p.to - p.from, p.prevTo - p.prevFrom, '지난 기간은 같은 길이여야 합니다.');
+  assert.equal(bars([], 7, p).length, 7);
+  assert.equal(bars([], 90, periods(90, now)).length, 13);
+  assert.equal(pageName('/ax/'), '제조 AX');
+  assert.deepEqual(ranked([{ h: '/ax', visitors: 1 }, { h: '/ax/', visitors: 2 }], 'h', pageName), [{ label: '제조 AX', value: 3 }]);
+  const data = await loadDashboard(async (kind, q) => (kind.endsWith('count') ? { pageviews: 4, visitors: 4, count: 1 } : q.by === 'requestPath' ? [{ requestPath: '/<script>', visitors: 1 }] : q.by === 'referrerHostname' ? [{ referrerHostname: '', visitors: 3 }, { referrerHostname: 'www.google.com', visitors: 1 }] : []), 7, now);
+  assert.deepEqual(data.sources, [{ label: '구글', value: 1 }]);
+  assert.equal(data.bounce, null);
+  assert.ok(!dashboardPage(data).includes('<script'), '주소에 섞인 태그가 화면에서 실행되면 안 됩니다.');
+  assert.ok(analyticsSnippet({}).includes(`name: '${DEEPER_EVENT}'`), "'바로 나감'을 세는 이벤트가 필요합니다.");
+}
+
+console.log('PASS: public content, search metadata, assets, category folders, Vercel Web Analytics, admin page, independent static build.');

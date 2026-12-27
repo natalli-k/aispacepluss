@@ -9,7 +9,7 @@ const repo = process.env.GITHUB_REPOSITORY;
 const number = process.env.PR_NUMBER;
 const token = process.env.GH_TOKEN;
 const MARK = '<!-- team-publish -->';
-const PROTECTED = ['.github/', 'scripts/', 'team/', 'package.json', 'vercel.json']; // 자동 공개 장치 자체
+const PROTECTED = ['.github/', 'scripts/', 'team/', 'api/', 'admin/', 'package.json', 'vercel.json']; // 자동 공개 장치 자체
 const DRY = process.env.DRY_RUN === '1'; // 시험용: 합치거나 댓글을 달지 않고 판단만 출력
 
 async function api(method, url, body) {
