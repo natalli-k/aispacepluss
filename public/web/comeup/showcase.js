@@ -19,7 +19,7 @@ function setupShowcase(gallery) {
     { id: 'fire', src: image.src, title: caption.textContent, href: caption.href },
     { id: 'puregram', src: asset('./puregram-m5.webp'), title: '퓨어그램 K-뷰티 광고 시안', href: asset('./puregram-m5.mp4') },
     { id: 'doqme', src: asset('./doqme-pay-v15-ko.webp'), title: '오르빅 DoQme Pay 설명 영상', href: asset('./doqme-pay-v15-ko.mp4') },
-    { id: 'ax', src: asset('./showcase-ax.webp'), title: '제조 AX 컨설팅 소개 영상', href: '/ax/service-film.mp4', captions: '/ax/service-film.ko.vtt' },
+    { id: 'ax', src: '/ax/service-film.webp', title: '제조 AX 컨설팅 소개 영상', href: '/ax/service-film.mp4', captions: '/ax/service-film.ko.vtt' },
   ];
   const loaded = new Map();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
